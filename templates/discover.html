@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block title %}{{ q ~ ' · ' if q }}{{ T.discover }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.discover }}</h1>
+  <p class="lede">
+    {% if L == 'zh' %}輸入一個興趣，系統會沿著知識圖譜找出相關領域，跨系所列出教授、實驗室、學程、獎助與活動，並說明每筆結果為何出現。
+    {% else %}Type one interest. The system follows a knowledge graph to related fields and lists professors, labs, programs, funding and events across departments, with the reason each one appears.{% endif %}
+  </p>
+  <form class="search big" action="{{ url_for('discover') }}">
+    <input name="q" value="{{ q }}" placeholder="{{ T.search_ph }}" autofocus>
+    <button>{{ T.search }}</button>
+  </form>
+  <div class="chips try">
+    {% for ex in (['航空電子', '電機資訊', '商管', '工程技術', '教育', '華語', '國際學士班', '資安'] if L == 'zh' else ['Avionics', 'EECS', 'Business', 'Engineering Technology', 'Education', 'Chinese', 'IBP', 'Security', '航空電子']) %}
+      <a class="chip" href="{{ url_for('discover', q=ex) }}">{{ ex }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if res %}
+  {% if res.seeds %}
+  <section class="panel">
+    <h2>{{ T.related_fields }}</h2>
+    <div class="graph-wrap">
+      <svg viewBox="-70 0 {{ graph.w + 140 }} {{ graph.h }}" class="graph" role="img" aria-label="{{ T.related_fields }}">
+        {% for a, b in graph.edges %}
+          {% set na = graph.nodes[a] %}{% set nb = graph.nodes[b] %}
+          <line x1="{{ na.x|round(1) }}" y1="{{ na.y|round(1) }}" x2="{{ nb.x|round(1) }}" y2="{{ nb.y|round(1) }}" class="edge" style="opacity: {{ (0.25 + 0.6 * nb.score)|round(2) }}"/>
+        {% endfor %}
+        {% for tid, n in graph.nodes.items() %}
+          <a href="{{ url_for('discover', q=topic_name(tid)) }}">
+            <g class="node{{ ' seed' if n.seed }}" transform="translate({{ n.x|round(1) }},{{ n.y|round(1) }})">
+              <circle r="{{ 30 if n.seed else (10 + 14 * n.score)|round(1) }}"/>
+              <text y="{{ 46 if n.seed else (24 + 14 * n.score)|round(1) }}" text-anchor="middle">{{ topic_name(tid) }}</text>
+              {% if graph.counts.get(tid) %}<text class="count" y="4" text-anchor="middle">{{ graph.counts[tid] }}</text>{% endif %}
+            </g>
+          </a>
+        {% endfor %}
+      </svg>
+    </div>
+    <p class="hint">
+      {% if L == 'zh' %}越靠近中心＝關聯越強；圓圈內數字＝該領域的結果筆數。點選任一領域可重新搜尋。
+      {% else %}Closer to the centre = more closely related. The number in a circle = how many results carry that field. Click any field to search it.{% endif %}
+    </p>
+  </section>
+  {% endif %}
+
+  <h2 class="results-h">{{ T.results_for }} “{{ q }}” <small>({{ res.results|length }})</small></h2>
+  {% if not res.results %}
+    <p class="empty">{{ T.no_results }}</p>
+  {% endif %}
+  {% for kind, rows in groups %}
+    <section class="group">
+      <h3 class="group-h">{{ kind_label(kind) }} <small>{{ rows|length }}</small></h3>
+      <div class="grid">
+      {% for r in rows %}
+        {% set reason %}{% if r.path %}{% for t in r.path %}{{ topic_name(t) }}{{ ' → ' if not loop.last }}{% endfor %}{% endif %}{% if r.text_hit %}{{ ' · ' if r.path }}{{ T.matched_text }}{% endif %}{% endset %}
+        {{ card(r.item, sources, dups, eq, tags, reason) }}
+      {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% else %}
+  <section class="panel">
+    <h2>{{ T.topics }}</h2>
+    <div class="chips">{% for tid in all_topics %}<a class="chip" href="{{ url_for('discover', q=topic_name(tid)) }}">{{ topic_name(tid) }}</a>{% endfor %}</div>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ T.submit }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.submit }}</h1>
+  <p class="lede">{% if L == 'zh' %}給活動主辦單位：與其只貼在實體公布欄，也可在此投稿（例如掃描海報上的QR碼）。請盡量同時填寫中英文；送出後由審核人員確認再公開。
+  {% else %}For organizers: instead of only pinning a poster on a physical board, submit it here (for example from a QR code on the poster). Fill in both Chinese and English if you can; a reviewer checks it before it goes public.{% endif %}</p>
+</section>
+{% if error %}<p class="notice bad">{% if L == 'zh' %}請至少填寫一種語言的標題。{% else %}Please give a title in at least one language.{% endif %}</p>{% endif %}
+<form method="post" class="panel submit-form">
+  <div class="row">
+    <label>{{ T.kind }}
+      <select name="kind">{% for k in ['announcement', 'event', 'funding'] %}<option value="{{ k }}">{{ kind_label(k) }}</option>{% endfor %}</select>
+    </label>
+    <label>{{ T.deadline }} / {{ T.date }} <input type="date" name="deadline"></label>
+    <label>{{ T.department_l }} <input name="dept"></label>
+  </div>
+  <div class="two-col">
+    <fieldset><legend>{{ T.zh_version }}</legend>
+      <label>標題 <input name="title_zh"></label>
+      <label>內容說明 <textarea name="summary_zh" rows="5"></textarea></label>
+      <label>申請資格 <textarea name="elig_zh" rows="2"></textarea></label>
+    </fieldset>
+    <fieldset><legend>{{ T.en_version }}</legend>
+      <label>Title <input name="title_en"></label>
+      <label>Description <textarea name="summary_en" rows="5"></textarea></label>
+      <label>Eligibility <textarea name="elig_en" rows="2"></textarea></label>
+    </fieldset>
+  </div>
+  <div class="row">
+    <label>{{ T.contact }} <input name="contact" type="email"></label>
+    <label>{{ T.apply }} <input name="link" type="url" placeholder="https://"></label>
+  </div>
+  <fieldset><legend>{{ T.topics }}</legend>
+    <div class="topic-picks">{% for tid, t in all_topics.items() %}<label class="pick"><input type="checkbox" name="topic" value="{{ tid }}"> {{ t[L] }}</label>{% endfor %}</div>
+  </fieldset>
+  <button class="primary">{% if L == 'zh' %}送出審核{% else %}Send for review{% endif %}</button>
+</form>
+{% endblock %}

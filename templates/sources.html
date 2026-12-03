@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ T.sources }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.sources }}</h1>
+  <p class="lede">{% if L == 'zh' %}資訊來源地圖：目前清華資訊分散在下列管道。每筆資料都保留原始來源，方便追溯與更新。
+  {% else %}Source map: where NTHU information is published today. Every record keeps its original source so it can be traced and kept up to date.{% endif %}</p>
+</section>
+{% for channel, rows in channels.items() %}
+<section class="panel">
+  <h2>{{ channel_label(channel) }}</h2>
+  <table class="table">
+    <thead><tr><th>{{ T.source }}</th><th>{% if L == 'zh' %}筆數{% else %}Records{% endif %}</th><th>{{ T.real }}</th><th>{{ T.fetched }}</th></tr></thead>
+    <tbody>
+    {% for s in rows %}
+      <tr>
+        <td>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s['name_' ~ L] }}</a>{% else %}{{ s['name_' ~ L] }}{% endif %}</td>
+        <td>{{ s.n }}</td><td>{{ s.n_real or 0 }}</td><td>{{ s.last_fetch or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+{% endblock %}

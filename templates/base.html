@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ 'zh-Hant' if L == 'zh' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ T.app }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{ url_for('feed') }}">
+      <span class="mark" aria-hidden="true">清</span>
+      <span><strong>{{ T.app }}</strong><small>{{ T.tagline }}</small></span>
+    </a>
+    <form class="search" action="{{ url_for('discover') }}" role="search">
+      <input name="q" value="{{ q or '' }}" placeholder="{{ T.search_ph }}" aria-label="{{ T.search }}">
+      <button>{{ T.search }}</button>
+    </form>
+    <a class="lang" href="{{ lang_url }}">
+      {{ 'English' if L == 'zh' else '中文' }}
+    </a>
+  </div>
+  <nav class="wrap tabs">
+    {% set ep = request.endpoint %}
+    <a href="{{ url_for('feed') }}" class="{{ 'on' if ep == 'feed' }}">{{ T.feed }}</a>
+    <a href="{{ url_for('discover') }}" class="{{ 'on' if ep == 'discover' }}">{{ T.discover }}</a>
+    <a href="{{ url_for('profile') }}" class="{{ 'on' if ep == 'profile' }}">{{ T.profile }}</a>
+    <a href="{{ url_for('quality') }}" class="{{ 'on' if ep == 'quality' }}">{{ T.quality }}</a>
+    <a href="{{ url_for('sources') }}" class="{{ 'on' if ep == 'sources' }}">{{ T.sources }}</a>
+    <span class="spacer"></span>
+    <a href="{{ url_for('submit') }}" class="{{ 'on' if ep == 'submit' }}">{{ T.submit }}</a>
+    <a href="{{ url_for('review') }}" class="{{ 'on' if ep == 'review' }}">{{ T.review }}</a>
+  </nav>
+</header>
+<main class="wrap">
+  {% if not_found %}
+    <h1>404</h1><p><a href="{{ url_for('feed') }}">{{ T.feed }}</a></p>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  {% if L == 'zh' %}
+  第一年研討課期末專題原型。標示「範例」之教授、實驗室與公告皆為虛構；標示「真實來源」之資料取自清華公開網頁（{{ today.year }}年），使用前請核對原始頁面。
+  {% else %}
+  First Year Seminar prototype. Records marked "Sample" (professors, labs, announcements) are fictional; records marked "Real source" were collected from public NTHU pages and link back to them. Check the original page before relying on any detail.
+  {% endif %}
+</footer>
+</body>
+</html>

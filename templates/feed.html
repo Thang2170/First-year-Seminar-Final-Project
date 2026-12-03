@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ T.feed }}</h1>
+    <p class="lede">
+      {% if L == 'zh' %}
+      {{ stats.records }} 筆資訊，整合自 {{ stats.sources }} 個管道（公布欄、郵件列表、系所網站、電子看板…），其中 {{ stats.real }} 筆取自清華官方網頁。
+      {% else %}
+      {{ stats.records }} records gathered from {{ stats.sources }} channels (bulletin boards, mailing lists, department sites, digital screens…). {{ stats.real }} come from official NTHU pages.
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+<form class="filters" method="get">
+  <label>{{ T.kind }}
+    <select name="kind" onchange="this.form.submit()">
+      <option value="">{{ T.announcement }} / {{ T.event }} / {{ T.funding }}</option>
+      {% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k == kind }}>{{ kind_label(k) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ T.topics }}
+    <select name="topic" onchange="this.form.submit()">
+      <option value="">{{ T.all }}</option>
+      {% for t in all_topics %}<option value="{{ t }}" {{ 'selected' if t == topic }}>{{ topic_name(t) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="expired" value="1" {{ 'checked' if show_expired }} onchange="this.form.submit()"> {{ T.show_expired }}</label>
+  <noscript><button>{{ T.filter }}</button></noscript>
+</form>
+
+<div class="grid">
+  {% for it in items %}{{ card(it, sources, dups, eq, tags) }}{% else %}<p class="empty">{{ T.no_results }}</p>{% endfor %}
+</div>
+{% endblock %}

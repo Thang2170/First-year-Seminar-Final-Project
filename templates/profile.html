@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block title %}{{ T.profile }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.profile }}</h1>
+  <p class="lede">{% if L == 'zh' %}選擇你的研究興趣與目標，系統會跨系所推薦相關的教授、實驗室、學程、獎助與活動，並提醒即將截止的機會。
+  {% else %}Pick your research interests and goals. The system recommends professors, labs, programs, funding and events across all departments, and highlights deadlines coming up.{% endif %}</p>
+</section>
+
+<div class="profile-layout">
+  <form method="post" class="panel profile-form">
+    <label>{% if L == 'zh' %}暱稱（選填）{% else %}Name (optional){% endif %}
+      <input name="name" value="{{ prof.name if prof else '' }}" maxlength="60">
+    </label>
+    <fieldset>
+      <legend>{{ T.topics }}</legend>
+      <div class="topic-picks">
+      {% for tid, t in all_topics.items() %}
+        <label class="pick"><input type="checkbox" name="topic" value="{{ tid }}" {{ 'checked' if tid in interests.topics }}> {{ t[L] }}</label>
+      {% endfor %}
+      </div>
+    </fieldset>
+    <label>{% if L == 'zh' %}其他關鍵字（以逗號分隔）{% else %}Other keywords (comma separated){% endif %}
+      <input name="free" value="{{ interests.free|join(', ') }}" placeholder="{{ 'e.g. drones, 交換, scholarship' }}">
+    </label>
+    <button class="primary">{% if L == 'zh' %}儲存並推薦{% else %}Save and recommend{% endif %}</button>
+  </form>
+
+  <div>
+    {% if rec %}
+      {% if rec.act_soon %}
+      <section class="panel act-soon">
+        <h2>{% if L == 'zh' %}即將截止{% else %}Act soon{% endif %}</h2>
+        <ol>
+          {% for r in rec.act_soon %}{% set dl = deadline_info(r.item) %}
+            <li><a href="{{ url_for('item', item_id=r.item.id) }}">{{ pick(r.item, 'title').text }}</a> <span class="due due-{{ dl.state }}">{{ dl.date.isoformat() }} · {{ dl.label }}</span></li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+      <h2 class="results-h">{% if L == 'zh' %}為你推薦{% else %}Recommended for you{% endif %} <small>({{ rec.results|length }})</small></h2>
+      <div class="grid">
+        {% for r in rec.results %}
+          {% set reason %}{{ r.interest }}{% if r.path and r.path|length > 1 %} → {% for t in r.path[1:] %}{{ topic_name(t) }}{{ ' → ' if not loop.last }}{% endfor %}{% endif %}{% endset %}
+          {{ card(r.item, sources, dups, eq, tags, reason) }}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">{% if L == 'zh' %}尚未設定興趣。勾選左側主題後按「儲存並推薦」。{% else %}No interests yet. Tick some topics and press “Save and recommend”.{% endif %}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

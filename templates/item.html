@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block title %}{% set title = pick(it, 'title') %}{{ title.text if title else it.id }} · {{ T.app }}{% endblock %}
+{% block content %}
+{% set title = pick(it, 'title') %}
+{% set dl = deadline_info(it) %}
+<p class="crumbs"><a href="{{ url_for('feed') }}">{{ T.feed }}</a> / {{ kind_label(it.kind) }}</p>
+<div class="card-meta">
+  <span class="kind">{{ kind_label(it.kind) }}</span>
+  {% if it.is_sample %}<span class="badge sample">{{ T.sample }}</span>{% elif it.source == 'organizer-submit' %}<span class="badge">{{ T.submitted }}</span>{% else %}<span class="badge real">{{ T.real }}</span>{% endif %}
+  <span class="badge tr-{{ it.translation }}">{{ T.translation }}: {{ T[it.translation] }}</span>
+  {% if dl %}<span class="due due-{{ dl.state }}">{{ T.deadline if it.kind != 'event' else T.date }}: {{ dl.date.isoformat() }} · {{ dl.label }}</span>{% endif %}
+</div>
+<h1 class="item-h">{{ title.text if title else it.id }}</h1>
+{% if title and title.fallback %}<p class="fallback">{{ title.note }}</p>{% endif %}
+
+{% if dup_of %}
+<p class="notice">{% if L == 'zh' %}此筆與另一管道的公告重複，已合併：{% else %}This is a duplicate of a record from another channel and was merged into:{% endif %}
+  <a href="{{ url_for('item', item_id=dup_of.id) }}">{{ pick(dup_of, 'title').text }}</a></p>
+{% endif %}
+
+<div class="item-layout">
+  <div>
+    <section class="bilingual">
+      {% for lg in (['zh', 'en'] if L == 'zh' else ['en', 'zh']) %}
+      <div class="lang-col{{ ' empty-col' if not it['title_' ~ lg] and not it['summary_' ~ lg] }}">
+        <h2>{{ T.zh_version if lg == 'zh' else T.en_version }}</h2>
+        {% if it['title_' ~ lg] or it['summary_' ~ lg] %}
+          <h3>{{ it['title_' ~ lg] or '—' }}</h3>
+          <p>{{ it['summary_' ~ lg] or '—' }}</p>
+          <h4>{{ T.eligibility }}</h4>
+          <p class="{{ 'gap' if not it['elig_' ~ lg] and (it.elig_en or it.elig_zh) }}">{{ it['elig_' ~ lg] or ('— ' ~ T.missing if (it.elig_en or it.elig_zh) else '—') }}</p>
+        {% else %}
+          <p class="gap">{{ T.missing }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="panel eq">
+      <h2>{{ T.eq_score }}: <span class="score s{{ (eq // 25)|int }}">{{ eq }}%</span></h2>
+      {% if issues %}
+        <ul class="issues">{% for i in issues %}<li class="sev-{{ i.severity }}">{{ i[L] }}</li>{% endfor %}</ul>
+      {% else %}
+        <p>{{ T.no_issues }}</p>
+      {% endif %}
+      {% if it.note %}<p class="hint"><strong>{% if L == 'zh' %}展示說明（英文）{% else %}Demo note{% endif %}:</strong> {{ it.note }}</p>{% endif %}
+    </section>
+
+    {% if related %}
+    <section>
+      <h2>{% if L == 'zh' %}相關資訊{% else %}Connected records{% endif %}</h2>
+      <div class="grid">{% for r in related %}{{ card(r, sources, {}, {}, {}) }}{% endfor %}</div>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="facts panel">
+    <dl>
+      {% set d = pick(it, 'dept') %}
+      {% if d %}<dt>{{ T.department_l }}</dt><dd>{{ d.text }}</dd>{% endif %}
+      <dt>{{ T.source }}</dt>
+      <dd>{{ src['name_' ~ L] if src else it.source }}{% if src %}<br><small>{{ channel_label(src.channel) }}</small>{% endif %}</dd>
+      {% if it.source_url %}<dt>{{ T.original }}</dt><dd><a href="{{ it.source_url }}" target="_blank" rel="noopener">{{ it.source_url|truncate(48) }}</a></dd>{% endif %}
+      {% if it.link %}<dt>{{ T.apply }}</dt><dd><a href="{{ it.link }}" target="_blank" rel="noopener">{{ it.link|truncate(48) }}</a></dd>{% endif %}
+      {% if it.contact %}<dt>{{ T.contact }}</dt><dd>{{ it.contact }}</dd>{% endif %}
+      {% if it.published %}<dt>{{ T.published }}</dt><dd>{{ it.published }}</dd>{% endif %}
+      {% if it.fetched_at %}<dt>{{ T.fetched }}</dt><dd>{{ it.fetched_at }}</dd>{% endif %}
+      {% if copies %}<dt>{{ T.also_on }}</dt><dd>{% for c in copies %}<a href="{{ url_for('item', item_id=c.id) }}">{{ sources[c.source]['name_' ~ L] }}</a>{{ ', ' if not loop.last }}{% endfor %}</dd>{% endif %}
+      {% if tags %}<dt>{{ T.topics }}</dt><dd class="chips">{% for t in tags %}<a class="chip" href="{{ url_for('discover', q=topic_name(t)) }}">{{ topic_name(t) }}</a>{% endfor %}</dd>{% endif %}
+    </dl>
+  </aside>
+</div>
+{% endblock %}

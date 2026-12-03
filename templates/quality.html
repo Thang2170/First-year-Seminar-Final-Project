@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ T.quality }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.quality }}</h1>
+  <p class="lede">{% if L == 'zh' %}翻譯不等於資訊對等。系統比對每筆資料中英文版本中的日期、金額、聯絡信箱、連結與欄位，找出某一語言缺漏的內容，並標示重複與過期資訊。
+  {% else %}Translation is not the same as equal access. For every record the system compares dates, amounts, contact emails, links and fields between the Chinese and English versions, and flags what one language is missing. It also flags duplicates and outdated records.{% endif %}</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>{{ total }}</strong><span>{% if L == 'zh' %}筆資料已檢查{% else %}records checked{% endif %}</span></div>
+  <div class="stat"><strong>{{ flagged|length }}</strong><span>{% if L == 'zh' %}筆中英不對等{% else %}not equivalent{% endif %}</span></div>
+  <div class="stat"><strong>{{ avg }}%</strong><span>{% if L == 'zh' %}平均對等度{% else %}average equivalence{% endif %}</span></div>
+  <div class="stat"><strong>{{ dups|length }}</strong><span>{% if L == 'zh' %}筆重複已合併{% else %}duplicates merged{% endif %}</span></div>
+  <div class="stat"><strong>{{ expired|length }}</strong><span>{% if L == 'zh' %}筆已截止{% else %}past deadline{% endif %}</span></div>
+</div>
+
+<section class="panel">
+  <h2>{% if L == 'zh' %}中英不對等的資料{% else %}Records where the two languages differ{% endif %}</h2>
+  <table class="table">
+    <thead><tr><th>{{ T.eq_score }}</th><th>{% if L == 'zh' %}資料{% else %}Record{% endif %}</th><th>{{ T.translation }}</th><th>{{ T.issues }}</th></tr></thead>
+    <tbody>
+    {% for r, issues, sc in flagged %}
+      <tr>
+        <td><span class="score s{{ sc // 25 }}">{{ sc }}%</span></td>
+        <td><a href="{{ url_for('item', item_id=r.id) }}">{{ pick(r, 'title').text }}</a><br><small>{{ sources[r.source]['name_' ~ L] }}</small></td>
+        <td><span class="badge tr-{{ r.translation }}">{{ T[r.translation] }}</span></td>
+        <td><ul class="issues">{% for i in issues %}<li class="sev-{{ i.severity }}">{{ i[L] }}</li>{% endfor %}</ul></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>{% if L == 'zh' %}重複公告（多管道）{% else %}Duplicates across channels{% endif %}</h2>
+    <ul class="plain">{% for r in dups %}<li><a href="{{ url_for('item', item_id=r.id) }}">{{ pick(r, 'title').text }}</a> — {{ sources[r.source]['name_' ~ L] }} → <a href="{{ url_for('item', item_id=r.duplicate_of) }}">{{ r.duplicate_of }}</a></li>{% else %}<li>—</li>{% endfor %}</ul>
+  </section>
+  <section class="panel">
+    <h2>{% if L == 'zh' %}已截止（自動從推薦中移除）{% else %}Past deadline (hidden from recommendations){% endif %}</h2>
+    <ul class="plain">{% for r in expired %}<li><a href="{{ url_for('item', item_id=r.id) }}">{{ pick(r, 'title').text }}</a> — {{ r.deadline }}</li>{% else %}<li>—</li>{% endfor %}</ul>
+    <h2>{{ T.translation }}</h2>
+    <ul class="plain">{% for k, n in by_tr.items() %}<li><span class="badge tr-{{ k }}">{{ T[k] }}</span> {{ n }}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

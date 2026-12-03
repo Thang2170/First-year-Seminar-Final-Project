@@ -1,0 +1,29 @@
+{% macro card(it, sources, dups, eq, tags, reason=None) %}
+{% set title = pick(it, 'title') %}
+{% set summary = pick(it, 'summary') %}
+{% set dl = deadline_info(it) %}
+<article class="card kind-{{ it.kind }}{{ ' is-closed' if dl and dl.state == 'closed' }}">
+  <div class="card-meta">
+    <span class="kind">{{ kind_label(it.kind) }}</span>
+    {% if it.is_sample %}<span class="badge sample">{{ T.sample }}</span>{% elif it.source == 'organizer-submit' %}<span class="badge">{{ T.submitted }}</span>{% else %}<span class="badge real">{{ T.real }}</span>{% endif %}
+    {% if eq[it.id] is defined and eq[it.id] < 100 %}
+      <span class="badge warn" title="{{ T.eq_score }}">{{ T.eq_score }} {{ eq[it.id] }}%</span>
+    {% endif %}
+    {% if dl %}<span class="due due-{{ dl.state }}">{{ T.deadline if it.kind != 'event' else T.date }}: {{ dl.date.isoformat() }} · {{ dl.label }}</span>{% endif %}
+  </div>
+  <h3><a href="{{ url_for('item', item_id=it.id) }}">{{ title.text if title else it.id }}</a></h3>
+  {% if title and title.fallback %}<p class="fallback">{{ title.note }}</p>{% endif %}
+  {% if summary %}<p class="summary">{{ summary.text|truncate(190) }}</p>{% endif %}
+  {% if reason %}<p class="reason"><span>{{ T.why }}:</span> {{ reason }}</p>{% endif %}
+  <div class="card-foot">
+    {% set d = pick(it, 'dept') %}
+    {% if d %}<span>{{ d.text }}</span>{% endif %}
+    {% set s = sources.get(it.source) %}
+    {% if s %}<span class="src">{{ T.source }}: {{ s['name_' ~ L] }}</span>{% endif %}
+    {% if dups.get(it.id) %}<span class="dup">{{ T.also_on }}: {% for sid in dups[it.id] %}{{ sources[sid]['name_' ~ L] }}{{ ', ' if not loop.last }}{% endfor %}</span>{% endif %}
+  </div>
+  {% if tags.get(it.id) %}
+  <div class="chips">{% for t in tags[it.id][:5] %}<a class="chip" href="{{ url_for('discover', q=topic_name(t)) }}">{{ topic_name(t) }}</a>{% endfor %}</div>
+  {% endif %}
+</article>
+{% endmacro %}

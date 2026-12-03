@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ T.review }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.review }}</h1>
+  <p class="lede">{% if L == 'zh' %}機構審核：投稿須經確認後才會公開。系統會先自動檢查中英文是否對等，提醒審核者補齊。
+  {% else %}Institutional review: submissions are published only after a check. The system runs the bilingual equivalence check first so the reviewer knows what to fix.{% endif %}</p>
+</section>
+{% if new %}<p class="notice">{% if L == 'zh' %}已收到投稿，等待審核。{% else %}Submission received and waiting for review.{% endif %}</p>{% endif %}
+{% for p in pending %}
+  <section class="panel{{ ' highlight' if p.id == new }}">
+    <h2>{{ pick(p, 'title').text }} <small>{{ kind_label(p.kind) }}{{ ' · ' ~ p.deadline if p.deadline }}</small></h2>
+    <p>{{ pick(p, 'summary').text if pick(p, 'summary') else '—' }}</p>
+    {% if p.duplicate_of %}<p class="notice bad">{% if L == 'zh' %}可能與既有資料重複：{% else %}Possible duplicate of:{% endif %} <a href="{{ url_for('item', item_id=p.duplicate_of) }}">{{ p.duplicate_of }}</a></p>{% endif %}
+    {% if checks[p.id] %}
+      <ul class="issues">{% for i in checks[p.id] %}<li class="sev-{{ i.severity }}">{{ i[L] }}</li>{% endfor %}</ul>
+    {% else %}<p>{{ T.no_issues }}</p>{% endif %}
+    <form method="post" class="actions">
+      <input type="hidden" name="id" value="{{ p.id }}">
+      <button name="action" value="approved" class="primary">{% if L == 'zh' %}核准公開{% else %}Approve{% endif %}</button>
+      <button name="action" value="rejected">{% if L == 'zh' %}退回{% else %}Reject{% endif %}</button>
+    </form>
+  </section>
+{% else %}
+  <p class="empty">{% if L == 'zh' %}目前沒有待審核的投稿。{% else %}Nothing waiting for review.{% endif %}</p>
+{% endfor %}
+{% endblock %}
