@@ -1,0 +1,27 @@
+{
+ "mode": "full",
+ "sections": [
+  "events"
+ ],
+ "started": "2026-12-04T00:45:15",
+ "units": {
+  "bulletin": {
+   "posts": 189,
+   "error": null
+  },
+  "phys": {
+   "posts": 7,
+   "error": null
+  }
+ },
+ "finished": "2026-12-04T00:45:16",
+ "seconds": 1,
+ "counts": {
+  "events": 3130
+ },
+ "fetch": {
+  "requests": 0,
+  "cache_hits": 232,
+  "errors": 0
+ }
+}
