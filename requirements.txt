@@ -1,1 +1,2 @@
 flask>=3.0
+truststore>=0.9  # optional: use the Windows/macOS certificate store for TLS

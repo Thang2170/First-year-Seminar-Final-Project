@@ -2,3 +2,6 @@ nthu.db
 __pycache__/
 *.pyc
 .venv/
+data/cache/
+*.db.tmp
+data/scraped/*.tmp
