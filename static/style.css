@@ -185,3 +185,24 @@ main { padding-top: 24px; padding-bottom: 40px; }
   .search { order: 3; max-width: none; flex-basis: 100%; margin-left: 0; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- update page, pager, small helpers ---------- */
+.card.kind-paper { border-top-color: var(--muted); }
+.card.kind-professor .summary, .card.kind-lab .summary { font-size: .86rem; }
+.pager { display: flex; gap: 16px; justify-content: center; align-items: center; margin: 22px 0; color: var(--muted); }
+.pager a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; background: var(--surface); }
+.more { font-size: .8rem; font-weight: normal; margin-left: 8px; }
+.update-form fieldset { display: grid; gap: 6px; }
+.update-form .check { display: flex; gap: 8px; align-items: center; color: var(--ink); font-size: .92rem; }
+.update-form .check input { width: auto; margin: 0; }
+.bar { display: inline-block; width: 90px; height: 7px; border-radius: 99px; background: var(--line); vertical-align: middle; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.bar.big { width: 100%; height: 10px; }
+.log { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; max-height: 280px;
+       overflow: auto; font-size: .78rem; line-height: 1.45; white-space: pre-wrap; margin: 10px 0 0; }
+.bad { color: var(--bad); }
+.facts-inline { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+.facts-inline dt { color: var(--muted); }
+.facts-inline dd { margin: 0; }
+.table.compact td, .table.compact th { padding: 4px 8px; font-size: .86rem; }
+.badge.tr-original_only { background: var(--accent-soft); color: var(--accent); }

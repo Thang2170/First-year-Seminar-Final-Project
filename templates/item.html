@@ -38,13 +38,18 @@
     </section>
 
     <section class="panel eq">
+      {% if it.translation == 'original_only' %}
+      <h2>{{ T.original_only }}</h2>
+      <p>{% if L == 'zh' %}學術論文以英文發表，不需要中文版本，因此不計算中英對等度。{% else %}Research papers are published in English, so no Chinese version is expected and no equivalence score is given.{% endif %}</p>
+      {% else %}
       <h2>{{ T.eq_score }}: <span class="score s{{ (eq // 25)|int }}">{{ eq }}%</span></h2>
-      {% if issues %}
+      {% endif %}
+      {% if it.translation == 'original_only' %}{% elif issues %}
         <ul class="issues">{% for i in issues %}<li class="sev-{{ i.severity }}">{{ i[L] }}</li>{% endfor %}</ul>
       {% else %}
         <p>{{ T.no_issues }}</p>
       {% endif %}
-      {% if it.note %}<p class="hint"><strong>{% if L == 'zh' %}展示說明（英文）{% else %}Demo note{% endif %}:</strong> {{ it.note }}</p>{% endif %}
+      {% if it.note %}<p class="hint"><strong>{% if it.is_sample %}{% if L == 'zh' %}展示說明（英文）{% else %}Demo note{% endif %}{% else %}{{ T.collect_note }}{% if L == 'zh' %}（英文）{% endif %}{% endif %}:</strong> {{ it.note }}</p>{% endif %}
     </section>
 
     {% if related %}

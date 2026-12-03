@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ T.update_data }} · {{ T.app }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ T.update_data }}</h1>
+  <p class="lede">{% if L == 'zh' %}自動從清華公開網頁收集最新的公告、活動、獎助、教授與實驗室，並從 OpenAlex 開放學術資料庫取得清華最新論文。爬蟲遵守 robots.txt、每個網站每秒最多一次請求，並暫存頁面以減少對學校伺服器的負擔。完成後資料庫會自動重建。
+  {% else %}Collect the latest announcements, events, funding calls, professors and labs from public NTHU web pages, and recent NTHU research papers from the OpenAlex open research catalogue. The collector follows robots.txt, makes at most one request per second to each site, and keeps a page cache so NTHU servers are not loaded twice. The database is rebuilt when it finishes.{% endif %}</p>
+</section>
+
+<section class="panel">
+  <form method="post" class="update-form">
+    <fieldset>
+      <legend>{% if L == 'zh' %}要更新的資料{% else %}What to update{% endif %}</legend>
+      {% for s in sections %}
+      <label class="check"><input type="checkbox" name="section" value="{{ s }}" checked>
+        {% if s == 'events' %}{% if L == 'zh' %}公告、活動、獎助（約 130 個單位網站）{% else %}Announcements, events, funding (about 130 unit websites){% endif %}
+        {% elif s == 'people' %}{% if L == 'zh' %}教授與實驗室（各系所師資頁面）{% else %}Professors and labs (department faculty pages){% endif %}
+        {% else %}{% if L == 'zh' %}清華最新論文（OpenAlex）{% else %}Recent NTHU papers (OpenAlex){% endif %}{% endif %}
+      </label>
+      {% endfor %}
+    </fieldset>
+    <fieldset>
+      <legend>{% if L == 'zh' %}深度{% else %}Depth{% endif %}</legend>
+      <label class="check"><input type="radio" name="mode" value="quick" checked>
+        {% if L == 'zh' %}快速：每個網站讀最新的列表與少數全文（約 5–10 分鐘）{% else %}Quick: newest lists and a few full posts per site (about 5–10 minutes){% endif %}</label>
+      <label class="check"><input type="radio" name="mode" value="full">
+        {% if L == 'zh' %}完整：一年內的公告、英文頁面、教授個人頁（約 30–60 分鐘）{% else %}Full: a year of posts, English pages, professor profile pages (about 30–60 minutes){% endif %}</label>
+    </fieldset>
+    {% if local %}
+    <button class="primary" id="go" {{ 'disabled' if st.running }}>{% if L == 'zh' %}開始更新{% else %}Start update{% endif %}</button>
+    {% else %}
+    <p class="hint">{% if L == 'zh' %}只能在執行本系統的電腦上啟動更新。{% else %}Updates can only be started on the computer that runs this app.{% endif %}</p>
+    {% endif %}
+  </form>
+</section>
+
+<section class="panel" id="progress" {{ 'hidden' if not (st.running or st.log) }}>
+  <h2>{% if L == 'zh' %}進度{% else %}Progress{% endif %}: <span id="phase">{{ st.phase }}</span></h2>
+  <div class="bar big"><span id="bar" style="width: {{ (100 * st.done / st.total)|round|int if st.total else 0 }}%"></span></div>
+  <p class="hint"><span id="done">{{ st.done }}</span> / <span id="total">{{ st.total }}</span> · <span id="counts">{% for k, v in st.counts.items() %}{{ k }}: {{ v }} {% endfor %}</span></p>
+  <p class="bad" id="err" {{ 'hidden' if not st.error }}>{{ st.error or '' }}</p>
+  <pre class="log" id="log">{% for l in st.log %}{{ l }}
+{% endfor %}</pre>
+  <p id="finished" {{ 'hidden' if st.running or not st.log }}><a href="{{ url_for('feed') }}">{% if L == 'zh' %}查看最新消息 →{% else %}See the updated feed →{% endif %}</a></p>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>{% if L == 'zh' %}資料庫內容{% else %}In the database{% endif %}</h2>
+    <table class="table">
+      <thead><tr><th>{{ T.kind }}</th><th>{% if L == 'zh' %}筆數{% else %}Records{% endif %}</th><th>{% if L == 'zh' %}自動收集{% else %}Collected automatically{% endif %}</th><th>{{ T.fetched }}</th></tr></thead>
+      <tbody>{% for r in by_kind %}<tr><td>{{ kind_label(r.kind) }}</td><td>{{ r.n }}</td><td>{{ r.scraped }}</td><td>{{ (r.last or '—')[:16] }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>{% if L == 'zh' %}上次更新{% else %}Last update{% endif %}</h2>
+    {% if last %}
+    <dl class="facts-inline">
+      <dt>{% if L == 'zh' %}時間{% else %}Finished{% endif %}</dt><dd>{{ last.finished }}</dd>
+      <dt>{% if L == 'zh' %}深度{% else %}Depth{% endif %}</dt><dd>{{ last.mode }} · {{ last.sections|join(', ') }}</dd>
+      <dt>{% if L == 'zh' %}耗時{% else %}Took{% endif %}</dt><dd>{{ (last.seconds // 60)|int }} min {{ last.seconds % 60 }} s</dd>
+      <dt>{% if L == 'zh' %}網路請求{% else %}Requests{% endif %}</dt><dd>{{ last.fetch.requests }} ({% if L == 'zh' %}暫存命中{% else %}cache hits{% endif %} {{ last.fetch.cache_hits }}, {% if L == 'zh' %}失敗{% else %}failed{% endif %} {{ last.fetch.errors }})</dd>
+      {% for k, v in last.counts.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+    </dl>
+    {% else %}<p>—</p>{% endif %}
+  </section>
+</div>
+
+{% if units %}
+<section class="panel">
+  <h2>{% if L == 'zh' %}各單位收集結果{% else %}Per unit{% endif %} <small>({{ units|length }})</small></h2>
+  <table class="table compact">
+    <thead><tr><th>{% if L == 'zh' %}單位{% else %}Unit{% endif %}</th><th>{% if L == 'zh' %}公告／活動{% else %}Posts{% endif %}</th><th>{{ T.professor }}</th><th>{{ T.lab }}</th></tr></thead>
+    <tbody>
+    {% for u in units|sort(attribute='name_zh') %}
+      <tr><td><a href="{{ u.url }}" target="_blank" rel="noopener">{{ u.name_zh if L == 'zh' or not u.name_en else u.name_en }}</a>
+            {% if u.error or u.people_error %}<small class="bad">{{ u.error or u.people_error }}</small>{% endif %}</td>
+          <td>{{ u.posts if u.posts is defined else '—' }}</td>
+          <td>{{ u.professors if u.professors is defined else '—' }}</td>
+          <td>{{ u.labs if u.labs is defined else '—' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<script>
+(function () {
+  var running = {{ 'true' if st.running else 'false' }};
+  var form = document.querySelector('.update-form');
+  if (form) form.addEventListener('submit', function () { var b = document.getElementById('go'); if (b) b.disabled = true; });
+  function poll() {
+    fetch('{{ url_for("update_status") }}').then(function (r) { return r.json(); }).then(function (s) {
+      document.getElementById('progress').hidden = false;
+      document.getElementById('phase').textContent = s.phase;
+      document.getElementById('done').textContent = s.done;
+      document.getElementById('total').textContent = s.total;
+      document.getElementById('bar').style.width = (s.total ? Math.round(100 * s.done / s.total) : 0) + '%';
+      document.getElementById('counts').textContent = Object.keys(s.counts).map(function (k) { return k + ': ' + s.counts[k]; }).join('  ');
+      var log = document.getElementById('log');
+      log.textContent = s.log.join('\n');
+      log.scrollTop = log.scrollHeight;
+      var err = document.getElementById('err');
+      err.hidden = !s.error; err.textContent = s.error || '';
+      if (s.running) { setTimeout(poll, 2000); }
+      else { document.getElementById('finished').hidden = false; var b = document.getElementById('go'); if (b) b.disabled = false; }
+    }).catch(function () { setTimeout(poll, 5000); });
+  }
+  if (running) poll();
+})();
+</script>
+{% endblock %}

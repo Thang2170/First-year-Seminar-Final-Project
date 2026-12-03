@@ -34,4 +34,12 @@
 <div class="grid">
   {% for it in items %}{{ card(it, sources, dups, eq, tags) }}{% else %}<p class="empty">{{ T.no_results }}</p>{% endfor %}
 </div>
+{% if pages > 1 %}
+<nav class="pager">
+  {% set args = request.args.to_dict() %}
+  {% if page > 1 %}{% set _ = args.update(page=page - 1) %}<a href="{{ url_for('feed', **args) }}">← {{ T.prev }}</a>{% endif %}
+  <span>{{ T.page }} {{ page }} / {{ pages }} · {{ total }}</span>
+  {% if page < pages %}{% set _ = args.update(page=page + 1) %}<a href="{{ url_for('feed', **args) }}">{{ T.next }} →</a>{% endif %}
+</nav>
+{% endif %}
 {% endblock %}

@@ -5,7 +5,10 @@ This is stages 1-3 of the proposal: collect (JSON sources), process
 (standardize, fill dates, detect duplicates), store (SQLite).
 """
 import json
+import os
+import re
 import sqlite3
+import time
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -13,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 DB_PATH = ROOT / "nthu.db"
+SCRAPED = DATA / "scraped"
+SCRAPED_FILES = ("events.json", "people.json", "papers.json")
 
 SCHEMA = """
 CREATE TABLE sources (
@@ -46,6 +51,11 @@ CREATE TABLE items (
 );
 CREATE TABLE item_topics (item_id TEXT, topic_id TEXT);
 CREATE TABLE item_related (a TEXT, b TEXT);
+CREATE INDEX idx_items_kind ON items(kind, status);
+CREATE INDEX idx_item_topics ON item_topics(item_id);
+CREATE INDEX idx_item_topics_t ON item_topics(topic_id);
+CREATE INDEX idx_related_a ON item_related(a);
+CREATE INDEX idx_related_b ON item_related(b);
 CREATE TABLE profiles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT, interests TEXT, created TEXT
@@ -85,10 +95,40 @@ def _norm_title(s):
     return "".join(ch for ch in (s or "").lower() if ch.isalnum())
 
 
+def _key_title(s):
+    """Forwarded posts get prefixes like 【轉知】/【轉發】/[公告]; ignore them when comparing."""
+    s = re.sub(r"^\s*(?:[【\[［(（][^】\]］)）]{1,8}[】\]］)）]\s*)+", "", s or "")
+    return _norm_title(s)
+
+
+class DupIndex:
+    """Fast duplicate lookup for the thousands of scraped records: same kind and
+    same title (ignoring forwarding prefixes) from a different source."""
+
+    def __init__(self):
+        self.by_key = {}
+
+    def find(self, kind, title_en, title_zh, source):
+        for t in (title_zh, title_en):
+            k = _key_title(t)
+            if len(k) >= 6:
+                hit = self.by_key.get((kind, k))
+                if hit and hit[1] != source:
+                    return hit[0]
+        return None
+
+    def add(self, item_id, kind, title_en, title_zh, source):
+        for t in (title_zh, title_en):
+            k = _key_title(t)
+            if len(k) >= 6:
+                self.by_key.setdefault((kind, k), (item_id, source))
+
+
 def find_duplicate(con, kind, title_en, title_zh, source):
     """Return the id of an existing record that looks like the same announcement."""
     rows = con.execute(
-        "SELECT id, title_en, title_zh, source FROM items WHERE kind=? AND duplicate_of IS NULL AND status='approved'",
+        "SELECT id, title_en, title_zh, source FROM items WHERE kind=? AND duplicate_of IS NULL AND status='approved'"
+        " AND (source IS NULL OR source NOT LIKE 'web-%') AND (source IS NULL OR source != 'openalex')",
         (kind,)).fetchall()
     for r in rows:
         if r["source"] == source:
@@ -100,7 +140,7 @@ def find_duplicate(con, kind, title_en, title_zh, source):
     return None
 
 
-def insert_item(con, it, today, is_sample, status="approved"):
+def insert_item(con, it, today, is_sample, status="approved", index=None):
     pub = it.get("published")
     if pub is None and it.get("published_days") is not None:
         pub = (today + timedelta(days=it["published_days"])).isoformat()
@@ -120,7 +160,13 @@ def insert_item(con, it, today, is_sample, status="approved"):
     d_en, d_zh = _pair(it, "department")
     t_en, t_zh = (t_en or "").strip() or None, (t_zh or "").strip() or None
 
-    dup = find_duplicate(con, it["kind"], t_en, t_zh, it.get("source"))
+    dup = None
+    if index is not None:
+        dup = index.find(it["kind"], t_en, t_zh, it.get("source"))
+    if dup is None and it["kind"] not in ("professor", "lab", "paper"):
+        dup = find_duplicate(con, it["kind"], t_en, t_zh, it.get("source"))
+    if index is not None and dup is None:
+        index.add(it["id"], it["kind"], t_en, t_zh, it.get("source"))
     con.execute(
         """INSERT INTO items (id, kind, title_en, title_zh, summary_en, summary_zh,
            elig_en, elig_zh, dept_en, dept_zh, source, source_url, link, contact,
@@ -137,14 +183,60 @@ def insert_item(con, it, today, is_sample, status="approved"):
         con.execute("INSERT INTO item_related VALUES (?,?)", (it["id"], r))
 
 
-def build(today=None):
+def _keep_user_data():
+    """Profiles and organizer submissions live only in the database; carry them over."""
+    if not DB_PATH.exists():
+        return [], []
+    try:
+        old = sqlite3.connect(DB_PATH)
+        old.row_factory = sqlite3.Row
+        profiles = [dict(r) for r in old.execute("SELECT * FROM profiles")]
+        subs = [dict(r) for r in old.execute("SELECT * FROM items WHERE source='organizer-submit'")]
+        sub_topics = {}
+        for r in old.execute("SELECT item_id, topic_id FROM item_topics WHERE item_id IN "
+                             "(SELECT id FROM items WHERE source='organizer-submit')"):
+            sub_topics.setdefault(r[0], []).append(r[1])
+        old.close()
+        for sbm in subs:
+            sbm["_topics"] = sub_topics.get(sbm["id"], [])
+        return profiles, subs
+    except sqlite3.Error:
+        return [], []
+
+
+def _replace_db(tmp):
+    """Swap the new database in. On Windows a file that is open elsewhere cannot be
+    replaced, so retry for a few seconds (the web app closes its connection after
+    every request)."""
+    for _ in range(50):
+        try:
+            os.replace(tmp, DB_PATH)
+            return
+        except PermissionError:
+            time.sleep(0.2)
+    os.replace(tmp, DB_PATH)
+
+
+def build(today=None, include_scraped=True):
     today = today or date.today()
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    con = connect()
+    profiles, subs = _keep_user_data()
+    tmp = DB_PATH.with_suffix(".db.tmp")
+    if tmp.exists():
+        tmp.unlink()
+    con = sqlite3.connect(tmp)
+    con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
 
-    for s in read_json(DATA / "sources.json")["sources"]:
+    sources = list(read_json(DATA / "sources.json")["sources"])
+    if include_scraped:
+        for f in ("units.json", "papers.json"):
+            if (SCRAPED / f).exists():
+                sources += read_json(SCRAPED / f).get("sources", [])
+    seen_src = set()
+    for s in sources:
+        if s["id"] in seen_src:
+            continue
+        seen_src.add(s["id"])
         con.execute("INSERT INTO sources VALUES (?,?,?,?,?)",
                     (s["id"], s["channel"], s["en"], s["zh"], s["url"]))
 
@@ -156,16 +248,39 @@ def build(today=None):
         con.execute("INSERT INTO topic_edges VALUES (?,?,?)", (a, b, w))
 
     counts = {}
-    for fname, is_sample in (("items_real.json", False), ("items_nthumods.json", False),
-                             ("items_sample.json", True)):
-        path = DATA / fname
+    files = [(DATA / "items_real.json", False), (DATA / "items_nthumods.json", False),
+             (DATA / "items_sample.json", True)]
+    if include_scraped:
+        files += [(SCRAPED / f, False) for f in SCRAPED_FILES]
+    index = DupIndex()
+    seen_ids = set()
+    for path, is_sample in files:
         if not path.exists():
             continue
         for it in read_json(path)["items"]:
-            insert_item(con, it, today, is_sample=it.get("is_sample", is_sample))
-            counts[fname] = counts.get(fname, 0) + 1
+            if it["id"] in seen_ids:
+                continue
+            if it.get("source") and it["source"] not in seen_src:
+                continue
+            seen_ids.add(it["id"])
+            insert_item(con, it, today, is_sample=it.get("is_sample", is_sample), index=index)
+            counts[path.name] = counts.get(path.name, 0) + 1
+
+    # bring back what users created in the app
+    for p in profiles:
+        con.execute("INSERT INTO profiles (id, name, interests, created) VALUES (?,?,?,?)",
+                    (p["id"], p["name"], p["interests"], p["created"]))
+    for sbm in subs:
+        if sbm["id"] in seen_ids:
+            continue
+        topics = sbm.pop("_topics", [])
+        cols = ",".join(sbm.keys())
+        con.execute(f"INSERT INTO items ({cols}) VALUES ({','.join('?' * len(sbm))})", list(sbm.values()))
+        for t in topics:
+            con.execute("INSERT INTO item_topics VALUES (?,?)", (sbm["id"], t))
     con.commit()
     con.close()
+    _replace_db(tmp)
     return counts
 
 

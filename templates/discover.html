@@ -52,8 +52,9 @@
     <p class="empty">{{ T.no_results }}</p>
   {% endif %}
   {% for kind, rows in groups %}
-    <section class="group">
-      <h3 class="group-h">{{ kind_label(kind) }} <small>{{ rows|length }}</small></h3>
+    <section class="group" id="{{ kind }}">
+      <h3 class="group-h">{{ kind_label(kind) }} <small>{{ full[kind] }}</small>
+        {% if full[kind] > rows|length %}<a class="more" href="{{ url_for('discover', q=q, all=kind) }}#{{ kind }}">{{ T.more }} ({{ full[kind] - rows|length }})</a>{% endif %}</h3>
       <div class="grid">
       {% for r in rows %}
         {% set reason %}{% if r.path %}{% for t in r.path %}{{ topic_name(t) }}{{ ' → ' if not loop.last }}{% endfor %}{% endif %}{% if r.text_hit %}{{ ' · ' if r.path }}{{ T.matched_text }}{% endif %}{% endset %}

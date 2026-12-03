@@ -6,9 +6,10 @@ Run:  python db.py    (build the database once)
 import json
 import math
 import re
+import threading
 from datetime import date, datetime
 
-from flask import Flask, abort, g, redirect, render_template, request, url_for
+from flask import Flask, abort, g, jsonify, redirect, render_template, request, url_for
 
 import bilingual
 import db
@@ -17,7 +18,8 @@ import discovery
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
 
-KINDS = ["announcement", "event", "funding", "program", "professor", "lab", "department", "course"]
+KINDS = ["announcement", "event", "funding", "program", "professor", "lab", "paper", "department", "course"]
+PER_PAGE = 60
 FEED_KINDS = ["announcement", "event", "funding"]
 
 UI = {
@@ -27,7 +29,9 @@ UI = {
         "sources": "Sources", "submit": "Submit", "review": "Review",
         "search_ph": "Try: avionics, business, 航空電子, IBP, security", "search": "Search",
         "announcement": "Announcement", "event": "Event", "funding": "Funding", "program": "Program",
-        "professor": "Professor", "lab": "Lab", "department": "Department", "course": "Course",
+        "professor": "Professor", "lab": "Lab", "department": "Department", "course": "Course", "paper": "Paper",
+        "original_only": "English original (research)", "update_data": "Update data", "more": "more",
+        "page": "Page", "prev": "Newer", "next": "Older", "collect_note": "Collection note",
         "deadline": "Deadline", "date": "Date", "published": "Published", "closed": "Closed",
         "days_left": "days left", "days_to_event": "in {n} days", "today": "today", "sample": "Sample", "real": "Real source",
         "submitted": "Organizer submission",
@@ -50,7 +54,9 @@ UI = {
         "sources": "資訊來源", "submit": "投稿", "review": "審核",
         "search_ph": "例如：航空電子、商管、avionics、IBP、資安", "search": "搜尋",
         "announcement": "公告", "event": "活動", "funding": "獎助", "program": "學程",
-        "professor": "教授", "lab": "實驗室", "department": "系所", "course": "課程",
+        "professor": "教授", "lab": "實驗室", "department": "系所", "course": "課程", "paper": "論文",
+        "original_only": "英文原文（學術論文）", "update_data": "更新資料", "more": "更多",
+        "page": "頁", "prev": "較新", "next": "較舊", "collect_note": "收錄說明",
         "deadline": "截止日", "date": "日期", "published": "發布", "closed": "已截止",
         "days_left": "天後截止", "days_to_event": "{n} 天後", "today": "今天", "sample": "範例", "real": "真實來源",
         "submitted": "主辦單位投稿",
@@ -73,6 +79,7 @@ CHANNEL_ZH = {
     "Online bulletin board": "線上公告", "Mailing list": "郵件列表", "Department website": "系所網站",
     "Physical bulletin board": "實體公布欄", "Digital screen": "電子看板", "Institutional page": "行政單位網頁",
     "Program website": "學程網站", "Organizer submission": "主辦單位投稿", "Course catalogue": "課程資料",
+    "Research database": "學術資料庫",
 }
 
 
@@ -173,9 +180,18 @@ def duplicates_map():
 
 
 def card_ctx(items):
+    ids = [i["id"] for i in items]
+    tags = {i: [] for i in ids}
+    con = get_db()
+    for k in range(0, len(ids), 500):
+        chunk = ids[k:k + 500]
+        for r in con.execute(f"SELECT item_id, topic_id FROM item_topics WHERE item_id IN ({','.join('?' * len(chunk))})",
+                             chunk):
+            tags[r[0]].append(r[1])
     return {"sources": sources_map(), "dups": duplicates_map(),
-            "eq": {i["id"]: bilingual.score(bilingual.check(i)) for i in items},
-            "tags": {i["id"]: topics_of(i["id"]) for i in items}}
+            # research papers are English originals: no equivalence score
+            "eq": {i["id"]: bilingual.score(bilingual.check(i)) for i in items if i["translation"] != "original_only"},
+            "tags": tags}
 
 
 # ---------- pages ----------
@@ -198,6 +214,10 @@ def feed():
     # open deadlines first (soonest first), then everything else by publish date
     rows.sort(key=lambda r: r["published"] or "", reverse=True)
     rows.sort(key=lambda r: (0, r["deadline"]) if r["deadline"] and r["deadline"] >= today else (1, ""))
+    page = max(1, request.args.get("page", 1, type=int))
+    pages = max(1, math.ceil(len(rows) / PER_PAGE))
+    total = len(rows)
+    rows = rows[(page - 1) * PER_PAGE:page * PER_PAGE]
     all_topics = con.execute("SELECT id FROM topics ORDER BY name_en").fetchall()
     stats = {
         "records": con.execute("SELECT COUNT(*) FROM items WHERE duplicate_of IS NULL AND status='approved'").fetchone()[0],
@@ -205,7 +225,8 @@ def feed():
         "real": con.execute("SELECT COUNT(*) FROM items WHERE is_sample=0 AND status='approved' AND source_url IS NOT NULL").fetchone()[0],
     }
     return render_template("feed.html", items=rows, kind=kind, topic=topic, show_expired=show_expired,
-                           all_topics=[t[0] for t in all_topics], kinds=KINDS, stats=stats, **card_ctx(rows))
+                           all_topics=[t[0] for t in all_topics], kinds=KINDS, stats=stats, page=page, pages=pages,
+                           total=total, **card_ctx(rows))
 
 
 @app.route("/discover")
@@ -217,12 +238,17 @@ def discover():
     if res:
         for r in res["results"]:
             groups.setdefault(r["item"]["kind"], []).append(r)
-    order = ["professor", "lab", "department", "program", "course", "funding", "announcement", "event"]
-    items = [r["item"] for r in res["results"]] if res else []
+    order = ["professor", "lab", "department", "program", "course", "funding", "announcement", "event", "paper"]
+    full = {k: len(v) for k, v in groups.items()}
+    show_all = request.args.get("all", "")
+    for k in groups:
+        if k != show_all:
+            groups[k] = groups[k][:24]
+    items = [r["item"] for v in groups.values() for r in v]
     graph = topic_graph_svg(res) if res and res["seeds"] else None
     all_topics = discovery.Graph(con).topics
     return render_template("discover.html", q=q, res=res, groups=[(k, groups[k]) for k in order if k in groups],
-                           graph=graph, all_topics=all_topics, **card_ctx(items))
+                           graph=graph, all_topics=all_topics, full=full, **card_ctx(items))
 
 
 def topic_graph_svg(res):
@@ -260,7 +286,7 @@ def item(item_id):
     it = con.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
     if not it:
         abort(404)
-    issues = bilingual.check(it)
+    issues = [] if it["translation"] == "original_only" else bilingual.check(it)
     dup_of = con.execute("SELECT * FROM items WHERE id=?", (it["duplicate_of"],)).fetchone() if it["duplicate_of"] else None
     copies = con.execute("SELECT * FROM items WHERE duplicate_of=?", (it["id"],)).fetchall()
     related = con.execute(
@@ -303,9 +329,16 @@ def profile():
 @app.route("/quality")
 def quality():
     con = get_db()
-    rows = con.execute("SELECT * FROM items WHERE status='approved'").fetchall()
+    rows = con.execute("SELECT * FROM items WHERE status='approved' AND translation != 'original_only'").fetchall()
     checked = [(r, bilingual.check(r)) for r in rows]
     flagged = sorted([(r, i, bilingual.score(i)) for r, i in checked if i], key=lambda x: x[2])
+    kind = request.args.get("kind", "")
+    shown = [f for f in flagged if not kind or f[0]["kind"] == kind]
+    by_kind = {}
+    for r, i in checked:
+        k = by_kind.setdefault(r["kind"], [0, 0])
+        k[0] += 1
+        k[1] += bool(i)
     today = date.today().isoformat()
     expired = [r for r in rows if r["deadline"] and r["deadline"] < today]
     dups = [r for r in rows if r["duplicate_of"]]
@@ -313,8 +346,10 @@ def quality():
     for r in rows:
         by_tr[r["translation"]] = by_tr.get(r["translation"], 0) + 1
     avg = round(sum(bilingual.score(i) for _, i in checked) / max(1, len(checked)))
-    return render_template("quality.html", flagged=flagged, total=len(rows), avg=avg, expired=expired,
-                           dups=dups, by_tr=by_tr, sources=sources_map())
+    n_papers = con.execute("SELECT COUNT(*) FROM items WHERE translation='original_only'").fetchone()[0]
+    return render_template("quality.html", flagged=flagged, shown=shown[:150], n_shown=len(shown), kind=kind,
+                           by_kind=by_kind, total=len(rows), avg=avg, expired=expired[:100], n_expired=len(expired),
+                           dups=dups[:100], n_dups=len(dups), by_tr=by_tr, sources=sources_map(), n_papers=n_papers)
 
 
 @app.route("/sources")
@@ -373,6 +408,85 @@ def review():
     pending = con.execute("SELECT * FROM items WHERE status='pending' ORDER BY id DESC").fetchall()
     checks = {p["id"]: bilingual.check(p) for p in pending}
     return render_template("review.html", pending=pending, checks=checks, new=request.args.get("new"))
+
+
+# ---------- automatic update (scrapers) ----------
+
+_update_lock = threading.Lock()
+_update_status = None
+
+
+def _status():
+    global _update_status
+    if _update_status is None:
+        from scrapers.pipeline import Status
+        _update_status = Status()
+    return _update_status
+
+
+def _run_update(mode, sections):
+    from scrapers import pipeline
+    st = _status()
+    try:
+        pipeline.run(mode, sections, status=st)
+        st.set(phase="rebuilding the database", running=True)
+        counts = db.build()
+        _topic_cache.clear()
+        st.say("database rebuilt: " + ", ".join(f"{n} from {f}" for f, n in counts.items()))
+    except Exception as e:  # shown on the page
+        st.set(error=f"{type(e).__name__}: {e}")
+        st.say(f"update failed: {e}")
+    finally:
+        st.set(running=False, phase="finished")
+        _update_lock.release()
+
+
+def _local_request():
+    return request.remote_addr in ("127.0.0.1", "::1", "localhost")
+
+
+@app.route("/update", methods=["GET", "POST"])
+def update():
+    from scrapers import pipeline
+    if request.method == "POST":
+        if not _local_request():
+            abort(403)
+        mode = request.form.get("mode") if request.form.get("mode") in pipeline.MODES else "quick"
+        sections = [s for s in request.form.getlist("section") if s in pipeline.SECTIONS] or list(pipeline.SECTIONS)
+        if _update_lock.acquire(blocking=False):
+            st = _status()
+            st.set(running=True, phase="starting", error=None, done=0, total=0)
+            threading.Thread(target=_run_update, args=(mode, sections), daemon=True).start()
+        return redirect(url_for("update"))
+    con = get_db()
+    last = None
+    lr = db.SCRAPED / "last_run.json"
+    if lr.exists():
+        last = json.loads(lr.read_text(encoding="utf-8"))
+    by_kind = con.execute(
+        """SELECT kind, COUNT(*) AS n, SUM(CASE WHEN source LIKE 'web-%' OR source='openalex' THEN 1 ELSE 0 END) AS scraped,
+                  MAX(fetched_at) AS last FROM items WHERE status='approved' GROUP BY kind ORDER BY n DESC""").fetchall()
+    units = []
+    up = db.SCRAPED / "units.json"
+    if up.exists():
+        # counts come from the database, so units left out of a partial run keep theirs;
+        # errors come from the last run that read the unit
+        counts = {}
+        for r in con.execute("SELECT source, kind, COUNT(*) AS n FROM items WHERE source LIKE 'web-%' GROUP BY source, kind"):
+            c = counts.setdefault(r["source"][4:], {"posts": 0, "professors": 0, "labs": 0})
+            key = {"professor": "professors", "lab": "labs"}.get(r["kind"], "posts")
+            c[key] += r["n"]
+        info = (last or {}).get("units", {})
+        for u in json.loads(up.read_text(encoding="utf-8"))["units"]:
+            err = {k: v for k, v in info.get(u["id"], {}).items() if k in ("error", "people_error")}
+            units.append(dict(u, **counts.get(u["id"], {"posts": 0, "professors": 0, "labs": 0}), **err))
+    return render_template("update.html", st=_status().snapshot(), last=last, by_kind=by_kind, units=units,
+                           modes=pipeline.MODES, sections=pipeline.SECTIONS, local=_local_request())
+
+
+@app.route("/update/status")
+def update_status():
+    return jsonify(_status().snapshot())
 
 
 @app.errorhandler(404)

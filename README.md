@@ -27,13 +27,56 @@ python db.py
 python app.py
 ```
 
-Then open <http://localhost:5000>. `python db.py` rebuilds `nthu.db` from the files in `data/`. Run it again after editing the data, and to reset the demo; it deletes submissions and profiles. Sample deadlines are set relative to the day you build, so the demo never looks out of date.
+Then open <http://localhost:5000>. `python db.py` rebuilds `nthu.db` from the files in `data/` and `data/scraped/`. Run it again after editing the data. Organizer submissions and interest profiles are kept across rebuilds; delete `nthu.db` to reset the demo completely. Sample deadlines are set relative to the day you build, so the demo never looks out of date.
 
-Tests (standard library only). Note: the tests rebuild `nthu.db`, which clears demo submissions and profiles.
+Tests (standard library and Flask only, no network). Note: the tests rebuild `nthu.db`; submissions and profiles are kept. Do not run them while an update is running, because both rebuild the database.
 
 ```powershell
 python -m unittest discover -s tests
 ```
+
+## Collecting live NTHU data (Update data button)
+
+The **Update data** page (top menu) collects fresh data from public NTHU web pages and rebuilds the database when it finishes. It shows progress, a log, the counts per type and a per-unit table. Updates can only be started from the computer that runs the app (requests from other machines are refused).
+
+What it collects:
+
+| Section | Source | What becomes a record |
+|---|---|---|
+| Announcements, events, funding | About 130 unit websites (offices, colleges, departments, institutes, programs) read from the official unit directory (www.nthu.edu.tw/units/education) plus the main offices and the campus bulletin board (`scrapers/units.py`) | Each post: title, date, the page text, both language versions where the site has an English page, deadline or event date found in the text, topic tags |
+| Professors and labs | The faculty pages (專任師資) of each department | Name in Chinese and English, title, research areas, education, lab name and link. No emails or phone numbers are stored |
+| Research papers | [OpenAlex](https://openalex.org), an open catalogue of research papers, filtered to NTHU | Recent and most-cited NTHU papers from the last 3 years, linked to the NTHU professors who wrote them |
+
+Two depths: **Quick** (newest list pages and a few full posts per site, about 5–10 minutes) and **Full** (a year of posts, English pages and professor profile pages, about 30–60 minutes or more).
+
+The same collector runs from the command line:
+
+```powershell
+python -m scrapers.pipeline --mode quick
+```
+```powershell
+python -m scrapers.pipeline --mode full --only people --units phys,dcs
+```
+
+A run limited with `--units` adds to the saved data: the records of all other units are kept.
+
+The committed snapshot comes from a Full run on 2026-12-04 (about 35 minutes, 4,200 requests; the events section was then re-read from the page cache with improved date and deadline rules, so `last_run.json` describes that shorter run): 129 unit websites, 3,130 announcements, events and funding calls from the past year, 830 professors, 150 labs, and 1,086 NTHU papers (223 linked to an NTHU professor's page). 39 requests failed: a few unit sites no longer exist (for example rnd, iacollab, icei) and a few pages refused access.
+
+Results are written to `data/scraped/` (`events.json`, `people.json`, `papers.json`, `units.json`, `last_run.json`), so the collected data can be committed and the app works without running the scraper again.
+
+**Being polite to NTHU servers.** The collector follows each site's `robots.txt`, waits at least one second between requests to the same site, identifies itself with a plain User-Agent, and caches pages in `data/cache/` (not committed) so a second run mostly reads from disk.
+
+**How it reads the pages.** Most NTHU sites run on the same CMS (`*.site.nthu.edu.tw`), so one parser handles list pages, post pages, tab panels and faculty cards (`scrapers/rpage.py`, `scrapers/faculty.py`). Other sites use a generic "link with a date next to it" reader. Some lists show no dates; because post numbers grow over time, their dates are estimated from the numbers of dated bulletin posts and shown as estimated.
+
+**OpenAlex limits.** Without a key OpenAlex shares a small daily budget per network. To use your own free key, set it before starting the app:
+
+```powershell
+$env:OPENALEX_API_KEY = "your-key"
+```
+
+**Known gaps.** Some faculty pages (for example Psychology and Electrical Engineering) load their lists with a script the collector cannot read, so they have no professors; a few departments have no recognisable faculty link. English names are often missing in Quick mode. Unit sites that are offline are listed in the per-unit table with their error. Scraped records are not hand-checked: their topic tags, kinds (event, funding…) and deadlines are guesses from keywords and dates in the text.
+
+`truststore` (in `requirements.txt`) is optional. It lets Python use the Windows certificate store, which some NTHU sites need for HTTPS to work.
 
 ## Data: what is real and what is not
 
@@ -56,7 +99,7 @@ python -m unittest discover -s tests
 
   One scholarship is deliberately posted twice, on two channels.
 * **ICIP** could not be identified on NTHU's websites, so it stays a clearly labelled placeholder. Replace it once you know the official name.
-* **`data/topics.json`.** The hand-built knowledge graph: 40 fields and 88 weighted links between them. Edit the weights to tune discovery.
+* **`data/topics.json`.** The hand-built knowledge graph: 63 fields and 148 weighted links between them (the 23 newer fields, such as physics, chemistry, law and psychology, were added so collected records from every college can be tagged). Edit the weights to tune discovery.
 
 ### NTHUMods course data
 
@@ -82,7 +125,12 @@ discovery.py      topic graph, search expansion, ranking, recommendations
 bilingual.py      fact extraction (dates incl. ROC years, NT$ / 萬元 amounts, emails, links) and equivalence check
 data/             sources.json, topics.json, items_real.json, items_sample.json
 templates/        Jinja pages; static/style.css
-scrapers/         optional NTHUMods fetcher (not run)
+scrapers/         live collector: pipeline.py (runs everything), fetch.py (polite cached fetcher),
+                  rpage.py / extract.py (NTHU CMS pages, dates, kinds), faculty.py (professors, labs),
+                  events.py (posts), openalex.py (papers), tagging.py (topic tags), units.py (unit list);
+                  nthumods_courses.py (optional, not run)
+data/scraped/     output of the last collection run (committed snapshot)
+data/cache/       page cache of the collector (not committed)
 tests/            unittest suite
 ```
 
@@ -92,5 +140,6 @@ Everything works offline. There are no CDN scripts or web fonts, and the graph i
 
 * Search is topic-graph based, not semantic embeddings. It is explainable and predictable, but it only knows the links someone has entered.
 * The equivalence check compares extracted facts, not meaning. A wrong translation that keeps all the dates and numbers will pass.
-* Duplicate detection compares titles only (similarity of 90% or more, from different channels).
+* Duplicate detection compares titles only (similarity of 90% or more, from different channels; collected posts are matched by exact title after removing prefixes such as 【轉知】).
+* Collected data is only as good as the unit websites: posts without dates get estimated dates, and kinds, deadlines and topic tags of collected records are keyword guesses.
 * No login: the interest profile is remembered with a browser cookie; review/approve is open to anyone.

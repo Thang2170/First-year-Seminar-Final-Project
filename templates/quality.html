@@ -11,20 +11,36 @@
   <div class="stat"><strong>{{ total }}</strong><span>{% if L == 'zh' %}筆資料已檢查{% else %}records checked{% endif %}</span></div>
   <div class="stat"><strong>{{ flagged|length }}</strong><span>{% if L == 'zh' %}筆中英不對等{% else %}not equivalent{% endif %}</span></div>
   <div class="stat"><strong>{{ avg }}%</strong><span>{% if L == 'zh' %}平均對等度{% else %}average equivalence{% endif %}</span></div>
-  <div class="stat"><strong>{{ dups|length }}</strong><span>{% if L == 'zh' %}筆重複已合併{% else %}duplicates merged{% endif %}</span></div>
-  <div class="stat"><strong>{{ expired|length }}</strong><span>{% if L == 'zh' %}筆已截止{% else %}past deadline{% endif %}</span></div>
+  <div class="stat"><strong>{{ n_dups }}</strong><span>{% if L == 'zh' %}筆重複已合併{% else %}duplicates merged{% endif %}</span></div>
+  <div class="stat"><strong>{{ n_expired }}</strong><span>{% if L == 'zh' %}筆已截止{% else %}past deadline{% endif %}</span></div>
 </div>
 
 <section class="panel">
-  <h2>{% if L == 'zh' %}中英不對等的資料{% else %}Records where the two languages differ{% endif %}</h2>
+  <h2>{% if L == 'zh' %}各類資料的雙語缺口{% else %}Language gaps by type{% endif %}</h2>
+  <table class="table">
+    <thead><tr><th>{{ T.kind }}</th><th>{% if L == 'zh' %}筆數{% else %}Records{% endif %}</th><th>{% if L == 'zh' %}中英不對等{% else %}Not equivalent{% endif %}</th><th></th></tr></thead>
+    <tbody>
+    {% for k, v in by_kind|dictsort %}
+      <tr><td><a href="{{ url_for('quality', kind=k) }}">{{ kind_label(k) }}</a></td><td>{{ v[0] }}</td><td>{{ v[1] }}</td>
+          <td><span class="bar"><span style="width: {{ (100 * v[1] / v[0])|round|int if v[0] else 0 }}%"></span></span> {{ (100 * v[1] / v[0])|round|int if v[0] else 0 }}%</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if n_papers %}<p class="hint">{% if L == 'zh' %}另有 {{ n_papers }} 篇英文學術論文不列入計算（論文本來就以英文發表）。{% else %}{{ n_papers }} research papers are not counted: papers are published in English by design.{% endif %}</p>{% endif %}
+</section>
+
+<section class="panel">
+  <h2>{% if L == 'zh' %}中英不對等的資料{% else %}Records where the two languages differ{% endif %}
+    {% if kind %}· {{ kind_label(kind) }} <a class="more" href="{{ url_for('quality') }}">{{ T.all }}</a>{% endif %}
+    <small>{% if n_shown > shown|length %}({% if L == 'zh' %}顯示最差的 {{ shown|length }} 筆，共 {{ n_shown }} 筆{% else %}showing the worst {{ shown|length }} of {{ n_shown }}{% endif %}){% endif %}</small></h2>
   <table class="table">
     <thead><tr><th>{{ T.eq_score }}</th><th>{% if L == 'zh' %}資料{% else %}Record{% endif %}</th><th>{{ T.translation }}</th><th>{{ T.issues }}</th></tr></thead>
     <tbody>
-    {% for r, issues, sc in flagged %}
+    {% for r, issues, sc in shown %}
       <tr>
         <td><span class="score s{{ sc // 25 }}">{{ sc }}%</span></td>
         <td><a href="{{ url_for('item', item_id=r.id) }}">{{ pick(r, 'title').text }}</a><br><small>{{ sources[r.source]['name_' ~ L] }}</small></td>
-        <td><span class="badge tr-{{ r.translation }}">{{ T[r.translation] }}</span></td>
+        <td><span class="badge tr-{{ r.translation }}">{{ T[r.translation] or r.translation }}</span></td>
         <td><ul class="issues">{% for i in issues %}<li class="sev-{{ i.severity }}">{{ i[L] }}</li>{% endfor %}</ul></td>
       </tr>
     {% endfor %}
@@ -41,7 +57,7 @@
     <h2>{% if L == 'zh' %}已截止（自動從推薦中移除）{% else %}Past deadline (hidden from recommendations){% endif %}</h2>
     <ul class="plain">{% for r in expired %}<li><a href="{{ url_for('item', item_id=r.id) }}">{{ pick(r, 'title').text }}</a> — {{ r.deadline }}</li>{% else %}<li>—</li>{% endfor %}</ul>
     <h2>{{ T.translation }}</h2>
-    <ul class="plain">{% for k, n in by_tr.items() %}<li><span class="badge tr-{{ k }}">{{ T[k] }}</span> {{ n }}</li>{% endfor %}</ul>
+    <ul class="plain">{% for k, n in by_tr.items() %}<li><span class="badge tr-{{ k }}">{{ T[k] or k }}</span> {{ n }}</li>{% endfor %}</ul>
   </section>
 </div>
 {% endblock %}
