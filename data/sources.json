@@ -1,0 +1,23 @@
+{
+  "_note": "Information channels (source mapping). 'channel' = how the information reaches students today.",
+  "sources": [
+    {"id": "bulletin-online", "channel": "Online bulletin board", "en": "NTHU online bulletin board", "zh": "清華大學線上公告", "url": "https://www.nthu.edu.tw/"},
+    {"id": "mail-ee", "channel": "Mailing list", "en": "EE department mailing list (sample)", "zh": "電機系郵件列表（範例）", "url": null},
+    {"id": "mail-pme", "channel": "Mailing list", "en": "PME department mailing list (sample)", "zh": "動機系郵件列表（範例）", "url": null},
+    {"id": "dept-web", "channel": "Department website", "en": "Department and lab websites", "zh": "系所及實驗室網站", "url": null},
+    {"id": "physical-board", "channel": "Physical bulletin board", "en": "Physical bulletin boards (digital submission)", "zh": "實體公布欄（數位投稿）", "url": null},
+    {"id": "screen-library", "channel": "Digital screen", "en": "Library digital screens", "zh": "圖書館電子看板", "url": null},
+    {"id": "research-office", "channel": "Institutional page", "en": "Office of Research and Development", "zh": "研究發展處", "url": null},
+    {"id": "scholarship-office", "channel": "Institutional page", "en": "Scholarship and financial aid pages", "zh": "獎助學金公告", "url": null},
+    {"id": "global-affairs", "channel": "Institutional page", "en": "Office of Global Affairs", "zh": "全球事務處", "url": null},
+    {"id": "program-site", "channel": "Program website", "en": "Academic program websites", "zh": "學程網站", "url": null},
+    {"id": "organizer-submit", "channel": "Organizer submission", "en": "Submitted through this system", "zh": "透過本系統投稿", "url": null},
+    {"id": "nthumods", "channel": "Course catalogue", "en": "NTHUMods course data", "zh": "NTHUMods 課程資料", "url": "https://nthumods.com/"},
+    {"id": "nthu-web", "channel": "Department website", "en": "Official NTHU websites", "zh": "清華大學官方網站", "url": "https://www.nthu.edu.tw/"},
+    {"id": "ibp-site", "channel": "Program website", "en": "IBP website (Tsing Hua College)", "zh": "清華學院國際學士班網站", "url": "https://ibp.nthu.edu.tw/"},
+    {"id": "ibba-site", "channel": "Program website", "en": "IBBA website (College of Technology Management)", "zh": "IBBA網站（科技管理學院）", "url": "https://ibba.site.nthu.edu.tw/"},
+    {"id": "tse-site", "channel": "Program website", "en": "TSE website", "zh": "台北政經學院網站", "url": "https://www.tse.nthu.edu.tw/"},
+    {"id": "eecs-site", "channel": "Department website", "en": "College of EECS English website", "zh": "電機資訊學院英文網站", "url": "https://eecs-en.site.nthu.edu.tw/"},
+    {"id": "oga-site", "channel": "Institutional page", "en": "Office of Global Affairs website", "zh": "全球事務處網站", "url": "https://oga.site.nthu.edu.tw/"}
+  ]
+}

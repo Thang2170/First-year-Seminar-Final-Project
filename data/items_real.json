@@ -1,0 +1,1249 @@
+{
+  "_note": "REAL records collected on 2026-11-29 from public NTHU web pages (source_url on every record). Names are copied from the pages. English summaries paraphrase the pages; where a page was only in one language, the other language was written for this prototype and the record is marked translation = needs_review. Topic tags were assigned by the prototype team, not by NTHU. Verify against the source page before relying on any detail.",
+  "items": [
+    {
+      "id": "real-ibp",
+      "kind": "program",
+      "title": {
+        "en": "Tsing Hua College International Bachelor Degree Program (IBP)",
+        "zh": "清華學院國際學士班（IBP）"
+      },
+      "summary": {
+        "en": "Four-year bachelor's program for international and overseas Chinese students, run by Tsing Hua College. Five tracks: International Chinese Language with Multiple Disciplines (mainly taught in Chinese), and the English-taught Electrical Engineering & Computer Science, Business Management, Engineering Technology and Education Sciences tracks. Fall intake only; applications usually run from October to the following April, with three rounds of results. Transfer students are not accepted, and there is no master's program.",
+        "zh": "由清華學院開設之四年制學士班，招收國際學生及僑生。共五個學程：華語與專業學科（以中文授課為主），以及以英文授課之電機資訊科技、商業管理、工程技術與教育科學。僅秋季入學；申請期間通常為每年十月至隔年四月，分三梯次放榜。不接受轉學生，亦未設碩士班。"
+      },
+      "eligibility": {
+        "en": "International students and overseas Chinese students (different admission pathways). English-taught tracks: IELTS 6.0 or equivalent. Chinese-language track: TOCFL A2 or HSK 4 or equivalent.",
+        "zh": "國際學生及僑生（依身分適用不同入學管道）。英語授課學程：IELTS 6.0或同等程度。華語學程：TOCFL A2或HSK 4或同等程度。"
+      },
+      "department": {
+        "en": "Tsing Hua College",
+        "zh": "清華學院"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/faq.html",
+      "link": "https://nthuibp-admission.vm.nthu.edu.tw/",
+      "contact": "ibp@my.nthu.edu.tw",
+      "topics": [
+        "intl",
+        "chinese",
+        "business",
+        "education",
+        "eecs",
+        "engineering"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp-a",
+        "real-ibp-eecs",
+        "real-ibp-bm",
+        "real-ibp-et",
+        "real-ibp-edu",
+        "real-ibp-apply-2027"
+      ]
+    },
+    {
+      "id": "real-ibp-a",
+      "kind": "program",
+      "title": {
+        "en": "IBP track: International Chinese Language with Multiple Disciplines",
+        "zh": "國際學士班：華語與專業學科"
+      },
+      "summary": {
+        "en": "Taught mainly in Chinese. Years 1-2 focus on professional Chinese courses; years 3-4 offer an applied Chinese path or courses in a second specialty. Degree: Bachelor of Arts. (The Office of Global Affairs lists this as Group A.)",
+        "zh": "以中文授課為主。一、二年級以專業華語課程為主；三、四年級可選擇應用華語路徑或第二專長課程。授予文學學士學位。（全球事務處將其列為A組。）"
+      },
+      "eligibility": {
+        "en": "TOCFL A2 or above, or equivalent such as HSK 4.",
+        "zh": "TOCFL A2以上，或HSK 4等同等程度。"
+      },
+      "department": {
+        "en": "Tsing Hua College",
+        "zh": "清華學院"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/ertss-Chinese-Language.html",
+      "contact": "ibp@my.nthu.edu.tw",
+      "topics": [
+        "chinese",
+        "intl",
+        "education"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp"
+      ]
+    },
+    {
+      "id": "real-ibp-eecs",
+      "kind": "program",
+      "title": {
+        "en": "IBP track: Electrical Engineering & Computer Science (English-taught)",
+        "zh": "國際學士班：電機資訊科技（英文學程）"
+      },
+      "summary": {
+        "en": "Four-year program combining hardware and software. From year 2 to year 4 students continue in the Interdisciplinary Program of EECS, Division of Global Students (EECS-GS). Degree: Bachelor of Science.",
+        "zh": "四年制學程，結合硬體與軟體。二至四年級轉入電資院學士班國際學生組（EECS-GS）就讀。授予理學學士學位。"
+      },
+      "eligibility": {
+        "en": "IBP applicants; IELTS 6.0 or equivalent.",
+        "zh": "國際學士班申請者；IELTS 6.0或同等程度。"
+      },
+      "department": {
+        "en": "Tsing Hua College / College of EECS",
+        "zh": "清華學院／電機資訊學院"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/ertss-EECS.html",
+      "contact": "ibp@my.nthu.edu.tw",
+      "topics": [
+        "eecs",
+        "ic",
+        "embedded",
+        "software",
+        "intl"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp",
+        "real-eecs-gs"
+      ]
+    },
+    {
+      "id": "real-ibp-bm",
+      "kind": "program",
+      "title": {
+        "en": "IBP track: Business Management",
+        "zh": "國際學士班：商業管理"
+      },
+      "summary": {
+        "en": "English-taught track. From year 2 to year 4 students switch to the International Bachelor of Business Administration Program (IBBA) in the College of Technology Management. Degree: Bachelor of Business Administration.",
+        "zh": "以英文授課之學程。二至四年級轉入科技管理學院之科管院學士班國際學程（IBBA）。授予企業管理學士學位。"
+      },
+      "eligibility": {
+        "en": "IBP applicants; IELTS 6.0 or equivalent.",
+        "zh": "國際學士班申請者；IELTS 6.0或同等程度。"
+      },
+      "department": {
+        "en": "Tsing Hua College / College of Technology Management",
+        "zh": "清華學院／科技管理學院"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/ertss-businessmanagement.html",
+      "contact": "ibp@my.nthu.edu.tw",
+      "topics": [
+        "business",
+        "finance",
+        "marketing",
+        "techmgmt",
+        "intl"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp",
+        "real-ibba"
+      ]
+    },
+    {
+      "id": "real-ibp-et",
+      "kind": "program",
+      "title": {
+        "en": "IBP track: Engineering Technology",
+        "zh": "國際學士班：工程技術"
+      },
+      "summary": {
+        "en": "English-taught track. From year 2 to year 4 students switch to the Interdisciplinary Program of Engineering - Engineering Technology (IPE-ET) in the College of Engineering. Degree: Bachelor of Science.",
+        "zh": "以英文授課之學程。二至四年級轉入工學院學士班工程技術學程（IPE-ET）。授予理學學士學位。"
+      },
+      "eligibility": {
+        "en": "IBP applicants; IELTS 6.0 or equivalent.",
+        "zh": "國際學士班申請者；IELTS 6.0或同等程度。"
+      },
+      "department": {
+        "en": "Tsing Hua College / College of Engineering",
+        "zh": "清華學院／工學院"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/ertss-engineering.html",
+      "contact": "ibp@my.nthu.edu.tw",
+      "topics": [
+        "engineering",
+        "materials",
+        "control",
+        "energy",
+        "robotics",
+        "intl"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp"
+      ]
+    },
+    {
+      "id": "real-ibp-edu",
+      "kind": "program",
+      "title": {
+        "en": "IBP track: Education Sciences",
+        "zh": "國際學士班：教育科學"
+      },
+      "summary": {
+        "en": "English-taught track that combines educational science theory, teaching and curriculum design, and global and humanistic perspectives.",
+        "zh": "以英文授課之學程，結合教育科學理論、教學與課程設計，以及全球與人文視野。"
+      },
+      "eligibility": {
+        "en": "IBP applicants; IELTS 6.0 or equivalent.",
+        "zh": "國際學士班申請者；IELTS 6.0或同等程度。"
+      },
+      "department": {
+        "en": "Tsing Hua College",
+        "zh": "清華學院"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/ertss-educationsciences.html",
+      "contact": "ibp@my.nthu.edu.tw",
+      "topics": [
+        "education",
+        "intl",
+        "hci"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp"
+      ]
+    },
+    {
+      "id": "real-ibba",
+      "kind": "program",
+      "title": {
+        "en": "International Bachelor of Business Administration Program (IBBA)",
+        "zh": "科管院學士班國際學程（IBBA）"
+      },
+      "summary": {
+        "en": "English-taught business program in the College of Technology Management. There is no direct first-year admission: second-year students transfer in from the IBP Business Management track. Minors and double majors into IBBA are not accepted. Office: Room 414, TSMC Building.",
+        "zh": "科技管理學院開設之英語授課商管學程。不招收一年級新生，由國際學士班商業管理學程學生於二年級轉入。不接受輔系或雙主修申請。辦公室：台積館414室。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "ibba-site",
+      "source_url": "https://ibba.site.nthu.edu.tw/p/412-1541-18654.php?Lang=en",
+      "contact": "ibba@my.nthu.edu.tw",
+      "topics": [
+        "business",
+        "finance",
+        "marketing",
+        "techmgmt",
+        "econ",
+        "intl"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp-bm",
+        "real-ctm"
+      ]
+    },
+    {
+      "id": "real-tse",
+      "kind": "program",
+      "title": {
+        "en": "Taipei School of Economics and Political Science (TSE)",
+        "zh": "台北政經學院（TSE）"
+      },
+      "summary": {
+        "en": "A school of NTHU offering Master's and Doctoral programs. The doctoral program covers comparative political economy, international relations and development economics; the master's program uses an interdisciplinary approach. Financial aid information is listed on the TSE website.",
+        "zh": "清華大學所屬學院，設有碩士與博士學程。博士學程涵蓋比較政治經濟、國際關係與發展經濟學；碩士學程採跨領域教學。獎助資訊請見台北政經學院網站。"
+      },
+      "department": {
+        "en": "Taipei School of Economics and Political Science",
+        "zh": "台北政經學院"
+      },
+      "source": "tse-site",
+      "source_url": "https://www.tse.nthu.edu.tw/",
+      "link": "https://www.tse.nthu.edu.tw/page/aid",
+      "topics": [
+        "econ",
+        "polisci",
+        "business"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-intense",
+      "kind": "program",
+      "title": {
+        "en": "ISICP - International Semiconductor and IC Design Industry Talent Master Program (INTENSE Program)",
+        "zh": "國際半導體暨IC設計產業人才碩士專班（INTENSE）"
+      },
+      "summary": {
+        "en": "Master's program in the College of EECS offering English and Chinese courses. Admitted students are awarded scholarships for two academic years. Applicants need CEFR B2 English (TOEFL iBT 72 / IELTS 5.5 or equivalent) and two recommendation letters in English.",
+        "zh": "電機資訊學院之碩士專班，提供英文與中文課程。錄取學生可獲兩學年獎學金。申請者須具CEFR B2英語能力（TOEFL iBT 72／IELTS 5.5或同等程度），並繳交兩封英文推薦信。"
+      },
+      "department": {
+        "en": "College of Electrical Engineering and Computer Science",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-21767.php",
+      "topics": [
+        "semi",
+        "ic",
+        "eecs",
+        "intl"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-eecs-gs",
+      "kind": "program",
+      "title": {
+        "en": "Interdisciplinary Program of EECS - Division of Global Students (EECS-GS)",
+        "zh": "電機資訊學院學士班國際學生組（EECS-GS）"
+      },
+      "summary": {
+        "en": "Undergraduate division of the College of EECS for international students. First-year applicants apply through the NTHU International Bachelor Degree Program (IBP). The application window stated on the page ran from October 1, 2025 to April 22, 2026.",
+        "zh": "電機資訊學院之大學部國際學生組。一年級新生須透過清華國際學士班（IBP）申請。頁面所列申請期間為2025年10月1日至2026年4月22日。"
+      },
+      "department": {
+        "en": "College of Electrical Engineering and Computer Science",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-gs.site.nthu.edu.tw/p/412-1552-84.php?Lang=en",
+      "topics": [
+        "eecs",
+        "ic",
+        "software",
+        "embedded",
+        "intl"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp-eecs"
+      ]
+    },
+    {
+      "id": "real-intl-scholarship",
+      "kind": "funding",
+      "title": {
+        "en": "Scholarships for international degree students",
+        "zh": "外籍生獎助學金"
+      },
+      "summary": {
+        "en": "All international students may apply when they apply for admission. Awards are decided on documents and an interview. Undergraduates must reapply every academic year; each award is valid for one year. Overseas Chinese students follow separate rules from the Office of Global Affairs.",
+        "zh": "所有國際學生可於申請入學時一併申請。依書面資料及面試審查核定。大學部學生須每學年重新申請，每次核定效期一年。僑生依全球事務處另訂規定辦理。"
+      },
+      "eligibility": {
+        "en": "International degree students (overseas Chinese students: separate rules).",
+        "zh": "國際學位生（僑生另依相關規定）。"
+      },
+      "department": {
+        "en": "Office of Global Affairs",
+        "zh": "全球事務處"
+      },
+      "source": "oga-site",
+      "source_url": "https://ibp.nthu.edu.tw/faq.html",
+      "link": "https://oga.site.nthu.edu.tw/p/412-1524-18668.php?Lang=zh-tw",
+      "contact": "oga@my.nthu.edu.tw",
+      "topics": [
+        "intl"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp"
+      ]
+    },
+    {
+      "id": "real-ibp-apply-2027",
+      "kind": "announcement",
+      "title": {
+        "en": "[Fall 2027] Application Guidelines",
+        "zh": "[Fall 2027]申請簡章"
+      },
+      "summary": {
+        "en": "Applications open on October 1, 2026 at 10:00 AM and close on April 22, 2027 at 12:00 noon. Results are announced in three rounds: December 28, 2026; April 16, 2027; May 31, 2027. Apply through the online admission system.",
+        "zh": "申請期間自2026年10月1日上午10:00起至2027年4月22日中午12:00止。分三梯次放榜：2026年12月28日、2027年4月16日、2027年5月31日。請透過線上申請系統申請。"
+      },
+      "department": {
+        "en": "Tsing Hua College - IBP",
+        "zh": "清華學院國際學士班"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/news-132.html",
+      "link": "https://nthuibp-admission.vm.nthu.edu.tw/",
+      "contact": "ibp@my.nthu.edu.tw",
+      "published": "2026-09-11",
+      "deadline": "2027-04-22",
+      "topics": [
+        "intl",
+        "chinese",
+        "eecs",
+        "business",
+        "engineering",
+        "education"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp"
+      ],
+      "_demo": "Official page is bilingual; summaries paraphrase it."
+    },
+    {
+      "id": "real-ibp-info-session",
+      "kind": "event",
+      "title": {
+        "en": "Fall 2027 Online Admission Info Session - NTHU IBP",
+        "zh": "國立清華大學國際學士班入學申請線上說明會"
+      },
+      "summary": {
+        "en": "Online session in English on Friday, October 16, 2026, 12:00 noon to 1:00 PM. Register through the form linked on the page.",
+        "zh": "線上說明會，以英文進行，2026年10月16日（星期五）中午12點至下午1點。請透過頁面上的表單報名。"
+      },
+      "eligibility": {
+        "en": "International students currently studying Mandarin in Taiwan.",
+        "zh": "目前在臺灣學習華語的國際學生。"
+      },
+      "department": {
+        "en": "Tsing Hua College - IBP",
+        "zh": "清華學院國際學士班"
+      },
+      "source": "ibp-site",
+      "source_url": "https://ibp.nthu.edu.tw/news-133.html",
+      "contact": "ibp@my.nthu.edu.tw",
+      "published": "2026-09-23",
+      "deadline": "2026-10-16",
+      "topics": [
+        "intl",
+        "chinese"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibp"
+      ],
+      "_demo": "Official page is bilingual; summaries paraphrase it."
+    },
+    {
+      "id": "real-oga-conf-subsidy",
+      "kind": "funding",
+      "title": {
+        "en": "【Announcement】NTHU Subsidy for Student Participation in International Conferences – Now Open for Applications",
+        "zh": "【公告】國立清華大學補助學生出席國際會議即日起開放申請"
+      },
+      "summary": {
+        "en": "The subsidy funding for this year has been approved, and applications are now open. Undergraduate students and poster presentations are eligible this year. If your conference was held before the announcement date (Monday, March 30) or is held within two weeks after it (April 1-14), you may apply retroactively within one month, no later than Thursday, April 30.",
+        "zh": "今年度補助經費已核撥完畢，現已開放申請。本年度開放大學部學生及以海報形式發表之報告申請本補助。若國際會議於公告日前（3月30日，星期一）已舉行，或於公告後二週內（4月1日至4月14日）舉行者，請於公告發布後一個月內（最遲至4月30日，星期四）補辦申請。如同時申請國科會補助，請勿先行辦理核銷。"
+      },
+      "eligibility": {
+        "en": "Undergraduate students and poster presentations are eligible for this year's subsidy.",
+        "zh": "本年度開放大學部學生及以海報形式發表之報告申請本補助。"
+      },
+      "department": {
+        "en": "Office of Global Affairs",
+        "zh": "全球事務處"
+      },
+      "source": "oga-site",
+      "source_url": "https://oga.site.nthu.edu.tw/p/405-1524-305650,c21203.php?Lang=zh-tw",
+      "link": "https://oga.site.nthu.edu.tw/p/405-1524-305652,c21203.php?Lang=en",
+      "topics": [
+        "intl"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": [],
+      "_demo": "Real bilingual pair (two official URLs). Dates, eligibility and status match in both languages. Neither page states the year; 2026 is inferred because March 30 is a Monday and April 30 a Thursday in 2026.",
+      "deadline": "2026-04-30"
+    },
+    {
+      "id": "real-prof-yeh",
+      "kind": "professor",
+      "title": {
+        "en": "葉廷仁 - Distinguished Professor, Power Mechanical Engineering",
+        "zh": "葉廷仁 特聘教授－動力機械工程學系"
+      },
+      "summary": {
+        "en": "Electrical & control group. Research areas listed: Control Theory; Mechatronics System; Modeling and Identification.",
+        "zh": "電機控制組。研究領域：Control Theory、Mechatronics System、Modeling and Identification。"
+      },
+      "department": {
+        "en": "Dept. of Power Mechanical Engineering",
+        "zh": "動力機械工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://pme.site.nthu.edu.tw/p/406-1308-248552,r10222.php?Lang=zh-tw",
+      "topics": [
+        "control",
+        "engineering"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-chen-rs",
+      "kind": "professor",
+      "title": {
+        "en": "陳榮順 - Distinguished Professor, Power Mechanical Engineering",
+        "zh": "陳榮順 特聘教授－動力機械工程學系"
+      },
+      "summary": {
+        "en": "Electrical & control group and opto-mechatronics group. Research areas listed: MEMS; Microsystems; Control.",
+        "zh": "電機控制組、光機電系統組。研究領域：MEMS、Microsystems、Control。"
+      },
+      "department": {
+        "en": "Dept. of Power Mechanical Engineering",
+        "zh": "動力機械工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://pme.site.nthu.edu.tw/p/406-1308-248552,r10222.php?Lang=zh-tw",
+      "topics": [
+        "sensors",
+        "control"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-hsu-sc",
+      "kind": "professor",
+      "title": {
+        "en": "徐勝均 - Associate Professor, Power Mechanical Engineering",
+        "zh": "徐勝均 副教授－動力機械工程學系"
+      },
+      "summary": {
+        "en": "Electrical & control group. Research areas listed: Intelligent Control; Signal and Image Processing; 5G and Beyond.",
+        "zh": "電機控制組。研究領域：Intelligent Control、Signal and Image Processing、5G and Beyond。"
+      },
+      "department": {
+        "en": "Dept. of Power Mechanical Engineering",
+        "zh": "動力機械工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://pme.site.nthu.edu.tw/p/406-1308-248552,r10222.php?Lang=zh-tw",
+      "topics": [
+        "control",
+        "signal",
+        "vision",
+        "comm"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-chang-jy",
+      "kind": "professor",
+      "title": {
+        "en": "張禎元 - Tsing Hua Chair Professor, Power Mechanical Engineering",
+        "zh": "張禎元 清華講座教授－動力機械工程學系"
+      },
+      "summary": {
+        "en": "Opto-mechatronics group. Research areas listed: Mechanical Vibrations; Mechatronics; Robotics.",
+        "zh": "光機電系統組。研究領域：Mechanical Vibrations、Mechatronics、Robotics。"
+      },
+      "department": {
+        "en": "Dept. of Power Mechanical Engineering",
+        "zh": "動力機械工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://pme.site.nthu.edu.tw/p/406-1308-248567,r10222.php?Lang=zh-tw",
+      "topics": [
+        "robotics",
+        "engineering"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-chen-bs",
+      "kind": "professor",
+      "title": {
+        "en": "陳博現 - Professor, Electrical Engineering",
+        "zh": "陳博現 教授－電機工程學系"
+      },
+      "summary": {
+        "en": "Systems group. Listed specialties: nonlinear control, adaptive filters, signal processing, systems biology. Lab: Control, Signal and Systems Biology Lab.",
+        "zh": "系統組。專長：非線性控制、適應濾波器、訊號處理、系統生物學。實驗室：控制、訊號與系統生物學研究室。"
+      },
+      "department": {
+        "en": "Dept. of Electrical Engineering",
+        "zh": "電機工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://dee.site.nthu.edu.tw/p/405-1175-28317,c5181.php",
+      "topics": [
+        "control",
+        "signal",
+        "bio"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-liu-jj",
+      "kind": "professor",
+      "title": {
+        "en": "劉靖家 - Professor, Electrical Engineering",
+        "zh": "劉靖家 教授－電機工程學系"
+      },
+      "summary": {
+        "en": "Systems group. Listed specialties: electronic system-level design, high-reliability system design, embedded system design. Lab: Reliable Computing Lab.",
+        "zh": "系統組。專長：電子系統層級設計、高可靠度系統設計、嵌入式系統設計。實驗室：可靠計算研究室。"
+      },
+      "department": {
+        "en": "Dept. of Electrical Engineering",
+        "zh": "電機工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://dee.site.nthu.edu.tw/p/405-1175-28317,c5181.php",
+      "topics": [
+        "embedded",
+        "ic"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-ma-hp",
+      "kind": "professor",
+      "title": {
+        "en": "馬席彬 - Professor, Electrical Engineering",
+        "zh": "馬席彬 教授－電機工程學系"
+      },
+      "summary": {
+        "en": "Systems group. Listed specialties: sports technology; hardware acceleration for high-frequency trading systems; biomedical signal processing and health informatics; digital system design. Lab: Reliable Computing Lab (Digital Systems Lab).",
+        "zh": "系統組。專長：運動科技、高頻交易系統硬體加速、生醫訊號處理及健康資訊、數位系統設計。實驗室：可靠計算研究室（數位系統研究室）。"
+      },
+      "department": {
+        "en": "Dept. of Electrical Engineering",
+        "zh": "電機工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://dee.site.nthu.edu.tw/p/405-1175-28317,c5181.php",
+      "topics": [
+        "ic",
+        "signal",
+        "bio",
+        "finance"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-peng-pr",
+      "kind": "professor",
+      "title": {
+        "en": "彭朋瑞 - Associate Professor, Electrical Engineering",
+        "zh": "彭朋瑞 副教授－電機工程學系"
+      },
+      "summary": {
+        "en": "Systems group. Listed specialties: analog and mixed-signal circuit design; ultra-high-speed wired transceivers; optical-fiber interface circuits; phase-locked loops and their applications; millimeter-wave wireless transceivers; phased-array systems.",
+        "zh": "系統組。專長：類比與混合訊號電路設計、超高速有線通訊傳收機、光纖通訊介面電路、鎖相迴路及其應用、毫米波無線通訊傳收機、相位陣列系統。"
+      },
+      "department": {
+        "en": "Dept. of Electrical Engineering",
+        "zh": "電機工程學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://dee.site.nthu.edu.tw/p/405-1175-28317,c5181.php",
+      "topics": [
+        "ic",
+        "comm",
+        "photonics"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-hsieh-ch",
+      "kind": "professor",
+      "title": {
+        "en": "Chung-Han Hsieh - Associate Professor, Quantitative Finance",
+        "zh": "謝宗翰 副教授－計量財務金融學系"
+      },
+      "summary": {
+        "en": "Research areas listed: Systems and Control Theory; Robust and Stochastic Optimization; Quantitative Finance.",
+        "zh": "研究領域：系統與控制理論、強健與隨機最佳化、量化金融。"
+      },
+      "department": {
+        "en": "Dept. of Quantitative Finance",
+        "zh": "計量財務金融學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://qf.site.nthu.edu.tw/p/412-1366-5738.php",
+      "topics": [
+        "finance",
+        "control",
+        "data"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-tsai-ic",
+      "kind": "professor",
+      "title": {
+        "en": "I-Chun Tsai - Professor and Department Chair, Quantitative Finance",
+        "zh": "蔡怡純 教授兼系主任－計量財務金融學系"
+      },
+      "summary": {
+        "en": "Research areas listed: Real Estate Finance; Real Estate Economics; Applied Econometrics.",
+        "zh": "研究領域：不動產財務、不動產經濟、實證計量。"
+      },
+      "department": {
+        "en": "Dept. of Quantitative Finance",
+        "zh": "計量財務金融學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://qf.site.nthu.edu.tw/p/412-1366-5738.php",
+      "topics": [
+        "finance",
+        "econ",
+        "data"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-chao-hk",
+      "kind": "professor",
+      "title": {
+        "en": "Hsiang-Ke Chao - Professor and Department Chair, Economics",
+        "zh": "趙相科 教授兼系主任－經濟學系"
+      },
+      "summary": {
+        "en": "Research areas listed: History of Economic Thought; Methodology of Economics; Macroeconomics; Philosophy of Science.",
+        "zh": "研究領域：經濟思想史、經濟學方法論、總體經濟學、科學哲學。"
+      },
+      "department": {
+        "en": "Dept. of Economics",
+        "zh": "經濟學系"
+      },
+      "source": "nthu-web",
+      "source_url": "https://econ.site.nthu.edu.tw/p/412-1365-16307.php",
+      "topics": [
+        "econ",
+        "polisci"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-prof-lin-fr",
+      "kind": "professor",
+      "title": {
+        "en": "Fu-Ren Lin - Professor and Founder, Institute of Service Science",
+        "zh": "林福仁 教授兼創辦人－服務科學研究所"
+      },
+      "summary": {
+        "en": "Research areas listed: E-commerce; Data/text mining; Knowledge management; Service science.",
+        "zh": "研究領域：電子商務、資料／文件探勘、知識管理、服務科學。"
+      },
+      "department": {
+        "en": "Institute of Service Science",
+        "zh": "服務科學研究所"
+      },
+      "source": "nthu-web",
+      "source_url": "https://www.iss.nthu.edu.tw/faculty",
+      "topics": [
+        "business",
+        "data",
+        "marketing",
+        "techmgmt"
+      ],
+      "original_lang": "zh",
+      "translation": "official",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-dept-ee",
+      "kind": "department",
+      "title": {
+        "en": "Department of Electrical Engineering",
+        "zh": "電機工程學系"
+      },
+      "summary": {
+        "en": "Established in 1976. More than one third of its courses are taught in English.",
+        "zh": "成立於1976年，超過三分之一課程以英文授課。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "ic",
+        "embedded",
+        "power",
+        "control",
+        "signal",
+        "semi"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-dept-cs",
+      "kind": "department",
+      "title": {
+        "en": "Department of Computer Science",
+        "zh": "資訊工程學系"
+      },
+      "summary": {
+        "en": "Department in the College of Electrical Engineering and Computer Science.",
+        "zh": "電機資訊學院所屬學系。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "software",
+        "ai",
+        "ml",
+        "vision",
+        "security",
+        "hci",
+        "nlp"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-dept-ipeecs",
+      "kind": "department",
+      "title": {
+        "en": "Interdisciplinary Program of Electrical Engineering and Computer Science",
+        "zh": "電機資訊學院學士班"
+      },
+      "summary": {
+        "en": "Established in 2008. Its Division of Global Students (EECS-GS) receives students from the IBP EECS track.",
+        "zh": "成立於2008年。其國際學生組（EECS-GS）接收國際學士班電機資訊科技學程學生。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "ic",
+        "software",
+        "embedded",
+        "ai"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-eecs-gs"
+      ]
+    },
+    {
+      "id": "real-inst-ee",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Electronics Engineering",
+        "zh": "電子工程研究所"
+      },
+      "summary": {
+        "en": "Established in 1996. Offers MS and PhD programs.",
+        "zh": "成立於1996年，設有碩士及博士班。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "semi",
+        "ic",
+        "materials"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-inst-comm",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Communications Engineering",
+        "zh": "通訊工程研究所"
+      },
+      "summary": {
+        "en": "Established in 1999. Listed as an English-taught program with enough English courses to meet graduation requirements. Research groups: communication systems, and data science and intelligent networks.",
+        "zh": "成立於1999年，列為英語授課學程，英文課程足以滿足畢業要求。研究群組：通訊系統，以及資料科學與智慧網路。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://apply.nthu.edu.tw/en/department/67-communications-engineering",
+      "topics": [
+        "eecs",
+        "comm",
+        "signal",
+        "data",
+        "ml"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-inst-isa",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Information Systems and Applications",
+        "zh": "資訊系統與應用研究所"
+      },
+      "summary": {
+        "en": "Established in 2001.",
+        "zh": "成立於2001年。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "software",
+        "data",
+        "hci",
+        "ai"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-inst-photonics",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Photonics Technologies",
+        "zh": "光電工程研究所"
+      },
+      "summary": {
+        "en": "Established in 2003. Offers MS and PhD programs.",
+        "zh": "成立於2003年，設有碩士及博士班。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "photonics",
+        "semi",
+        "comm"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-inst-security",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Information Security",
+        "zh": "資訊安全研究所"
+      },
+      "summary": {
+        "en": "Established in 2019. Offers master's programs.",
+        "zh": "成立於2019年，設有碩士班。"
+      },
+      "department": {
+        "en": "College of EECS",
+        "zh": "電機資訊學院"
+      },
+      "source": "eecs-site",
+      "source_url": "https://eecs-en.site.nthu.edu.tw/p/412-1015-926.php",
+      "topics": [
+        "eecs",
+        "security",
+        "software",
+        "comm"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-inst-space",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Space Engineering",
+        "zh": "太空工程研究所"
+      },
+      "summary": {
+        "en": "Graduate institute in the College of Engineering. Its English About page describes curriculum areas including satellite design, rocket propulsion and orbital mechanics.",
+        "zh": "工學院所屬研究所。其英文簡介頁面所列課程領域包含衛星設計、火箭推進與軌道力學。"
+      },
+      "department": {
+        "en": "College of Engineering",
+        "zh": "工學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://space.site.nthu.edu.tw/p/412-1605-21633.php?Lang=en",
+      "topics": [
+        "space",
+        "aerospace",
+        "engineering"
+      ],
+      "original_lang": "en",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": []
+    },
+    {
+      "id": "real-ctm",
+      "kind": "department",
+      "title": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "summary": {
+        "en": "NTHU's business school, established in 2000 and focused on interdisciplinary areas. Units listed on the NTHU website (only Quantitative Finance, Economics and Service Science have confirmed English names; the others are translated here): Dept. of Quantitative Finance; Dept. of Economics; Institute of Technology Management; Institute of Law for Science and Technology; Institute of Service Science; Interdisciplinary Program of Management and Technology; and the MBA, EMBA, IMBA, MFB, MPM, Dual EMBA and HBA programs.",
+        "zh": "清華大學之商管學院，成立於2000年，著重跨領域。清華網站所列單位：計量財務金融學系、經濟學系、科技管理研究所、科技法律研究所、服務科學研究所、科技管理學院學士班，以及經營管理碩士在職專班（MBA）、高階經營管理碩士在職專班（EMBA）、國際專業管理碩士班（IMBA）、財務金融碩士在職專班（MFB）、公共政策與管理碩士在職專班（MPM）、高階經營管理雙聯碩士在職專班（Dual EMBA）、健康政策與經營管理碩士在職專班（HBA）。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://www.nthu.edu.tw/units/education",
+      "link": "https://www.ctm.nthu.edu.tw/",
+      "topics": [
+        "business",
+        "finance",
+        "econ",
+        "techmgmt",
+        "marketing"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ibba"
+      ]
+    },
+    {
+      "id": "real-dept-qf",
+      "kind": "department",
+      "title": {
+        "en": "Department of Quantitative Finance",
+        "zh": "計量財務金融學系"
+      },
+      "summary": {
+        "en": "Department in the College of Technology Management.",
+        "zh": "科技管理學院所屬學系。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://qf.site.nthu.edu.tw/",
+      "topics": [
+        "finance",
+        "data",
+        "business"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ctm"
+      ]
+    },
+    {
+      "id": "real-dept-econ",
+      "kind": "department",
+      "title": {
+        "en": "Department of Economics",
+        "zh": "經濟學系"
+      },
+      "summary": {
+        "en": "Department in the College of Technology Management.",
+        "zh": "科技管理學院所屬學系。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://econ.site.nthu.edu.tw/",
+      "topics": [
+        "econ",
+        "polisci",
+        "data"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ctm"
+      ]
+    },
+    {
+      "id": "real-inst-tm",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Technology Management",
+        "zh": "科技管理研究所"
+      },
+      "summary": {
+        "en": "Graduate institute in the College of Technology Management.",
+        "zh": "科技管理學院所屬研究所。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://www.tm.nthu.edu.tw/",
+      "topics": [
+        "techmgmt",
+        "business",
+        "startup"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ctm"
+      ]
+    },
+    {
+      "id": "real-inst-iss",
+      "kind": "department",
+      "title": {
+        "en": "Institute of Service Science",
+        "zh": "服務科學研究所"
+      },
+      "summary": {
+        "en": "Graduate institute in the College of Technology Management.",
+        "zh": "科技管理學院所屬研究所。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://www.iss.nthu.edu.tw/",
+      "topics": [
+        "business",
+        "marketing",
+        "data",
+        "hci"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ctm"
+      ]
+    },
+    {
+      "id": "real-prog-imba",
+      "kind": "program",
+      "title": {
+        "en": "IMBA - 國際專業管理碩士班 (English name not confirmed)",
+        "zh": "國際專業管理碩士班（IMBA）"
+      },
+      "summary": {
+        "en": "Master's program in the College of Technology Management.",
+        "zh": "科技管理學院所屬碩士班。"
+      },
+      "department": {
+        "en": "College of Technology Management",
+        "zh": "科技管理學院"
+      },
+      "source": "nthu-web",
+      "source_url": "https://imba.nthu.edu.tw/",
+      "topics": [
+        "business",
+        "intl",
+        "techmgmt"
+      ],
+      "original_lang": "zh",
+      "translation": "needs_review",
+      "fetched_at": "2026-11-29",
+      "related": [
+        "real-ctm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "_note": "SAMPLE DATA for the prototype. People, labs and announcements here are fictional. Dates: published_days / deadline_days are offsets from the day the database is built; {deadline_en} / {deadline_zh} in text are filled in by db.py.",
+  "items": [
+    {
+      "id": "prof-chen", "kind": "professor",
+      "title": {"en": "Prof. Chen (sample) - Flight Control & UAV Lab", "zh": "陳教授（範例）－飛行控制與無人機實驗室"},
+      "summary": {"en": "Research on flight control laws, sensor fusion for attitude estimation, and autonomous navigation of fixed-wing drones. Welcomes undergraduate students for independent study projects.", "zh": "研究飛行控制律、姿態估測之感測器融合，以及定翼無人機的自主導航。歡迎大學部學生參與專題研究。"},
+      "department": {"en": "Dept. of Power Mechanical Engineering", "zh": "動力機械工程學系"},
+      "source": "dept-web", "contact": "flightlab@example.edu",
+      "topics": ["avionics", "control", "uav", "autonomous", "sensors"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-flight"]
+    },
+    {
+      "id": "prof-huang", "kind": "professor",
+      "title": {"en": "Prof. Huang (sample) - Real-Time Embedded Systems", "zh": "黃教授（範例）－即時嵌入式系統"},
+      "summary": {"en": "Designs real-time operating systems and fault-tolerant embedded hardware for safety-critical platforms such as aircraft and vehicles.", "zh": "設計即時作業系統及容錯嵌入式硬體，應用於飛機與車輛等安全關鍵平台。"},
+      "department": {"en": "Dept. of Electrical Engineering", "zh": "電機工程學系"},
+      "source": "dept-web", "contact": "rtes@example.edu",
+      "topics": ["embedded", "avionics", "ic"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-rtes"]
+    },
+    {
+      "id": "prof-lin", "kind": "professor",
+      "title": {"en": "Prof. Lin (sample) - Vision for Autonomous Machines", "zh": "林教授（範例）－自主機器視覺"},
+      "summary": {"en": "Develops deep-learning based perception for drones and mobile robots, including obstacle detection and visual odometry.", "zh": "開發以深度學習為基礎的無人機與移動機器人感知技術，包含障礙物偵測與視覺里程計。"},
+      "department": {"en": "Dept. of Computer Science", "zh": "資訊工程學系"},
+      "source": "dept-web", "contact": "vision-lab@example.edu",
+      "topics": ["vision", "ml", "autonomous", "robotics", "uav"],
+      "original_lang": "en", "translation": "official", "related": ["lab-vision"]
+    },
+    {
+      "id": "prof-wu", "kind": "professor",
+      "title": {"en": "Prof. Wu (sample) - Radar & Satellite Signal Processing", "zh": "吳教授（範例）－雷達與衛星訊號處理"},
+      "summary": {"en": "Works on radar signal processing, GNSS receivers and low-earth-orbit satellite communication links.", "zh": "研究雷達訊號處理、全球導航衛星系統接收機，以及低軌衛星通訊鏈路。"},
+      "department": {"en": "Institute of Communications Engineering", "zh": "通訊工程研究所"},
+      "source": "dept-web", "contact": "radar@example.edu",
+      "topics": ["signal", "comm", "space", "avionics"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-radar"]
+    },
+    {
+      "id": "prof-tsai", "kind": "professor",
+      "title": {"en": "Prof. Tsai (sample) - MEMS Inertial Sensors", "zh": "蔡教授（範例）－微機電慣性感測器"},
+      "summary": {"en": "Fabricates MEMS gyroscopes and accelerometers used in navigation, wearables and medical devices.", "zh": "製作應用於導航、穿戴裝置及醫療器材的微機電陀螺儀與加速度計。"},
+      "department": {"en": "Dept. of Engineering and System Science", "zh": "工程與系統科學系"},
+      "source": "dept-web", "contact": "mems@example.edu",
+      "topics": ["sensors", "materials", "bio", "avionics"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-lee", "kind": "professor",
+      "title": {"en": "Prof. Lee (sample) - Low-Power IC Design", "zh": "李教授（範例）－低功耗積體電路設計"},
+      "summary": {"en": "Designs low-power processors and AI accelerators; collaborates with the semiconductor industry in Hsinchu Science Park.", "zh": "設計低功耗處理器與人工智慧加速器，並與新竹科學園區半導體產業合作。"},
+      "department": {"en": "Dept. of Electrical Engineering", "zh": "電機工程學系"},
+      "source": "dept-web", "contact": "lpic@example.edu",
+      "topics": ["ic", "semi", "ai", "embedded"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-wang", "kind": "professor",
+      "title": {"en": "Prof. Wang (sample) - Next-Generation Batteries", "zh": "王教授（範例）－次世代電池"},
+      "summary": {"en": "Studies solid-state battery materials and battery management for electric aircraft and vehicles.", "zh": "研究固態電池材料，以及電動飛機與電動車的電池管理。"},
+      "department": {"en": "Dept. of Chemical Engineering", "zh": "化學工程學系"},
+      "source": "dept-web", "contact": "battery@example.edu",
+      "topics": ["energy", "materials", "sustain"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-chang", "kind": "professor",
+      "title": {"en": "Prof. Chang (sample) - Computational Biology", "zh": "張教授（範例）－計算生物學"},
+      "summary": {"en": "Applies machine learning to genomics and medical imaging data.", "zh": "將機器學習應用於基因體學與醫學影像資料。"},
+      "department": {"en": "Institute of Bioinformatics and Structural Biology", "zh": "生物資訊與結構生物研究所"},
+      "source": "dept-web", "contact": "compbio@example.edu",
+      "topics": ["bio", "ml", "data"],
+      "original_lang": "en", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-ho", "kind": "professor",
+      "title": {"en": "Prof. Ho (sample) - Multilingual Language Technology", "zh": "何教授（範例）－多語言語言科技"},
+      "summary": {"en": "Builds Chinese-English machine translation and question answering systems for education.", "zh": "建構應用於教育的中英機器翻譯與問答系統。"},
+      "department": {"en": "Dept. of Computer Science", "zh": "資訊工程學系"},
+      "source": "dept-web", "contact": "nlp@example.edu",
+      "topics": ["nlp", "ai", "hci"],
+      "original_lang": "en", "translation": "official", "related": []
+    },
+
+    {
+      "id": "lab-flight", "kind": "lab",
+      "title": {"en": "Flight Control & UAV Lab (sample)", "zh": "飛行控制與無人機實驗室（範例）"},
+      "summary": {"en": "Hardware-in-the-loop flight simulator, outdoor test field and a fleet of research drones. Current projects: wind-gust rejection and fault-tolerant control.", "zh": "設有硬體迴路飛行模擬器、戶外測試場與研究用無人機。目前計畫：陣風抑制與容錯控制。"},
+      "department": {"en": "Dept. of Power Mechanical Engineering", "zh": "動力機械工程學系"},
+      "source": "dept-web", "contact": "flightlab@example.edu",
+      "topics": ["control", "uav", "avionics", "aerospace"],
+      "original_lang": "zh", "translation": "official", "related": ["prof-chen"]
+    },
+    {
+      "id": "lab-rtes", "kind": "lab",
+      "title": {"en": "Real-Time Embedded Systems Lab (sample)", "zh": "即時嵌入式系統實驗室（範例）"},
+      "summary": {"en": "Builds flight computers and RTOS schedulers; students learn ARM microcontrollers, FPGA and safety certification basics.", "zh": "開發飛行電腦與即時作業系統排程器；學生學習ARM微控制器、FPGA及安全認證基礎。"},
+      "department": {"en": "Dept. of Electrical Engineering", "zh": "電機工程學系"},
+      "source": "dept-web", "contact": "rtes@example.edu",
+      "topics": ["embedded", "avionics", "ic"],
+      "original_lang": "zh", "translation": "official", "related": ["prof-huang"]
+    },
+    {
+      "id": "lab-vision", "kind": "lab",
+      "title": {"en": "Autonomous Perception Lab (sample)", "zh": "自主感知實驗室（範例）"},
+      "summary": {"en": "Datasets and GPU cluster for perception research on drones, cars and service robots.", "zh": "提供無人機、自駕車及服務型機器人感知研究所需之資料集與GPU叢集。"},
+      "department": {"en": "Dept. of Computer Science", "zh": "資訊工程學系"},
+      "source": "dept-web", "contact": "vision-lab@example.edu",
+      "topics": ["vision", "autonomous", "ml", "robotics"],
+      "original_lang": "en", "translation": "official", "related": ["prof-lin"]
+    },
+    {
+      "id": "lab-radar", "kind": "lab",
+      "title": {"en": "Radar & Satellite Link Lab (sample)", "zh": "雷達與衛星鏈路實驗室（範例）"},
+      "summary": {"en": "Software-defined radio testbed and a ground station that tracks CubeSats.", "zh": "設有軟體定義無線電測試平台，以及追蹤立方衛星的地面站。"},
+      "department": {"en": "Institute of Communications Engineering", "zh": "通訊工程研究所"},
+      "source": "dept-web", "contact": "radar@example.edu",
+      "topics": ["signal", "comm", "space"],
+      "original_lang": "zh", "translation": "official", "related": ["prof-wu"]
+    },
+    {
+      "id": "lab-robot", "kind": "lab",
+      "title": {"en": "Intelligent Robotics Lab (sample)", "zh": "智慧機器人實驗室（範例）"},
+      "summary": {"en": "Legged robots and robot arms; research on motion planning and learning-based control.", "zh": "研究足式機器人與機械手臂之運動規劃及學習式控制。"},
+      "department": {"en": "Dept. of Power Mechanical Engineering", "zh": "動力機械工程學系"},
+      "source": "dept-web", "contact": "robotics@example.edu",
+      "topics": ["robotics", "control", "ml"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+
+    {
+      "id": "prog-icip", "kind": "program",
+      "title": {"en": "ICIP (placeholder - details to be verified from the official site)", "zh": "ICIP（暫定內容－待官方網站確認）"},
+      "summary": {"en": "Placeholder record. The proposal names ICIP as an example of a specialized program that students outside it rarely hear about. Replace with the official description before any real use.", "zh": "暫定資料。本提案以ICIP為例，說明學程外的學生較少得知的專門學程。正式使用前請以官方說明取代。"},
+      "department": {"en": "To be verified", "zh": "待確認"},
+      "source": "program-site",
+      "topics": ["startup", "ai"],
+      "original_lang": "zh", "translation": "needs_review", "related": []
+    },
+    {
+      "id": "prog-aero-minor", "kind": "program",
+      "title": {"en": "Interdisciplinary Minor in Aerospace Systems (sample)", "zh": "航太系統跨領域學程（範例）"},
+      "summary": {"en": "Courses in flight dynamics, avionics, propulsion and space systems, offered jointly by engineering departments. Open to all undergraduates.", "zh": "由工學院各系合開飛行力學、航空電子、推進與太空系統課程，開放全校大學部學生修讀。"},
+      "department": {"en": "College of Engineering", "zh": "工學院"},
+      "source": "program-site",
+      "topics": ["aerospace", "avionics", "space", "control"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prog-ai-master", "kind": "program",
+      "title": {"en": "Graduate Program in Artificial Intelligence (sample)", "zh": "人工智慧研究所學程（範例）"},
+      "summary": {"en": "Master's track covering machine learning, computer vision and NLP, with industry capstone projects.", "zh": "碩士課程涵蓋機器學習、電腦視覺與自然語言處理，並有產業合作專題。"},
+      "department": {"en": "College of Electrical Engineering and Computer Science", "zh": "電機資訊學院"},
+      "source": "program-site",
+      "topics": ["ai", "ml", "vision", "nlp"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prog-semi-master", "kind": "program",
+      "title": {"en": "Graduate Track in Semiconductor Technology (sample)", "zh": "半導體技術碩士學程（範例）"},
+      "summary": {"en": "Process, device and IC design courses with internships at semiconductor companies.", "zh": "提供製程、元件與積體電路設計課程，並安排至半導體公司實習。"},
+      "department": {"en": "College of Semiconductor Research (sample)", "zh": "半導體研究學院（範例）"},
+      "source": "program-site",
+      "topics": ["semi", "ic", "materials"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prog-ugr", "kind": "program",
+      "title": {"en": "Undergraduate Research Program (sample)", "zh": "大學部專題研究計畫（範例）"},
+      "summary": {"en": "Matches undergraduates with faculty mentors for one-semester research projects in any department, earning course credit.", "zh": "媒合大學部學生與任何系所的指導教授，進行一學期專題研究並可抵學分。"},
+      "department": {"en": "Office of Academic Affairs", "zh": "教務處"},
+      "source": "research-office",
+      "topics": ["avionics", "embedded", "ml", "bio", "energy", "semi"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+
+    {
+      "id": "fund-ugr-grant", "kind": "funding",
+      "title": {"en": "Undergraduate Research Grant (sample)", "zh": "大專學生研究獎助（範例）"},
+      "summary": {"en": "Supports a supervised research project with a monthly stipend of NT$6,000 for up to 8 months. Apply with a 5-page research plan by {deadline_en}.", "zh": "補助在指導教授指導下進行之研究計畫，每月研究津貼新臺幣6,000元，最長8個月。請於{deadline_zh}前提交5頁研究計畫。"},
+      "eligibility": {"en": "Undergraduates in any department with a faculty supervisor.", "zh": "任何系所之大學部學生，且已有指導教授。"},
+      "department": {"en": "Office of Research and Development", "zh": "研究發展處"},
+      "source": "research-office", "contact": "ugr-grant@example.edu",
+      "published_days": -12, "deadline_days": 45,
+      "topics": ["avionics", "embedded", "ml", "bio", "energy", "semi", "control"],
+      "original_lang": "zh", "translation": "official", "related": ["prog-ugr"]
+    },
+    {
+      "id": "fund-intl-scholar", "kind": "funding",
+      "title": {"en": "International Student Excellence Scholarship (sample)", "zh": "境外學生優秀獎學金（範例）"},
+      "summary": {"en": "Award of NT$20,000 per semester for international degree students with strong academic records. Apply online by {deadline_en}.", "zh": "提供學業表現優異之境外學位生每學期新臺幣20,000元。請於{deadline_zh}前線上申請。"},
+      "eligibility": {"zh": "境外學位生，前一學期學業平均成績GPA 3.7以上，且未領取其他校內獎學金。"},
+      "department": {"en": "Office of Global Affairs", "zh": "全球事務處"},
+      "source": "global-affairs", "contact": "intl-scholar@example.edu",
+      "published_days": -5, "deadline_days": 18,
+      "topics": [],
+      "original_lang": "zh", "translation": "machine", "related": [],
+      "_demo": "English version is missing the eligibility section"
+    },
+    {
+      "id": "fund-tsinghua-excellence", "kind": "funding",
+      "title": {"en": "Tsing Hua Academic Excellence Scholarship (sample)", "zh": "清華學業優秀獎學金（範例）"},
+      "summary": {"en": "Award of NT$15,000 for the top 5% of each department. Submit transcript and application form by {deadline_en}.", "zh": "各系前5%學生可獲新臺幣15,000元。請於{deadline_zh}前繳交成績單與申請表。"},
+      "eligibility": {"en": "Undergraduates ranked in the top 5% of their department last semester.", "zh": "上學期系排名前5%之大學部學生。"},
+      "department": {"en": "Division of Student Financial Aid", "zh": "生活輔導組獎助學金"},
+      "source": "scholarship-office", "contact": "scholarship@example.edu",
+      "published_days": -8, "deadline_days": 25,
+      "topics": [],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "fund-tsinghua-excellence-mail", "kind": "funding",
+      "title": {"en": "Tsing Hua Academic Excellence Scholarship (sample) ", "zh": "清華學業優秀獎學金（範例）"},
+      "summary": {"en": "Forwarded by EE office: Award of NT$15,000 for the top 5% of each department. Submit transcript and application form by {deadline_en}.", "zh": "電機系辦轉寄：各系前5%學生可獲新臺幣15,000元。請於{deadline_zh}前繳交成績單與申請表。"},
+      "eligibility": {"en": "Undergraduates ranked in the top 5% of their department last semester.", "zh": "上學期系排名前5%之大學部學生。"},
+      "department": {"en": "Dept. of Electrical Engineering", "zh": "電機工程學系"},
+      "source": "mail-ee", "contact": "scholarship@example.edu",
+      "published_days": -6, "deadline_days": 25,
+      "topics": [],
+      "original_lang": "zh", "translation": "official", "related": [],
+      "_demo": "Duplicate of fund-tsinghua-excellence arriving via a mailing list"
+    },
+    {
+      "id": "fund-conf-travel", "kind": "funding",
+      "title": {"en": "Student Conference Travel Grant (sample)", "zh": "學生出席國際會議補助（範例）"},
+      "summary": {"en": "Covers up to NT$30,000 of airfare and registration for students presenting a paper at an international conference.", "zh": "補助於國際會議發表論文之學生機票及註冊費，最高新臺幣30,000元。"},
+      "eligibility": {"en": "Undergraduate and graduate students who are first author of an accepted paper.", "zh": "論文已被接受且為第一作者之大學部及研究生。"},
+      "department": {"en": "Office of Research and Development", "zh": "研究發展處"},
+      "source": "research-office", "contact": "travel-grant@example.edu",
+      "published_days": -30, "deadline_days": 60,
+      "topics": ["avionics", "ml", "semi", "comm", "bio"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "fund-drone-team", "kind": "funding",
+      "title": {"en": "Student Competition Team Funding - Drones & Robotics (sample)", "zh": "學生競賽團隊補助－無人機與機器人（範例）"},
+      "summary": {"en": "Up to NT$50,000 for hardware and travel for student teams entering drone or robotics competitions. Proposals due {deadline_en}.", "zh": "補助參加無人機或機器人競賽之學生團隊硬體及差旅費，最高新臺幣50,000元。計畫書請於{deadline_zh}前提交。"},
+      "eligibility": {"en": "Teams of 3 to 8 NTHU students with a faculty advisor.", "zh": "3至8名清華學生組成之團隊，並有指導老師。"},
+      "department": {"en": "College of Engineering", "zh": "工學院"},
+      "source": "mail-pme", "contact": "team-fund@example.edu",
+      "published_days": -3, "deadline_days": 30,
+      "topics": ["uav", "robotics", "avionics", "autonomous"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "fund-green-startup", "kind": "funding",
+      "title": {"en": "Green Innovation Startup Award (sample)", "zh": "綠色創新創業獎（範例）"},
+      "summary": {"en": "Seed funding of NT$100,000 for student startups addressing energy or climate problems. Applications closed on {deadline_en}.", "zh": "提供解決能源或氣候問題之學生新創團隊種子基金新臺幣100,000元。申請已於{deadline_zh}截止。"},
+      "eligibility": {"en": "Teams with at least one current NTHU student.", "zh": "團隊中至少一名清華在學學生。"},
+      "department": {"en": "Center for Innovation and Entrepreneurship", "zh": "創新育成中心"},
+      "source": "bulletin-online", "contact": "startup@example.edu",
+      "published_days": -60, "deadline_days": -7,
+      "topics": ["startup", "sustain", "energy"],
+      "original_lang": "zh", "translation": "official", "related": [],
+      "_demo": "Expired deadline"
+    },
+
+    {
+      "id": "ann-ra-flight", "kind": "announcement",
+      "title": {"en": "Undergraduate research assistants wanted: drone flight control (sample)", "zh": "徵求大學部研究助理：無人機飛行控制（範例）"},
+      "summary": {"en": "The Flight Control & UAV Lab is recruiting 2 undergraduates to help with flight tests and controller tuning, 10 hours per week, paid. Send CV and transcript to flightlab@example.edu by {deadline_en}.", "zh": "飛行控制與無人機實驗室招募2名大學部學生協助飛行測試與控制器調校，每週10小時，有薪。請於{deadline_zh}前將履歷與成績單寄至flightlab@example.edu。"},
+      "eligibility": {"en": "Any department; basic programming (Python or C) required.", "zh": "不限系所；須具備基礎程式能力（Python或C）。"},
+      "department": {"en": "Dept. of Power Mechanical Engineering", "zh": "動力機械工程學系"},
+      "source": "mail-pme", "contact": "flightlab@example.edu",
+      "published_days": -2, "deadline_days": 14,
+      "topics": ["uav", "control", "avionics"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-flight", "prof-chen"]
+    },
+    {
+      "id": "ann-ura-call", "kind": "announcement",
+      "title": {"en": "Call for applications: Undergraduate Research Program (sample)", "zh": "大學部專題研究計畫開始申請（範例）"},
+      "summary": {"en": "Applications for next semester's undergraduate research projects are open. Find a supervisor and apply online.", "zh": "下學期大學部專題研究計畫開放申請。請先找到指導教授後線上申請，截止日期為{deadline_zh}，獲選者每月補助新臺幣5,000元。"},
+      "eligibility": {"en": "Undergraduates in year 2 or above.", "zh": "大二以上之大學部學生。"},
+      "department": {"en": "Office of Academic Affairs", "zh": "教務處"},
+      "source": "bulletin-online", "contact": "ugr@example.edu",
+      "published_days": -4, "deadline_days": 21,
+      "topics": ["avionics", "embedded", "ml", "bio", "energy", "semi"],
+      "original_lang": "zh", "translation": "machine", "related": ["prog-ugr"],
+      "_demo": "English version omits the deadline and the NT$5,000 stipend"
+    },
+    {
+      "id": "ann-workshop-fpga", "kind": "announcement",
+      "title": {"en": "Hands-on FPGA workshop for flight computers (sample)", "zh": "飛行電腦FPGA實作工作坊（範例）"},
+      "summary": {"en": "Two-day workshop building a simple flight computer on an FPGA board. 30 seats, free of charge. Register by {deadline_en}.", "zh": "為期兩天的工作坊，於FPGA開發板上實作簡易飛行電腦。名額30名，免費參加。請於{deadline_zh}前報名，洽詢請寄rtes@example.edu。"},
+      "department": {"en": "Dept. of Electrical Engineering", "zh": "電機工程學系"},
+      "source": "mail-ee", "contact": "rtes@example.edu",
+      "published_days": -1, "deadline_days": 9,
+      "topics": ["embedded", "ic", "avionics"],
+      "original_lang": "zh", "translation": "machine", "related": ["lab-rtes"],
+      "_demo": "English version omits the contact email"
+    },
+    {
+      "id": "ann-exchange", "kind": "announcement",
+      "title": {"en": "Exchange student program applications (sample)", "zh": "交換學生計畫申請（範例）"},
+      "summary": {"en": "Exchange program applications are open. See the office website.", "zh": "下學年出國交換學生計畫開放申請。申請文件包含：申請表、歷年成績單、英文能力證明、讀書計畫及兩封推薦信。全英語授課之合作學校名單請見全球事務處網站。逾期或文件不全者恕不受理。"},
+      "eligibility": {"en": "Students who have completed at least one year at NTHU.", "zh": "在本校修業滿一年以上之學生。"},
+      "department": {"en": "Office of Global Affairs", "zh": "全球事務處"},
+      "source": "global-affairs",
+      "published_days": -10,
+      "topics": [],
+      "original_lang": "zh", "translation": "machine", "related": [],
+      "_demo": "English summary is far shorter: the document list is missing"
+    },
+    {
+      "id": "ann-ta-ml", "kind": "announcement",
+      "title": {"en": "Teaching assistants needed for Introduction to Machine Learning (sample)", "zh": "「機器學習導論」徵求教學助理（範例）"},
+      "summary": {"en": "Looking for 3 TAs who have passed the course with an A grade. Apply by {deadline_en}.", "zh": "徵求3名曾修畢本課程且成績達A之教學助理。請於{deadline_zh}前申請。"},
+      "department": {"en": "Dept. of Computer Science", "zh": "資訊工程學系"},
+      "source": "dept-web", "contact": "ml-course@example.edu",
+      "published_days": -3, "deadline_days": 11,
+      "topics": ["ml", "ai"],
+      "original_lang": "en", "translation": "official", "related": []
+    },
+    {
+      "id": "ann-lab-open", "kind": "announcement",
+      "title": {"en": "Engineering labs open house for undergraduates (sample)", "zh": "工學院實驗室開放參觀日（範例）"},
+      "summary": {"en": "Twelve labs, including robotics, batteries and flight control, open their doors to undergraduates looking for research topics. No registration needed.", "zh": "包含機器人、電池與飛行控制等12間實驗室開放大學部學生參觀，協助尋找專題題目，無須報名。"},
+      "department": {"en": "College of Engineering", "zh": "工學院"},
+      "source": "physical-board",
+      "published_days": -2, "deadline_days": 6,
+      "topics": ["robotics", "energy", "control", "avionics"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-flight", "lab-robot"]
+    },
+    {
+      "id": "ann-library-db", "kind": "announcement",
+      "title": {"en": "Library trial access: IEEE aerospace standards database (sample)", "zh": "圖書館試用：IEEE航太標準資料庫（範例）"},
+      "summary": {"en": "Free trial access for all students and staff until {deadline_en}. Feedback helps the library decide on a subscription.", "zh": "全校師生可免費試用至{deadline_zh}，您的意見將作為圖書館是否訂閱之參考。"},
+      "department": {"en": "NTHU Library", "zh": "清華大學圖書館"},
+      "source": "screen-library",
+      "published_days": -9, "deadline_days": 20,
+      "topics": ["aerospace", "avionics", "embedded"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "ann-semi-intern", "kind": "announcement",
+      "title": {"en": "Summer internships at semiconductor companies (sample)", "zh": "半導體企業暑期實習（範例）"},
+      "summary": {"en": "Partner companies offer 40 summer internship positions in process, test and IC design. Apply through the career center by {deadline_en}.", "zh": "合作企業提供製程、測試與IC設計等40個暑期實習名額。請於{deadline_zh}前透過職涯中心申請。"},
+      "eligibility": {"en": "Third-year undergraduates and master's students in science or engineering.", "zh": "理工科系大三學生及碩士生。"},
+      "department": {"en": "Career Center", "zh": "職涯發展中心"},
+      "source": "bulletin-online", "contact": "career@example.edu",
+      "published_days": -6, "deadline_days": 35,
+      "topics": ["semi", "ic"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "ann-hackathon", "kind": "announcement",
+      "title": {"en": "Campus sustainability hackathon (sample)", "zh": "校園永續黑客松（範例）"},
+      "summary": {"en": "48-hour hackathon on campus energy data. Prizes up to NT$20,000. Registration closed on {deadline_en}.", "zh": "以校園能源數據為主題之48小時黑客松，獎金最高新臺幣20,000元。報名已於{deadline_zh}截止。"},
+      "department": {"en": "Office of Sustainability", "zh": "永續發展辦公室"},
+      "source": "physical-board",
+      "published_days": -40, "deadline_days": -3,
+      "topics": ["sustain", "data", "energy"],
+      "original_lang": "zh", "translation": "official", "related": [],
+      "_demo": "Expired deadline"
+    },
+
+    {
+      "id": "evt-avionics-seminar", "kind": "event",
+      "title": {"en": "Seminar: Certifying software for modern avionics (sample)", "zh": "專題演講：現代航電軟體認證（範例）"},
+      "summary": {"en": "An industry engineer explains how flight software is tested and certified. Talk in English with Chinese Q&A. Held on {deadline_en}.", "zh": "業界工程師說明飛航軟體如何測試與認證。英文演講、中文問答。舉辦日期：{deadline_zh}。"},
+      "department": {"en": "Dept. of Power Mechanical Engineering", "zh": "動力機械工程學系"},
+      "source": "physical-board",
+      "published_days": -5, "deadline_days": 8,
+      "topics": ["avionics", "embedded", "aerospace"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "evt-satellite-talk", "kind": "event",
+      "title": {"en": "Talk: Building a CubeSat as a student team (sample)"},
+      "summary": {"en": "Members of a university CubeSat team share what it takes to design, test and launch a small satellite. Held on {deadline_en}, open to all."},
+      "department": {"en": "Institute of Communications Engineering", "zh": "通訊工程研究所"},
+      "source": "mail-ee",
+      "published_days": -2, "deadline_days": 12,
+      "topics": ["space", "comm", "aerospace"],
+      "original_lang": "en", "translation": "missing", "related": ["lab-radar"],
+      "_demo": "No Chinese version at all"
+    },
+    {
+      "id": "evt-robot-demo", "kind": "event",
+      "title": {"en": "Robot demo day (sample)", "zh": "機器人成果展示日（範例）"},
+      "summary": {"en": "Student teams demonstrate legged robots and autonomous delivery robots. Held on {deadline_en}.", "zh": "學生團隊展示足式機器人與自主送貨機器人。舉辦日期：{deadline_zh}。"},
+      "department": {"en": "Dept. of Power Mechanical Engineering", "zh": "動力機械工程學系"},
+      "source": "screen-library",
+      "published_days": -4, "deadline_days": 16,
+      "topics": ["robotics", "autonomous"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-robot"]
+    },
+    {
+      "id": "evt-grad-info", "kind": "event",
+      "title": {"en": "Graduate programs information session (sample)", "zh": "研究所學程說明會（範例）"},
+      "summary": {"en": "Program directors introduce master's tracks in AI, semiconductors and aerospace systems. Held on {deadline_en}.", "zh": "各學程主任介紹人工智慧、半導體與航太系統碩士學程。舉辦日期：{deadline_zh}。"},
+      "department": {"en": "Office of Academic Affairs", "zh": "教務處"},
+      "source": "bulletin-online",
+      "published_days": -7, "deadline_days": 19,
+      "topics": ["ai", "semi", "aerospace"],
+      "original_lang": "zh", "translation": "official", "related": ["prog-ai-master", "prog-semi-master", "prog-aero-minor"]
+    },
+    {
+      "id": "evt-battery-forum", "kind": "event",
+      "title": {"en": "Forum: Batteries for electric aviation (sample)", "zh": "論壇：電動航空用電池（範例）"},
+      "summary": {"en": "Researchers discuss energy density limits for electric aircraft. Held on {deadline_en}.", "zh": "研究人員探討電動飛機的能量密度限制。舉辦日期：{deadline_zh}。"},
+      "department": {"en": "Dept. of Chemical Engineering", "zh": "化學工程學系"},
+      "source": "dept-web",
+      "published_days": -3, "deadline_days": 27,
+      "topics": ["energy", "aerospace", "materials"],
+      "original_lang": "zh", "translation": "official", "related": ["prof-wang"]
+    },
+
+    {
+      "id": "prof-kuo", "kind": "professor",
+      "title": {"en": "Prof. Kuo (sample) - Fintech & Risk Analytics", "zh": "郭教授（範例）－金融科技與風險分析"},
+      "summary": {"en": "Uses machine learning for credit risk, algorithmic trading and fraud detection. Takes undergraduate research assistants from business and engineering.", "zh": "以機器學習研究信用風險、演算法交易與詐欺偵測。歡迎商管及理工背景之大學部研究助理。"},
+      "department": {"en": "Dept. of Quantitative Finance", "zh": "計量財務金融學系"},
+      "source": "dept-web", "contact": "fintech@example.edu",
+      "topics": ["finance", "ml", "data", "business"],
+      "original_lang": "zh", "translation": "official", "related": ["lab-fintech"]
+    },
+    {
+      "id": "prof-hsu", "kind": "professor",
+      "title": {"en": "Prof. Hsu (sample) - Technology Strategy in the Semiconductor Industry", "zh": "許教授（範例）－半導體產業科技策略"},
+      "summary": {"en": "Studies how Taiwanese technology firms innovate, collaborate and compete globally; runs case-writing projects with local companies.", "zh": "研究臺灣科技企業如何創新、合作並參與全球競爭，並與在地企業合作撰寫個案。"},
+      "department": {"en": "Institute of Technology Management", "zh": "科技管理研究所"},
+      "source": "dept-web", "contact": "techstrategy@example.edu",
+      "topics": ["techmgmt", "business", "semi", "startup"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-yang", "kind": "professor",
+      "title": {"en": "Prof. Yang (sample) - Behavioral Economics & Marketing", "zh": "楊教授（範例）－行為經濟學與行銷"},
+      "summary": {"en": "Runs online experiments on consumer decisions, pricing and sustainable consumption.", "zh": "以線上實驗研究消費者決策、定價與永續消費。"},
+      "department": {"en": "Dept. of Economics", "zh": "經濟學系"},
+      "source": "dept-web", "contact": "behavecon@example.edu",
+      "topics": ["econ", "marketing", "sustain", "data"],
+      "original_lang": "en", "translation": "official", "related": []
+    },
+    {
+      "id": "lab-fintech", "kind": "lab",
+      "title": {"en": "Fintech Innovation Lab (sample)", "zh": "金融科技創新實驗室（範例）"},
+      "summary": {"en": "Market data terminals and a trading simulator; joint projects with banks on fraud detection.", "zh": "設有市場資料終端機與交易模擬系統，並與銀行合作進行詐欺偵測計畫。"},
+      "department": {"en": "Dept. of Quantitative Finance", "zh": "計量財務金融學系"},
+      "source": "dept-web", "contact": "fintech@example.edu",
+      "topics": ["finance", "data", "ml", "security"],
+      "original_lang": "zh", "translation": "official", "related": ["prof-kuo"]
+    },
+    {
+      "id": "ann-case-comp", "kind": "announcement",
+      "title": {"en": "Business case competition: technology go-to-market (sample)", "zh": "商業個案競賽：科技產品上市策略（範例）"},
+      "summary": {"en": "Teams of 3 to 4 students analyse a real Hsinchu technology company and present a go-to-market plan in English. First prize NT$30,000. Register by {deadline_en}.", "zh": "3至4人一組，分析新竹科技公司實際個案並以英文提出上市策略。首獎新臺幣30,000元。請於{deadline_zh}前報名。"},
+      "eligibility": {"en": "Open to all students; at least one team member from a non-business department is encouraged.", "zh": "全校學生皆可參加；鼓勵團隊中至少一名非商管科系成員。"},
+      "department": {"en": "College of Technology Management", "zh": "科技管理學院"},
+      "source": "physical-board", "contact": "casecomp@example.edu",
+      "published_days": -3, "deadline_days": 17,
+      "topics": ["business", "marketing", "techmgmt", "startup"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "ann-ra-innovation", "kind": "announcement",
+      "title": {"en": "Research assistant: survey of innovation in tech firms (sample)", "zh": "研究助理：科技企業創新調查（範例）"},
+      "summary": {"en": "Help design and run interviews with managers. NT$200 per hour, about 8 hours per week. Chinese and English both useful. Apply by {deadline_en}.", "zh": "協助設計並執行企業主管訪談。時薪新臺幣200元，每週約8小時，具中英文能力尤佳。請於{deadline_zh}前申請。"},
+      "department": {"en": "Institute of Technology Management", "zh": "科技管理研究所"},
+      "source": "mail-ee", "contact": "techstrategy@example.edu",
+      "published_days": -1, "deadline_days": 13,
+      "topics": ["techmgmt", "business", "semi"],
+      "original_lang": "zh", "translation": "official", "related": ["prof-hsu"]
+    },
+    {
+      "id": "fund-biz-exchange", "kind": "funding",
+      "title": {"en": "Business school summer exchange grant (sample)", "zh": "商管學院暑期交換補助（範例）"},
+      "summary": {"en": "Up to NT$40,000 toward a summer program at a partner business school. Apply with a study plan by {deadline_en}.", "zh": "補助參加合作商學院暑期課程，最高新臺幣40,000元。請於{deadline_zh}前檢附研修計畫申請。"},
+      "eligibility": {"en": "Undergraduates in business or economics, including IBBA students.", "zh": "商管或經濟相關科系大學部學生，包含IBBA學生。"},
+      "department": {"en": "College of Technology Management", "zh": "科技管理學院"},
+      "source": "global-affairs", "contact": "biz-exchange@example.edu",
+      "published_days": -10, "deadline_days": 40,
+      "topics": ["business", "econ", "intl"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "evt-startup-pitch", "kind": "event",
+      "title": {"en": "Student startup pitch night (sample)", "zh": "學生新創提案之夜（範例）"},
+      "summary": {"en": "Eight student startups pitch to investors and alumni founders. Held on {deadline_en}; English and Chinese pitches.", "zh": "八組學生新創團隊向投資人與校友創業家提案。舉辦日期：{deadline_zh}；中英文提案皆可。"},
+      "department": {"en": "Center for Innovation and Entrepreneurship", "zh": "創新育成中心"},
+      "source": "screen-library",
+      "published_days": -4, "deadline_days": 10,
+      "topics": ["startup", "business", "finance"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-liu", "kind": "professor",
+      "title": {"en": "Prof. Liu (sample) - Hardware & IoT Security", "zh": "劉教授（範例）－硬體與物聯網安全"},
+      "summary": {"en": "Studies side-channel attacks, secure firmware updates and the security of drones and connected cars.", "zh": "研究旁通道攻擊、安全韌體更新，以及無人機與聯網車輛的資訊安全。"},
+      "department": {"en": "Institute of Information Security", "zh": "資訊安全研究所"},
+      "source": "dept-web", "contact": "hwsec@example.edu",
+      "topics": ["security", "embedded", "uav", "comm"],
+      "original_lang": "en", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-kao", "kind": "professor",
+      "title": {"en": "Prof. Kao (sample) - Silicon Photonics", "zh": "高教授（範例）－矽光子"},
+      "summary": {"en": "Designs optical interconnects for data centers and LiDAR chips for autonomous vehicles.", "zh": "設計資料中心光連接元件，以及自駕車用光達晶片。"},
+      "department": {"en": "Institute of Photonics Technologies", "zh": "光電工程研究所"},
+      "source": "dept-web", "contact": "siphotonics@example.edu",
+      "topics": ["photonics", "semi", "autonomous", "comm"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "prof-chou", "kind": "professor",
+      "title": {"en": "Prof. Chou (sample) - Accessible Software & HCI", "zh": "周教授（範例）－無障礙軟體與人機互動"},
+      "summary": {"en": "Builds accessible campus apps and studies how international students find information online.", "zh": "開發無障礙校園應用程式，並研究國際學生如何在網路上尋找資訊。"},
+      "department": {"en": "Institute of Information Systems and Applications", "zh": "資訊系統與應用研究所"},
+      "source": "dept-web", "contact": "a11y@example.edu",
+      "topics": ["hci", "software", "intl", "education"],
+      "original_lang": "en", "translation": "official", "related": []
+    },
+    {
+      "id": "ann-ctf", "kind": "announcement",
+      "title": {"en": "Campus capture-the-flag security contest (sample)", "zh": "校園資安搶旗賽（範例）"},
+      "summary": {"en": "24-hour online CTF for beginners and experienced players. Prizes up to NT$15,000. Register by {deadline_en}.", "zh": "24小時線上搶旗賽，新手與高手皆可參加。獎金最高新臺幣15,000元。請於{deadline_zh}前報名。"},
+      "department": {"en": "Institute of Information Security", "zh": "資訊安全研究所"},
+      "source": "bulletin-online", "contact": "ctf@example.edu",
+      "published_days": -5, "deadline_days": 15,
+      "topics": ["security", "software"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "evt-ic-contest-info", "kind": "event",
+      "title": {"en": "Info session: national IC design contest (sample)", "zh": "全國IC設計競賽說明會（範例）"},
+      "summary": {"en": "Past winners explain how to form a team and which EDA tools the department provides. Held on {deadline_en}.", "zh": "歷屆得獎者說明如何組隊，以及系上提供之EDA工具。舉辦日期：{deadline_zh}。"},
+      "department": {"en": "Dept. of Electrical Engineering", "zh": "電機工程學系"},
+      "source": "mail-ee",
+      "published_days": -2, "deadline_days": 7,
+      "topics": ["ic", "semi", "embedded"],
+      "original_lang": "zh", "translation": "official", "related": []
+    },
+    {
+      "id": "evt-chinese-corner", "kind": "event",
+      "title": {"en": "Chinese-English language exchange corner (sample)", "zh": "中英語言交換角（範例）"},
+      "summary": {"en": "Weekly meetup pairing international and local students for language practice. Next session on {deadline_en}.", "zh": "每週活動，媒合國際學生與本地學生練習語言。下次活動日期：{deadline_zh}。"},
+      "department": {"en": "Chinese Language Center", "zh": "華語中心"},
+      "source": "physical-board",
+      "published_days": -1, "deadline_days": 4,
+      "topics": ["chinese", "intl", "education"],
+      "original_lang": "en", "translation": "official", "related": []
+    }
+  ]
+}
