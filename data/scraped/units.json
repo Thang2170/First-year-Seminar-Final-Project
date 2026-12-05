@@ -1,45 +1,14 @@
 {
- "generated": "2026-12-04T00:45:15",
+ "generated": "2026-12-05T11:36:06",
  "units": [
-  {
-   "id": "phys",
-   "name_zh": "物理學系",
-   "url": "https://phys.site.nthu.edu.tw/",
-   "type": "department",
-   "college_zh": "理學院",
-   "name_en": "Department of Physics National Tsing Hua University"
-  },
-  {
-   "id": "bulletin",
-   "college_zh": null,
-   "name_zh": "校園公告",
-   "name_en": null,
-   "url": "https://bulletin.site.nthu.edu.tw/",
-   "type": "office"
-  },
-  {
-   "id": "www",
-   "name_zh": "網站導覽",
-   "url": "https://www.nthu.edu.tw/",
-   "type": "department",
-   "college_zh": null,
-   "name_en": null
-  },
-  {
-   "id": "dgaa",
-   "name_zh": "國立清華大學行事曆",
-   "url": "https://dgaa.site.nthu.edu.tw/",
-   "type": "department",
-   "college_zh": null,
-   "name_en": null
-  },
   {
    "id": "science",
    "name_zh": "理學院",
    "url": "https://science.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "College of Science",
+   "name_en_official": true
   },
   {
    "id": "math",
@@ -47,7 +16,17 @@
    "url": "https://www.math.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "Department of Mathematics",
+   "name_en_official": true
+  },
+  {
+   "id": "phys",
+   "name_zh": "物理學系",
+   "url": "https://phys.site.nthu.edu.tw/",
+   "type": "department",
+   "college_zh": "理學院",
+   "name_en": "Department of Physics",
+   "name_en_official": true
   },
   {
    "id": "chem",
@@ -55,7 +34,8 @@
    "url": "https://chem.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "Department of Chemistry",
+   "name_en_official": true
   },
   {
    "id": "stat",
@@ -63,7 +43,8 @@
    "url": "https://stat.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": "Institute of Statistics"
+   "name_en": "Institute of Statistics",
+   "name_en_official": true
   },
   {
    "id": "astr",
@@ -71,7 +52,8 @@
    "url": "https://astr.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": "NTHU | Institute of Astronomy"
+   "name_en": "Institute of Astronomy",
+   "name_en_official": true
   },
   {
    "id": "scidm",
@@ -79,7 +61,8 @@
    "url": "https://scidm.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Sciences",
+   "name_en_official": true
   },
   {
    "id": "tssls",
@@ -87,7 +70,7 @@
    "url": "https://tssls.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "Degree Program in Advanced Light Source Technology"
   },
   {
    "id": "icms",
@@ -95,7 +78,8 @@
    "url": "https://icms.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "Institute of Computational and Modeling Science",
+   "name_en_official": true
   },
   {
    "id": "qtam",
@@ -103,7 +87,7 @@
    "url": "https://qtam.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "理學院",
-   "name_en": null
+   "name_en": "Ph.D. Program in Quantum Technology and Advanced Materials"
   },
   {
    "id": "eng",
@@ -111,7 +95,8 @@
    "url": "https://eng.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "College of Engineering",
+   "name_en_official": true
   },
   {
    "id": "che",
@@ -119,7 +104,8 @@
    "url": "https://www.che.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Chemical Engineering",
+   "name_en_official": true
   },
   {
    "id": "pme",
@@ -127,7 +113,8 @@
    "url": "https://pme.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Power Mechanical Engineering",
+   "name_en_official": true
   },
   {
    "id": "mse",
@@ -135,7 +122,8 @@
    "url": "https://mse.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Materials Science Engineering",
+   "name_en_official": true
   },
   {
    "id": "ieem",
@@ -143,7 +131,7 @@
    "url": "https://ieem.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Department of Industrial Engineering and Engineering Management"
   },
   {
    "id": "iem",
@@ -151,7 +139,7 @@
    "url": "https://iem.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Industrial Engineering and Engineering Management"
   },
   {
    "id": "nems",
@@ -159,7 +147,8 @@
    "url": "https://nems.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Nanoengineering and Microsystems",
+   "name_en_official": true
   },
   {
    "id": "bme",
@@ -167,7 +156,7 @@
    "url": "https://bme.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Institute of Biomedical Engineering"
   },
   {
    "id": "ipe",
@@ -175,7 +164,8 @@
    "url": "https://ipe.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": "Interdisciplinary Program of Engineering (English Taught) | College of Engineering"
+   "name_en": "Interdisciplinary Program of Engineering",
+   "name_en_official": true
   },
   {
    "id": "pfmi",
@@ -183,7 +173,7 @@
    "url": "https://pfmi.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "工學院",
-   "name_en": null
+   "name_en": "Ph.D. Program in Advanced Functional Materials Industry"
   },
   {
    "id": "space",
@@ -199,7 +189,8 @@
    "url": "https://nuclear.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "原子科學院",
-   "name_en": null
+   "name_en": "College of Nuclear Science",
+   "name_en_official": true
   },
   {
    "id": "ess",
@@ -207,7 +198,8 @@
    "url": "https://ess.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "原子科學院",
-   "name_en": null
+   "name_en": "Department of Engineering and System Science",
+   "name_en_official": true
   },
   {
    "id": "bmes",
@@ -215,7 +207,8 @@
    "url": "https://bmes.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "原子科學院",
-   "name_en": null
+   "name_en": "Department of Biomedical Engineering and Envionmental Science",
+   "name_en_official": true
   },
   {
    "id": "nes",
@@ -223,7 +216,8 @@
    "url": "https://nes.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "原子科學院",
-   "name_en": null
+   "name_en": "Institute of Nuclear Engineering and Science (NES)",
+   "name_en_official": true
   },
   {
    "id": "iaes",
@@ -231,7 +225,8 @@
    "url": "https://iaes.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "原子科學院",
-   "name_en": null
+   "name_en": "Institute of Analytical and Environmental Sciences",
+   "name_en_official": true
   },
   {
    "id": "ipns",
@@ -239,7 +234,8 @@
    "url": "https://ipns.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "原子科學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Nuclear Science",
+   "name_en_official": true
   },
   {
    "id": "hss",
@@ -247,7 +243,8 @@
    "url": "https://hss.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "College of Humanities and Social Sciences",
+   "name_en_official": true
   },
   {
    "id": "cl",
@@ -255,7 +252,8 @@
    "url": "https://cl.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Department of Chinese Literature",
+   "name_en_official": true
   },
   {
    "id": "fl",
@@ -263,7 +261,7 @@
    "url": "https://fl.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": "NTHU Dept. Foreign Languages & Literature"
+   "name_en": "Department of Foreign Languages and Literature"
   },
   {
    "id": "his",
@@ -271,7 +269,7 @@
    "url": "https://his.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Institute of History"
   },
   {
    "id": "ling",
@@ -279,7 +277,8 @@
    "url": "https://ling.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": "Institute of Linguistics, National Tsing Hua University"
+   "name_en": "Institute of Linguistics",
+   "name_en_official": true
   },
   {
    "id": "anth",
@@ -287,7 +286,8 @@
    "url": "https://anth.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Institute of Anthropology",
+   "name_en_official": true
   },
   {
    "id": "iosoc",
@@ -295,7 +295,7 @@
    "url": "https://iosoc.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": "Institute of Sociology National Tsing-Hua University"
+   "name_en": "Institute of Sociology"
   },
   {
    "id": "philos",
@@ -303,7 +303,8 @@
    "url": "https://philos.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Institute of Philosophy",
+   "name_en_official": true
   },
   {
    "id": "tl",
@@ -311,7 +312,8 @@
    "url": "https://tl.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": "Institute of Taiwan Literature"
+   "name_en": "Institute of Taiwan Literature",
+   "name_en_official": true
   },
   {
    "id": "gpts",
@@ -319,7 +321,8 @@
    "url": "https://gpts.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Graduate Program on Taiwan Studies",
+   "name_en_official": true
   },
   {
    "id": "dhss",
@@ -327,7 +330,8 @@
    "url": "https://dhss.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Humanities and Social Sciences",
+   "name_en_official": true
   },
   {
    "id": "iicsust",
@@ -335,7 +339,7 @@
    "url": "https://iicsust.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": "International Master's Program in Inter-Asia Cultural Studies (University System of Taiwan)"
+   "name_en": "International Master's Program in Inter-Asia Cultural Studies"
   },
   {
    "id": "sinophone",
@@ -343,7 +347,7 @@
    "url": "https://sinophone.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Institute of Sinophone Literatures"
   },
   {
    "id": "clcul",
@@ -351,7 +355,8 @@
    "url": "https://clcul.nthu.edu.tw/",
    "type": "department",
    "college_zh": "人文社會學院",
-   "name_en": null
+   "name_en": "Master's Program in Chinese Language and Culture",
+   "name_en_official": true
   },
   {
    "id": "cls",
@@ -359,7 +364,8 @@
    "url": "https://cls.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "College of Life Sciences and Medicine",
+   "name_en_official": true
   },
   {
    "id": "dls",
@@ -367,7 +373,8 @@
    "url": "https://dls.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Department of Life Science",
+   "name_en_official": true
   },
   {
    "id": "dms",
@@ -375,7 +382,8 @@
    "url": "https://dms.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": "National Tsing Hua University"
+   "name_en": "Department of Medical Science",
+   "name_en_official": true
   },
   {
    "id": "imcb",
@@ -383,7 +391,8 @@
    "url": "https://imcb.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Institute of Molecular and Cellular Biology",
+   "name_en_official": true
   },
   {
    "id": "imm",
@@ -391,7 +400,8 @@
    "url": "https://imm.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Institute of Molecular Medicine",
+   "name_en_official": true
   },
   {
    "id": "ibs",
@@ -399,7 +409,8 @@
    "url": "https://ibs.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Institute of Bioinformatics and Structural Biology",
+   "name_en_official": true
   },
   {
    "id": "ibt",
@@ -407,7 +418,8 @@
    "url": "https://ibt.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Institute of Biotechnology",
+   "name_en_official": true
   },
   {
    "id": "isn",
@@ -415,7 +427,8 @@
    "url": "https://isn.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Institute of Systems Neuroscience",
+   "name_en_official": true
   },
   {
    "id": "uip",
@@ -423,7 +436,8 @@
    "url": "https://uip.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Life Sciences and Medicine",
+   "name_en_official": true
   },
   {
    "id": "med",
@@ -431,7 +445,7 @@
    "url": "https://med.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": "NTHU MED"
+   "name_en": "Post-Baccalaureate Program in Medicine"
   },
   {
    "id": "pmed",
@@ -439,7 +453,8 @@
    "url": "https://pmed.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": "Precision Medicine Ph.D. Program"
+   "name_en": "Precision Medicine Ph.D. Program",
+   "name_en_official": true
   },
   {
    "id": "mpmi",
@@ -447,7 +462,7 @@
    "url": "https://mpmi.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": "MPMI"
+   "name_en": "Master's Program in Medical Informatics"
   },
   {
    "id": "bioindustry-life",
@@ -455,7 +470,7 @@
    "url": "http://bioindustry.life.nthu.edu.tw/",
    "type": "department",
    "college_zh": "生命科學暨醫學院",
-   "name_en": null
+   "name_en": "Ph.D. Program in Biotech Industry"
   },
   {
    "id": "eecs",
@@ -463,7 +478,8 @@
    "url": "https://eecs.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "電機資訊學院",
-   "name_en": null
+   "name_en": "College of Electrical Engineering and Computer Science",
+   "name_en_official": true
   },
   {
    "id": "dcs",
@@ -471,7 +487,8 @@
    "url": "https://dcs.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": "NTHUCS"
+   "name_en": "Department of Computer Science",
+   "name_en_official": true
   },
   {
    "id": "dee",
@@ -479,7 +496,7 @@
    "url": "https://dee.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": "National Tsing-Hua University - Electrical Engineering"
+   "name_en": "Department of Electrical Engineering"
   },
   {
    "id": "com",
@@ -487,7 +504,8 @@
    "url": "https://com.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": null
+   "name_en": "Institute of Communications Engineering",
+   "name_en_official": true
   },
   {
    "id": "ene",
@@ -495,7 +513,8 @@
    "url": "https://ene.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": null
+   "name_en": "Institute of Electronics Engineering",
+   "name_en_official": true
   },
   {
    "id": "isa",
@@ -503,7 +522,8 @@
    "url": "https://isa.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": "Institute of Information Systems and Applications"
+   "name_en": "Institute of Information Systems and Applications",
+   "name_en_official": true
   },
   {
    "id": "ipt",
@@ -511,7 +531,8 @@
    "url": "https://ipt.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": null
+   "name_en": "Institute of Photonics Technologies",
+   "name_en_official": true
   },
   {
    "id": "iis",
@@ -527,7 +548,8 @@
    "url": "https://u-eecs.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "電機資訊學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Electrical Engineering and Computer Science",
+   "name_en_official": true
   },
   {
    "id": "ctm",
@@ -535,7 +557,8 @@
    "url": "https://www.ctm.nthu.edu.tw/",
    "type": "college",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "College of Technology Management",
+   "name_en_official": true
   },
   {
    "id": "qf",
@@ -543,7 +566,8 @@
    "url": "https://www.qf.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "Department of Quantitative Finance",
+   "name_en_official": true
   },
   {
    "id": "econ",
@@ -551,7 +575,8 @@
    "url": "https://econ.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "Department of Economics",
+   "name_en_official": true
   },
   {
    "id": "tm",
@@ -559,7 +584,8 @@
    "url": "https://www.tm.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "Institute of Technology Management",
+   "name_en_official": true
   },
   {
    "id": "mba",
@@ -567,7 +593,8 @@
    "url": "https://mba.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "MBA",
+   "name_en_official": true
   },
   {
    "id": "lst",
@@ -575,7 +602,8 @@
    "url": "https://www.lst.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "Institute of Law for Science and Technology",
+   "name_en_official": true
   },
   {
    "id": "emba",
@@ -583,7 +611,8 @@
    "url": "https://emba.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "EMBA",
+   "name_en_official": true
   },
   {
    "id": "ipmt",
@@ -591,7 +620,8 @@
    "url": "https://ipmt.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": "Interdisciplinary Program of Management and Technology"
+   "name_en": "Interdisciplinary Program of Management and Technology",
+   "name_en_official": true
   },
   {
    "id": "imba",
@@ -599,7 +629,8 @@
    "url": "https://imba.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "IMBA",
+   "name_en_official": true
   },
   {
    "id": "iss",
@@ -607,7 +638,8 @@
    "url": "https://www.iss.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "Institute of Service Science",
+   "name_en_official": true
   },
   {
    "id": "mfb",
@@ -615,7 +647,8 @@
    "url": "https://mfb.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "MFB",
+   "name_en_official": true
   },
   {
    "id": "mpm",
@@ -623,7 +656,8 @@
    "url": "https://mpm.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "MPM",
+   "name_en_official": true
   },
   {
    "id": "dualemba",
@@ -631,7 +665,7 @@
    "url": "https://dualemba.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "Dual EMBA Program"
   },
   {
    "id": "hba",
@@ -639,7 +673,7 @@
    "url": "https://hba.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "科技管理學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Health Policy and Management (HBA)"
   },
   {
    "id": "ec",
@@ -647,7 +681,8 @@
    "url": "https://ec.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "College of Education",
+   "name_en_official": true
   },
   {
    "id": "delt",
@@ -655,7 +690,8 @@
    "url": "https://delt.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Department of Education and Learning Technology",
+   "name_en_official": true
   },
   {
    "id": "gdece",
@@ -663,7 +699,8 @@
    "url": "https://gdece.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Department of Early Childhood Education",
+   "name_en_official": true
   },
   {
    "id": "dse",
@@ -671,7 +708,8 @@
    "url": "https://www.dse.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Department of Special Education",
+   "name_en_official": true
   },
   {
    "id": "psy",
@@ -679,7 +717,8 @@
    "url": "https://psy.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": "NTHU-PSY"
+   "name_en": "Department of Educational Psychology and Counseling",
+   "name_en_official": true
   },
   {
    "id": "dpe",
@@ -687,7 +726,8 @@
    "url": "https://dpe.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Department of kinesiology",
+   "name_en_official": true
   },
   {
    "id": "ilst",
@@ -695,7 +735,8 @@
    "url": "https://ilst.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": "Institute of learning sciences and technologies"
+   "name_en": "Institute of Learning Sciences and Technologies",
+   "name_en_official": true
   },
   {
    "id": "gimse",
@@ -703,7 +744,8 @@
    "url": "https://gimse.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": "Graduate Institute of Mathematics and Science Education"
+   "name_en": "Graduate Institute of Mathematics and Science Education",
+   "name_en_official": true
   },
   {
    "id": "gitll",
@@ -711,7 +753,8 @@
    "url": "https://gitll.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Institute of Taiwan Languages and Language Teaching",
+   "name_en_official": true
   },
   {
    "id": "doei",
@@ -719,7 +762,7 @@
    "url": "https://doei.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Department of English Instruction"
   },
   {
    "id": "decr",
@@ -727,7 +770,8 @@
    "url": "https://decr.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": "National Tsing Hua University Department of Environmental and Cultural Resources"
+   "name_en": "Department of Environmental and Cultural Resources",
+   "name_en_official": true
   },
   {
    "id": "ecse",
@@ -735,7 +779,7 @@
    "url": "https://ecse.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Early Childhood Special Education"
   },
   {
    "id": "ipedu",
@@ -743,7 +787,8 @@
    "url": "https://ipedu.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Education",
+   "name_en_official": true
   },
   {
    "id": "cwemaster",
@@ -751,7 +796,7 @@
    "url": "https://cwemaster.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Waldorf Education"
   },
   {
    "id": "steam",
@@ -759,7 +804,7 @@
    "url": "https://steam.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Interdisciplinary STEAM Education"
   },
   {
    "id": "nthu-english",
@@ -767,7 +812,8 @@
    "url": "https://nthu-english.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "Center for English Education",
+   "name_en_official": true
   },
   {
    "id": "spcm",
@@ -775,7 +821,7 @@
    "url": "https://spcm.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "竹師教育學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Psychology and Counseling (Singapore)"
   },
   {
    "id": "es",
@@ -791,7 +837,8 @@
    "url": "https://art.nthu.edu.tw/",
    "type": "college",
    "college_zh": "藝術學院",
-   "name_en": null
+   "name_en": "College of Arts",
+   "name_en_official": true
   },
   {
    "id": "music",
@@ -799,7 +846,8 @@
    "url": "https://music.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "藝術學院",
-   "name_en": "National Tsing Hua University Department of Music"
+   "name_en": "Department of Music",
+   "name_en_official": true
   },
   {
    "id": "artdesign",
@@ -807,7 +855,8 @@
    "url": "https://artdesign.nthu.edu.tw/",
    "type": "department",
    "college_zh": "藝術學院",
-   "name_en": null
+   "name_en": "Department of Arts and Design",
+   "name_en_official": true
   },
   {
    "id": "ipta",
@@ -815,7 +864,8 @@
    "url": "https://ipta.nthu.edu.tw/",
    "type": "department",
    "college_zh": "藝術學院",
-   "name_en": null
+   "name_en": "Interdisciplinary Program of Technology and Art",
+   "name_en_official": true
   },
   {
    "id": "technoart",
@@ -823,7 +873,7 @@
    "url": "https://technoart.nthu.edu.tw/",
    "type": "department",
    "college_zh": "藝術學院",
-   "name_en": null
+   "name_en": "Institute of Technology and Art"
   },
   {
    "id": "tse",
@@ -831,7 +881,8 @@
    "url": "https://www.tse.nthu.edu.tw/",
    "type": "college",
    "college_zh": "台北政經學院",
-   "name_en": null
+   "name_en": "Taipei School of Economics and Political Science",
+   "name_en_official": true
   },
   {
    "id": "cos",
@@ -839,7 +890,7 @@
    "url": "https://cos.nthu.edu.tw/",
    "type": "college",
    "college_zh": "永續學院",
-   "name_en": null
+   "name_en": "College of Sustainability"
   },
   {
    "id": "stmp",
@@ -847,7 +898,7 @@
    "url": "https://stmp.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "永續學院",
-   "name_en": null
+   "name_en": "Master's Program in Sustainability Technology"
   },
   {
    "id": "cosr",
@@ -855,7 +906,8 @@
    "url": "https://cosr.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "半導體研究學院",
-   "name_en": "College of Semiconductor Research"
+   "name_en": "College of Semiconductor Research",
+   "name_en_official": true
   },
   {
    "id": "thcollege",
@@ -863,7 +915,8 @@
    "url": "https://thcollege.site.nthu.edu.tw/",
    "type": "college",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Tsing Hua College",
+   "name_en_official": true
   },
   {
    "id": "cge",
@@ -871,7 +924,8 @@
    "url": "https://cge.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Center for General Education",
+   "name_en_official": true
   },
   {
    "id": "nthupeo",
@@ -879,7 +933,8 @@
    "url": "https://nthupeo.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Physical Education Office",
+   "name_en_official": true
   },
   {
    "id": "language",
@@ -887,7 +942,8 @@
    "url": "https://language.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Center for Language Education",
+   "name_en_official": true
   },
   {
    "id": "rcollege",
@@ -895,7 +951,8 @@
    "url": "https://rcollege.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Residential College",
+   "name_en_official": true
   },
   {
    "id": "ipth",
@@ -903,7 +960,8 @@
    "url": "https://ipth.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Tsing Hua Interdisciplinary Program",
+   "name_en_official": true
   },
   {
    "id": "ibp",
@@ -911,7 +969,8 @@
    "url": "https://ibp.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "International Bachelor Degree Program",
+   "name_en_official": true
   },
   {
    "id": "poaacl",
@@ -919,7 +978,7 @@
    "url": "https://poaacl.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Office of Academic Affairs (college-level programs)"
   },
   {
    "id": "iphd",
@@ -927,7 +986,8 @@
    "url": "https://iphd.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "International Intercollegiate PhD Program",
+   "name_en_official": true
   },
   {
    "id": "ims",
@@ -935,7 +995,8 @@
    "url": "https://ims.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "International Intercollegiate MS Program",
+   "name_en_official": true
   },
   {
    "id": "aimsfellows",
@@ -943,7 +1004,7 @@
    "url": "https://aimsfellows.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Executive Master Program in AI and Intelligent Manufacturing (AIMS Fellows)"
   },
   {
    "id": "bai",
@@ -951,7 +1012,7 @@
    "url": "https://bai.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Ph.D. Program in Biomedical Artificial Intelligence"
   },
   {
    "id": "radmd",
@@ -959,7 +1020,7 @@
    "url": "https://radmd.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "In-service Master Program in Regulatory Science of Drugs and Medical Devices"
   },
   {
    "id": "as",
@@ -967,7 +1028,8 @@
    "url": "https://as.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Department of Applied Science",
+   "name_en_official": true
   },
   {
    "id": "am",
@@ -975,7 +1037,8 @@
    "url": "https://am.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Department of Applied Mathematics",
+   "name_en_official": true
   },
   {
    "id": "clls",
@@ -983,7 +1046,8 @@
    "url": "https://clls.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Department of Chinese Language and Literature",
+   "name_en_official": true
   },
   {
    "id": "hret",
@@ -991,13 +1055,22 @@
    "url": "https://hret.site.nthu.edu.tw/",
    "type": "department",
    "college_zh": "清華學院",
-   "name_en": null
+   "name_en": "Graduate Institute of Human Resource and eLearning Technology",
+   "name_en_official": true
+  },
+  {
+   "id": "bulletin",
+   "college_zh": null,
+   "name_zh": "校園公告",
+   "name_en": "Campus bulletin",
+   "url": "https://bulletin.site.nthu.edu.tw/",
+   "type": "office"
   },
   {
    "id": "oga",
    "college_zh": null,
    "name_zh": "全球事務處",
-   "name_en": "Office of Global Affairs, National Tsing Hua University",
+   "name_en": "Office of Global Affairs",
    "url": "https://oga.site.nthu.edu.tw/",
    "type": "office"
   },
@@ -1005,7 +1078,7 @@
    "id": "academic",
    "college_zh": null,
    "name_zh": "教務處",
-   "name_en": null,
+   "name_en": "Office of Academic Affairs",
    "url": "https://academic.site.nthu.edu.tw/",
    "type": "office"
   },
@@ -1013,7 +1086,7 @@
    "id": "dsa",
    "college_zh": null,
    "name_zh": "學務處",
-   "name_en": null,
+   "name_en": "Office of Student Affairs",
    "url": "https://dsa.site.nthu.edu.tw/",
    "type": "office"
   },
@@ -1021,7 +1094,7 @@
    "id": "nthu-en",
    "college_zh": null,
    "name_zh": "國際學生",
-   "name_en": "National Tsing Hua University",
+   "name_en": "NTHU English site",
    "url": "https://nthu-en.site.nthu.edu.tw/",
    "type": "office"
   },
@@ -1029,58 +1102,37 @@
    "id": "career",
    "college_zh": null,
    "name_zh": "職涯發展中心",
-   "name_en": null,
+   "name_en": "Career Center",
    "url": "https://career.site.nthu.edu.tw/",
    "type": "office"
   }
  ],
  "sources": [
   {
-   "id": "web-phys",
-   "channel": "Department website",
-   "en": "Department of Physics National Tsing Hua University",
-   "zh": "物理學系",
-   "url": "https://phys.site.nthu.edu.tw/"
-  },
-  {
-   "id": "web-bulletin",
-   "channel": "Online bulletin board",
-   "en": "校園公告",
-   "zh": "校園公告",
-   "url": "https://bulletin.site.nthu.edu.tw/"
-  },
-  {
-   "id": "web-www",
-   "channel": "Department website",
-   "en": "網站導覽",
-   "zh": "網站導覽",
-   "url": "https://www.nthu.edu.tw/"
-  },
-  {
-   "id": "web-dgaa",
-   "channel": "Department website",
-   "en": "國立清華大學行事曆",
-   "zh": "國立清華大學行事曆",
-   "url": "https://dgaa.site.nthu.edu.tw/"
-  },
-  {
    "id": "web-science",
    "channel": "Department website",
-   "en": "理學院",
+   "en": "College of Science",
    "zh": "理學院",
    "url": "https://science.site.nthu.edu.tw/"
   },
   {
    "id": "web-math",
    "channel": "Department website",
-   "en": "數學系",
+   "en": "Department of Mathematics",
    "zh": "數學系",
    "url": "https://www.math.nthu.edu.tw/"
   },
   {
+   "id": "web-phys",
+   "channel": "Department website",
+   "en": "Department of Physics",
+   "zh": "物理學系",
+   "url": "https://phys.site.nthu.edu.tw/"
+  },
+  {
    "id": "web-chem",
    "channel": "Department website",
-   "en": "化學系",
+   "en": "Department of Chemistry",
    "zh": "化學系",
    "url": "https://chem.site.nthu.edu.tw/"
   },
@@ -1094,105 +1146,105 @@
   {
    "id": "web-astr",
    "channel": "Department website",
-   "en": "NTHU | Institute of Astronomy",
+   "en": "Institute of Astronomy",
    "zh": "天文研究所",
    "url": "https://astr.site.nthu.edu.tw/"
   },
   {
    "id": "web-scidm",
    "channel": "Department website",
-   "en": "理學院學士班",
+   "en": "Interdisciplinary Program of Sciences",
    "zh": "理學院學士班",
    "url": "https://scidm.site.nthu.edu.tw/"
   },
   {
    "id": "web-tssls",
    "channel": "Department website",
-   "en": "先進光源科技學位學程",
+   "en": "Degree Program in Advanced Light Source Technology",
    "zh": "先進光源科技學位學程",
    "url": "https://tssls.site.nthu.edu.tw/"
   },
   {
    "id": "web-icms",
    "channel": "Department website",
-   "en": "計算與建模科學研究所",
+   "en": "Institute of Computational and Modeling Science",
    "zh": "計算與建模科學研究所",
    "url": "https://icms.site.nthu.edu.tw/"
   },
   {
    "id": "web-qtam",
    "channel": "Department website",
-   "en": "量子科技暨尖端材料博士學位學程",
+   "en": "Ph.D. Program in Quantum Technology and Advanced Materials",
    "zh": "量子科技暨尖端材料博士學位學程",
    "url": "https://qtam.site.nthu.edu.tw/"
   },
   {
    "id": "web-eng",
    "channel": "Department website",
-   "en": "工學院",
+   "en": "College of Engineering",
    "zh": "工學院",
    "url": "https://eng.site.nthu.edu.tw/"
   },
   {
    "id": "web-che",
    "channel": "Department website",
-   "en": "化學工程學系",
+   "en": "Chemical Engineering",
    "zh": "化學工程學系",
    "url": "https://www.che.nthu.edu.tw/"
   },
   {
    "id": "web-pme",
    "channel": "Department website",
-   "en": "動力機械工程學系",
+   "en": "Power Mechanical Engineering",
    "zh": "動力機械工程學系",
    "url": "https://pme.site.nthu.edu.tw/"
   },
   {
    "id": "web-mse",
    "channel": "Department website",
-   "en": "材料科學工程學系",
+   "en": "Materials Science Engineering",
    "zh": "材料科學工程學系",
    "url": "https://mse.site.nthu.edu.tw/"
   },
   {
    "id": "web-ieem",
    "channel": "Department website",
-   "en": "工業工程與工程管理學系",
+   "en": "Department of Industrial Engineering and Engineering Management",
    "zh": "工業工程與工程管理學系",
    "url": "https://ieem.site.nthu.edu.tw/"
   },
   {
    "id": "web-iem",
    "channel": "Department website",
-   "en": "工業工程與工程管理學系碩士在職專班",
+   "en": "In-service Master Program in Industrial Engineering and Engineering Management",
    "zh": "工業工程與工程管理學系碩士在職專班",
    "url": "https://iem.site.nthu.edu.tw/"
   },
   {
    "id": "web-nems",
    "channel": "Department website",
-   "en": "奈米工程與微系統研究所",
+   "en": "Nanoengineering and Microsystems",
    "zh": "奈米工程與微系統研究所",
    "url": "https://nems.site.nthu.edu.tw/"
   },
   {
    "id": "web-bme",
    "channel": "Department website",
-   "en": "生物醫學工程研究所",
+   "en": "Institute of Biomedical Engineering",
    "zh": "生物醫學工程研究所",
    "url": "https://bme.site.nthu.edu.tw/"
   },
   {
    "id": "web-ipe",
    "channel": "Department website",
-   "en": "Interdisciplinary Program of Engineering (English Taught) | College of Engineering",
+   "en": "Interdisciplinary Program of Engineering",
    "zh": "工學院學士班",
    "url": "https://ipe.site.nthu.edu.tw/"
   },
   {
    "id": "web-pfmi",
    "channel": "Department website",
-   "en": "前瞻功能材料產業博士學位學程",
+   "en": "Ph.D. Program in Advanced Functional Materials Industry",
    "zh": "前瞻功能材料產業博士學位學程",
    "url": "https://pfmi.site.nthu.edu.tw/"
   },
@@ -1206,98 +1258,98 @@
   {
    "id": "web-nuclear",
    "channel": "Department website",
-   "en": "原子科學院",
+   "en": "College of Nuclear Science",
    "zh": "原子科學院",
    "url": "https://nuclear.site.nthu.edu.tw/"
   },
   {
    "id": "web-ess",
    "channel": "Department website",
-   "en": "工程與系統科學系",
+   "en": "Department of Engineering and System Science",
    "zh": "工程與系統科學系",
    "url": "https://ess.site.nthu.edu.tw/"
   },
   {
    "id": "web-bmes",
    "channel": "Department website",
-   "en": "生醫工程與環境科學系",
+   "en": "Department of Biomedical Engineering and Envionmental Science",
    "zh": "生醫工程與環境科學系",
    "url": "https://bmes.site.nthu.edu.tw/"
   },
   {
    "id": "web-nes",
    "channel": "Department website",
-   "en": "核子工程與科學研究所",
+   "en": "Institute of Nuclear Engineering and Science (NES)",
    "zh": "核子工程與科學研究所",
    "url": "https://nes.site.nthu.edu.tw/"
   },
   {
    "id": "web-iaes",
    "channel": "Department website",
-   "en": "分析與環境科學研究所",
+   "en": "Institute of Analytical and Environmental Sciences",
    "zh": "分析與環境科學研究所",
    "url": "https://iaes.site.nthu.edu.tw/"
   },
   {
    "id": "web-ipns",
    "channel": "Department website",
-   "en": "原子科學院學士班",
+   "en": "Interdisciplinary Program of Nuclear Science",
    "zh": "原子科學院學士班",
    "url": "https://ipns.site.nthu.edu.tw/"
   },
   {
    "id": "web-hss",
    "channel": "Department website",
-   "en": "人文社會學院",
+   "en": "College of Humanities and Social Sciences",
    "zh": "人文社會學院",
    "url": "https://hss.site.nthu.edu.tw/"
   },
   {
    "id": "web-cl",
    "channel": "Department website",
-   "en": "中國文學系",
+   "en": "Department of Chinese Literature",
    "zh": "中國文學系",
    "url": "https://cl.site.nthu.edu.tw/"
   },
   {
    "id": "web-fl",
    "channel": "Department website",
-   "en": "NTHU Dept. Foreign Languages & Literature",
+   "en": "Department of Foreign Languages and Literature",
    "zh": "外國語文學系",
    "url": "https://fl.site.nthu.edu.tw/"
   },
   {
    "id": "web-his",
    "channel": "Department website",
-   "en": "歷史研究所",
+   "en": "Institute of History",
    "zh": "歷史研究所",
    "url": "https://his.site.nthu.edu.tw/"
   },
   {
    "id": "web-ling",
    "channel": "Department website",
-   "en": "Institute of Linguistics, National Tsing Hua University",
+   "en": "Institute of Linguistics",
    "zh": "語言學研究所",
    "url": "https://ling.site.nthu.edu.tw/"
   },
   {
    "id": "web-anth",
    "channel": "Department website",
-   "en": "人類學研究所",
+   "en": "Institute of Anthropology",
    "zh": "人類學研究所",
    "url": "https://anth.site.nthu.edu.tw/"
   },
   {
    "id": "web-iosoc",
    "channel": "Department website",
-   "en": "Institute of Sociology National Tsing-Hua University",
+   "en": "Institute of Sociology",
    "zh": "社會學研究所",
    "url": "https://iosoc.site.nthu.edu.tw/"
   },
   {
    "id": "web-philos",
    "channel": "Department website",
-   "en": "哲學研究所",
+   "en": "Institute of Philosophy",
    "zh": "哲學研究所",
    "url": "https://philos.site.nthu.edu.tw/"
   },
@@ -1311,105 +1363,105 @@
   {
    "id": "web-gpts",
    "channel": "Department website",
-   "en": "台灣研究教師在職進修碩士學位班",
+   "en": "Graduate Program on Taiwan Studies",
    "zh": "台灣研究教師在職進修碩士學位班",
    "url": "https://gpts.site.nthu.edu.tw/"
   },
   {
    "id": "web-dhss",
    "channel": "Department website",
-   "en": "人文社會學院學士班",
+   "en": "Interdisciplinary Program of Humanities and Social Sciences",
    "zh": "人文社會學院學士班",
    "url": "https://dhss.site.nthu.edu.tw/"
   },
   {
    "id": "web-iicsust",
    "channel": "Department website",
-   "en": "International Master's Program in Inter-Asia Cultural Studies (University System of Taiwan)",
+   "en": "International Master's Program in Inter-Asia Cultural Studies",
    "zh": "亞際文化研究國際碩士學位學程(台灣聯合大學系統)",
    "url": "https://iicsust.site.nthu.edu.tw/"
   },
   {
    "id": "web-sinophone",
    "channel": "Department website",
-   "en": "華文文學研究所",
+   "en": "Institute of Sinophone Literatures",
    "zh": "華文文學研究所",
    "url": "https://sinophone.site.nthu.edu.tw/"
   },
   {
    "id": "web-clcul",
    "channel": "Department website",
-   "en": "華語文碩士學位學程",
+   "en": "Master's Program in Chinese Language and Culture",
    "zh": "華語文碩士學位學程",
    "url": "https://clcul.nthu.edu.tw/"
   },
   {
    "id": "web-cls",
    "channel": "Department website",
-   "en": "生命科學暨醫學院",
+   "en": "College of Life Sciences and Medicine",
    "zh": "生命科學暨醫學院",
    "url": "https://cls.site.nthu.edu.tw/"
   },
   {
    "id": "web-dls",
    "channel": "Department website",
-   "en": "生命科學系",
+   "en": "Department of Life Science",
    "zh": "生命科學系",
    "url": "https://dls.site.nthu.edu.tw/"
   },
   {
    "id": "web-dms",
    "channel": "Department website",
-   "en": "National Tsing Hua University",
+   "en": "Department of Medical Science",
    "zh": "醫學科學系",
    "url": "https://dms.site.nthu.edu.tw/"
   },
   {
    "id": "web-imcb",
    "channel": "Department website",
-   "en": "分子與細胞生物研究所",
+   "en": "Institute of Molecular and Cellular Biology",
    "zh": "分子與細胞生物研究所",
    "url": "https://imcb.site.nthu.edu.tw/"
   },
   {
    "id": "web-imm",
    "channel": "Department website",
-   "en": "分子醫學研究所",
+   "en": "Institute of Molecular Medicine",
    "zh": "分子醫學研究所",
    "url": "https://imm.site.nthu.edu.tw/"
   },
   {
    "id": "web-ibs",
    "channel": "Department website",
-   "en": "生物資訊與結構生物研究所",
+   "en": "Institute of Bioinformatics and Structural Biology",
    "zh": "生物資訊與結構生物研究所",
    "url": "https://ibs.site.nthu.edu.tw/"
   },
   {
    "id": "web-ibt",
    "channel": "Department website",
-   "en": "生物科技研究所",
+   "en": "Institute of Biotechnology",
    "zh": "生物科技研究所",
    "url": "https://ibt.site.nthu.edu.tw/"
   },
   {
    "id": "web-isn",
    "channel": "Department website",
-   "en": "系統神經科學研究所",
+   "en": "Institute of Systems Neuroscience",
    "zh": "系統神經科學研究所",
    "url": "https://isn.site.nthu.edu.tw/"
   },
   {
    "id": "web-uip",
    "channel": "Department website",
-   "en": "生命科學暨醫學院學士班",
+   "en": "Interdisciplinary Program of Life Sciences and Medicine",
    "zh": "生命科學暨醫學院學士班",
    "url": "https://uip.site.nthu.edu.tw/"
   },
   {
    "id": "web-med",
    "channel": "Department website",
-   "en": "NTHU MED",
+   "en": "Post-Baccalaureate Program in Medicine",
    "zh": "學士後醫學系",
    "url": "https://med.site.nthu.edu.tw/"
   },
@@ -1423,49 +1475,49 @@
   {
    "id": "web-mpmi",
    "channel": "Department website",
-   "en": "MPMI",
+   "en": "Master's Program in Medical Informatics",
    "zh": "醫學資訊碩士學位學程",
    "url": "https://mpmi.site.nthu.edu.tw/"
   },
   {
    "id": "web-bioindustry-life",
    "channel": "Department website",
-   "en": "生技產業博士學位學程",
+   "en": "Ph.D. Program in Biotech Industry",
    "zh": "生技產業博士學位學程",
    "url": "http://bioindustry.life.nthu.edu.tw/"
   },
   {
    "id": "web-eecs",
    "channel": "Department website",
-   "en": "電機資訊學院",
+   "en": "College of Electrical Engineering and Computer Science",
    "zh": "電機資訊學院",
    "url": "https://eecs.site.nthu.edu.tw/"
   },
   {
    "id": "web-dcs",
    "channel": "Department website",
-   "en": "NTHUCS",
+   "en": "Department of Computer Science",
    "zh": "資訊工程學系",
    "url": "https://dcs.site.nthu.edu.tw/"
   },
   {
    "id": "web-dee",
    "channel": "Department website",
-   "en": "National Tsing-Hua University - Electrical Engineering",
+   "en": "Department of Electrical Engineering",
    "zh": "電機工程學系",
    "url": "https://dee.site.nthu.edu.tw/"
   },
   {
    "id": "web-com",
    "channel": "Department website",
-   "en": "通訊工程研究所",
+   "en": "Institute of Communications Engineering",
    "zh": "通訊工程研究所",
    "url": "https://com.site.nthu.edu.tw/"
   },
   {
    "id": "web-ene",
    "channel": "Department website",
-   "en": "電子工程研究所",
+   "en": "Institute of Electronics Engineering",
    "zh": "電子工程研究所",
    "url": "https://ene.site.nthu.edu.tw/"
   },
@@ -1479,7 +1531,7 @@
   {
    "id": "web-ipt",
    "channel": "Department website",
-   "en": "光電工程研究所",
+   "en": "Institute of Photonics Technologies",
    "zh": "光電工程研究所",
    "url": "https://ipt.site.nthu.edu.tw/"
   },
@@ -1493,56 +1545,56 @@
   {
    "id": "web-u-eecs",
    "channel": "Department website",
-   "en": "電機資訊學院學士班",
+   "en": "Interdisciplinary Program of Electrical Engineering and Computer Science",
    "zh": "電機資訊學院學士班",
    "url": "https://u-eecs.site.nthu.edu.tw/"
   },
   {
    "id": "web-ctm",
    "channel": "Department website",
-   "en": "科技管理學院",
+   "en": "College of Technology Management",
    "zh": "科技管理學院",
    "url": "https://www.ctm.nthu.edu.tw/"
   },
   {
    "id": "web-qf",
    "channel": "Department website",
-   "en": "計量財務金融學系",
+   "en": "Department of Quantitative Finance",
    "zh": "計量財務金融學系",
    "url": "https://www.qf.nthu.edu.tw/"
   },
   {
    "id": "web-econ",
    "channel": "Department website",
-   "en": "經濟學系",
+   "en": "Department of Economics",
    "zh": "經濟學系",
    "url": "https://econ.site.nthu.edu.tw/"
   },
   {
    "id": "web-tm",
    "channel": "Department website",
-   "en": "科技管理研究所",
+   "en": "Institute of Technology Management",
    "zh": "科技管理研究所",
    "url": "https://www.tm.nthu.edu.tw/"
   },
   {
    "id": "web-mba",
    "channel": "Department website",
-   "en": "經營管理碩士在職專班(MBA)",
+   "en": "MBA",
    "zh": "經營管理碩士在職專班(MBA)",
    "url": "https://mba.site.nthu.edu.tw/"
   },
   {
    "id": "web-lst",
    "channel": "Department website",
-   "en": "科技法律研究所",
+   "en": "Institute of Law for Science and Technology",
    "zh": "科技法律研究所",
    "url": "https://www.lst.nthu.edu.tw/"
   },
   {
    "id": "web-emba",
    "channel": "Department website",
-   "en": "高階經營管理碩士在職專班(EMBA)",
+   "en": "EMBA",
    "zh": "高階經營管理碩士在職專班(EMBA)",
    "url": "https://emba.site.nthu.edu.tw/"
   },
@@ -1556,91 +1608,91 @@
   {
    "id": "web-imba",
    "channel": "Department website",
-   "en": "國際專業管理碩士班(IMBA)",
+   "en": "IMBA",
    "zh": "國際專業管理碩士班(IMBA)",
    "url": "https://imba.nthu.edu.tw/"
   },
   {
    "id": "web-iss",
    "channel": "Department website",
-   "en": "服務科學研究所",
+   "en": "Institute of Service Science",
    "zh": "服務科學研究所",
    "url": "https://www.iss.nthu.edu.tw/"
   },
   {
    "id": "web-mfb",
    "channel": "Department website",
-   "en": "財務金融碩士在職專班(MFB)",
+   "en": "MFB",
    "zh": "財務金融碩士在職專班(MFB)",
    "url": "https://mfb.site.nthu.edu.tw/"
   },
   {
    "id": "web-mpm",
    "channel": "Department website",
-   "en": "公共政策與管理碩士在職專班(MPM)",
+   "en": "MPM",
    "zh": "公共政策與管理碩士在職專班(MPM)",
    "url": "https://mpm.site.nthu.edu.tw/"
   },
   {
    "id": "web-dualemba",
    "channel": "Department website",
-   "en": "高階經營管理雙聯碩士在職專班(Dual EMBA)",
+   "en": "Dual EMBA Program",
    "zh": "高階經營管理雙聯碩士在職專班(Dual EMBA)",
    "url": "https://dualemba.site.nthu.edu.tw/"
   },
   {
    "id": "web-hba",
    "channel": "Department website",
-   "en": "健康政策與經營管理碩士在職專班(HBA)",
+   "en": "In-service Master Program in Health Policy and Management (HBA)",
    "zh": "健康政策與經營管理碩士在職專班(HBA)",
    "url": "https://hba.site.nthu.edu.tw/"
   },
   {
    "id": "web-ec",
    "channel": "Department website",
-   "en": "竹師教育學院",
+   "en": "College of Education",
    "zh": "竹師教育學院",
    "url": "https://ec.site.nthu.edu.tw/"
   },
   {
    "id": "web-delt",
    "channel": "Department website",
-   "en": "教育與學習科技學系",
+   "en": "Department of Education and Learning Technology",
    "zh": "教育與學習科技學系",
    "url": "https://delt.site.nthu.edu.tw/"
   },
   {
    "id": "web-gdece",
    "channel": "Department website",
-   "en": "幼兒教育學系",
+   "en": "Department of Early Childhood Education",
    "zh": "幼兒教育學系",
    "url": "https://gdece.site.nthu.edu.tw/"
   },
   {
    "id": "web-dse",
    "channel": "Department website",
-   "en": "特殊教育學系",
+   "en": "Department of Special Education",
    "zh": "特殊教育學系",
    "url": "https://www.dse.nthu.edu.tw/"
   },
   {
    "id": "web-psy",
    "channel": "Department website",
-   "en": "NTHU-PSY",
+   "en": "Department of Educational Psychology and Counseling",
    "zh": "教育心理與諮商學系",
    "url": "https://psy.site.nthu.edu.tw/"
   },
   {
    "id": "web-dpe",
    "channel": "Department website",
-   "en": "運動科學系",
+   "en": "Department of kinesiology",
    "zh": "運動科學系",
    "url": "https://dpe.site.nthu.edu.tw/"
   },
   {
    "id": "web-ilst",
    "channel": "Department website",
-   "en": "Institute of learning sciences and technologies",
+   "en": "Institute of Learning Sciences and Technologies",
    "zh": "學習科學與科技研究所",
    "url": "https://ilst.site.nthu.edu.tw/"
   },
@@ -1654,63 +1706,63 @@
   {
    "id": "web-gitll",
    "channel": "Department website",
-   "en": "臺灣語言研究與教學研究所",
+   "en": "Institute of Taiwan Languages and Language Teaching",
    "zh": "臺灣語言研究與教學研究所",
    "url": "https://gitll.site.nthu.edu.tw/"
   },
   {
    "id": "web-doei",
    "channel": "Department website",
-   "en": "英語教學系",
+   "en": "Department of English Instruction",
    "zh": "英語教學系",
    "url": "https://doei.site.nthu.edu.tw/"
   },
   {
    "id": "web-decr",
    "channel": "Department website",
-   "en": "National Tsing Hua University Department of Environmental and Cultural Resources",
+   "en": "Department of Environmental and Cultural Resources",
    "zh": "環境與文化資源學系",
    "url": "https://decr.site.nthu.edu.tw/"
   },
   {
    "id": "web-ecse",
    "channel": "Department website",
-   "en": "學前特殊教育碩士在職學位學程",
+   "en": "In-service Master Program in Early Childhood Special Education",
    "zh": "學前特殊教育碩士在職學位學程",
    "url": "https://ecse.site.nthu.edu.tw/"
   },
   {
    "id": "web-ipedu",
    "channel": "Department website",
-   "en": "竹師教育學院學士班",
+   "en": "Interdisciplinary Program of Education",
    "zh": "竹師教育學院學士班",
    "url": "https://ipedu.site.nthu.edu.tw/"
   },
   {
    "id": "web-cwemaster",
    "channel": "Department website",
-   "en": "華德福教育碩士在職學位學程",
+   "en": "In-service Master Program in Waldorf Education",
    "zh": "華德福教育碩士在職學位學程",
    "url": "https://cwemaster.site.nthu.edu.tw/"
   },
   {
    "id": "web-steam",
    "channel": "Department website",
-   "en": "竹師教育學院跨領域STEAM教育碩士在職專班",
+   "en": "In-service Master Program in Interdisciplinary STEAM Education",
    "zh": "竹師教育學院跨領域STEAM教育碩士在職專班",
    "url": "https://steam.site.nthu.edu.tw/"
   },
   {
    "id": "web-nthu-english",
    "channel": "Department website",
-   "en": "英語教育中心",
+   "en": "Center for English Education",
    "zh": "英語教育中心",
    "url": "https://nthu-english.site.nthu.edu.tw/"
   },
   {
    "id": "web-spcm",
    "channel": "Department website",
-   "en": "心理與諮商碩士新加坡境外在職專班",
+   "en": "In-service Master Program in Psychology and Counseling (Singapore)",
    "zh": "心理與諮商碩士新加坡境外在職專班",
    "url": "https://spcm.site.nthu.edu.tw/"
   },
@@ -1724,56 +1776,56 @@
   {
    "id": "web-art",
    "channel": "Department website",
-   "en": "藝術學院",
+   "en": "College of Arts",
    "zh": "藝術學院",
    "url": "https://art.nthu.edu.tw/"
   },
   {
    "id": "web-music",
    "channel": "Department website",
-   "en": "National Tsing Hua University Department of Music",
+   "en": "Department of Music",
    "zh": "音樂學系",
    "url": "https://music.site.nthu.edu.tw/"
   },
   {
    "id": "web-artdesign",
    "channel": "Department website",
-   "en": "藝術與設計學系",
+   "en": "Department of Arts and Design",
    "zh": "藝術與設計學系",
    "url": "https://artdesign.nthu.edu.tw/"
   },
   {
    "id": "web-ipta",
    "channel": "Department website",
-   "en": "藝術學院學士班",
+   "en": "Interdisciplinary Program of Technology and Art",
    "zh": "藝術學院學士班",
    "url": "https://ipta.nthu.edu.tw/"
   },
   {
    "id": "web-technoart",
    "channel": "Department website",
-   "en": "科技藝術研究所",
+   "en": "Institute of Technology and Art",
    "zh": "科技藝術研究所",
    "url": "https://technoart.nthu.edu.tw/"
   },
   {
    "id": "web-tse",
    "channel": "Department website",
-   "en": "台北政經學院",
+   "en": "Taipei School of Economics and Political Science",
    "zh": "台北政經學院",
    "url": "https://www.tse.nthu.edu.tw/"
   },
   {
    "id": "web-cos",
    "channel": "Department website",
-   "en": "永續學院",
+   "en": "College of Sustainability",
    "zh": "永續學院",
    "url": "https://cos.nthu.edu.tw/"
   },
   {
    "id": "web-stmp",
    "channel": "Department website",
-   "en": "永續科技碩士學位學程",
+   "en": "Master's Program in Sustainability Technology",
    "zh": "永續科技碩士學位學程",
    "url": "https://stmp.site.nthu.edu.tw/"
   },
@@ -1787,154 +1839,161 @@
   {
    "id": "web-thcollege",
    "channel": "Department website",
-   "en": "清華學院",
+   "en": "Tsing Hua College",
    "zh": "清華學院",
    "url": "https://thcollege.site.nthu.edu.tw/"
   },
   {
    "id": "web-cge",
    "channel": "Department website",
-   "en": "通識教育中心",
+   "en": "Center for General Education",
    "zh": "通識教育中心",
    "url": "https://cge.site.nthu.edu.tw/"
   },
   {
    "id": "web-nthupeo",
    "channel": "Department website",
-   "en": "體育室",
+   "en": "Physical Education Office",
    "zh": "體育室",
    "url": "https://nthupeo.site.nthu.edu.tw/"
   },
   {
    "id": "web-language",
    "channel": "Department website",
-   "en": "語文中心",
+   "en": "Center for Language Education",
    "zh": "語文中心",
    "url": "https://language.site.nthu.edu.tw/"
   },
   {
    "id": "web-rcollege",
    "channel": "Department website",
-   "en": "住宿書院",
+   "en": "Residential College",
    "zh": "住宿書院",
    "url": "https://rcollege.site.nthu.edu.tw/"
   },
   {
    "id": "web-ipth",
    "channel": "Department website",
-   "en": "清華學院學士班",
+   "en": "Tsing Hua Interdisciplinary Program",
    "zh": "清華學院學士班",
    "url": "https://ipth.site.nthu.edu.tw/"
   },
   {
    "id": "web-ibp",
    "channel": "Department website",
-   "en": "清華學院國際學士班",
+   "en": "International Bachelor Degree Program",
    "zh": "清華學院國際學士班",
    "url": "https://ibp.nthu.edu.tw/"
   },
   {
    "id": "web-poaacl",
    "channel": "Department website",
-   "en": "教務處(院級)",
+   "en": "Office of Academic Affairs (college-level programs)",
    "zh": "教務處(院級)",
    "url": "https://poaacl.site.nthu.edu.tw/"
   },
   {
    "id": "web-iphd",
    "channel": "Department website",
-   "en": "跨院國際博士班學位學程",
+   "en": "International Intercollegiate PhD Program",
    "zh": "跨院國際博士班學位學程",
    "url": "https://iphd.site.nthu.edu.tw/"
   },
   {
    "id": "web-ims",
    "channel": "Department website",
-   "en": "跨院國際碩士學位學程",
+   "en": "International Intercollegiate MS Program",
    "zh": "跨院國際碩士學位學程",
    "url": "https://ims.site.nthu.edu.tw/"
   },
   {
    "id": "web-aimsfellows",
    "channel": "Department website",
-   "en": "智慧製造跨院高階主管碩士在職學位學程",
+   "en": "Executive Master Program in AI and Intelligent Manufacturing (AIMS Fellows)",
    "zh": "智慧製造跨院高階主管碩士在職學位學程",
    "url": "https://aimsfellows.site.nthu.edu.tw/"
   },
   {
    "id": "web-bai",
    "channel": "Department website",
-   "en": "智慧生醫博士學位學程",
+   "en": "Ph.D. Program in Biomedical Artificial Intelligence",
    "zh": "智慧生醫博士學位學程",
    "url": "https://bai.site.nthu.edu.tw/"
   },
   {
    "id": "web-radmd",
    "channel": "Department website",
-   "en": "藥品與醫材法規科學碩士在職學位學程",
+   "en": "In-service Master Program in Regulatory Science of Drugs and Medical Devices",
    "zh": "藥品與醫材法規科學碩士在職學位學程",
    "url": "https://radmd.site.nthu.edu.tw/"
   },
   {
    "id": "web-as",
    "channel": "Department website",
-   "en": "應用科學系",
+   "en": "Department of Applied Science",
    "zh": "應用科學系",
    "url": "https://as.site.nthu.edu.tw/"
   },
   {
    "id": "web-am",
    "channel": "Department website",
-   "en": "應用數學系",
+   "en": "Department of Applied Mathematics",
    "zh": "應用數學系",
    "url": "https://am.site.nthu.edu.tw/"
   },
   {
    "id": "web-clls",
    "channel": "Department website",
-   "en": "中國語文學系",
+   "en": "Department of Chinese Language and Literature",
    "zh": "中國語文學系",
    "url": "https://clls.site.nthu.edu.tw/"
   },
   {
    "id": "web-hret",
    "channel": "Department website",
-   "en": "人力資源與數位學習科技研究所",
+   "en": "Graduate Institute of Human Resource and eLearning Technology",
    "zh": "人力資源與數位學習科技研究所",
    "url": "https://hret.site.nthu.edu.tw/"
   },
   {
+   "id": "web-bulletin",
+   "channel": "Online bulletin board",
+   "en": "Campus bulletin",
+   "zh": "校園公告",
+   "url": "https://bulletin.site.nthu.edu.tw/"
+  },
+  {
    "id": "web-oga",
    "channel": "Institutional page",
-   "en": "Office of Global Affairs, National Tsing Hua University",
+   "en": "Office of Global Affairs",
    "zh": "全球事務處",
    "url": "https://oga.site.nthu.edu.tw/"
   },
   {
    "id": "web-academic",
    "channel": "Institutional page",
-   "en": "教務處",
+   "en": "Office of Academic Affairs",
    "zh": "教務處",
    "url": "https://academic.site.nthu.edu.tw/"
   },
   {
    "id": "web-dsa",
    "channel": "Institutional page",
-   "en": "學務處",
+   "en": "Office of Student Affairs",
    "zh": "學務處",
    "url": "https://dsa.site.nthu.edu.tw/"
   },
   {
    "id": "web-nthu-en",
    "channel": "Institutional page",
-   "en": "National Tsing Hua University",
+   "en": "NTHU English site",
    "zh": "國際學生",
    "url": "https://nthu-en.site.nthu.edu.tw/"
   },
   {
    "id": "web-career",
    "channel": "Institutional page",
-   "en": "職涯發展中心",
+   "en": "Career Center",
    "zh": "職涯發展中心",
    "url": "https://career.site.nthu.edu.tw/"
   }

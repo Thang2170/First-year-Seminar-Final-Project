@@ -1,27 +1,893 @@
 {
  "mode": "full",
  "sections": [
-  "events"
+  "events",
+  "people"
  ],
- "started": "2026-12-04T00:45:15",
+ "started": "2026-12-05T11:36:06",
  "units": {
   "bulletin": {
    "posts": 189,
    "error": null
   },
+  "science": {
+   "posts": 10,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "math": {
+   "posts": 1,
+   "error": null,
+   "professors": 25,
+   "labs": 0,
+   "people_error": null
+  },
+  "astr": {
+   "posts": 14,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "scidm": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "tssls": {
+   "posts": 3,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "stat": {
+   "posts": 17,
+   "error": null,
+   "professors": 14,
+   "labs": 0,
+   "people_error": null
+  },
+  "qtam": {
+   "posts": 0,
+   "error": null,
+   "professors": 16,
+   "labs": 1,
+   "people_error": null
+  },
+  "chem": {
+   "posts": 40,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
   "phys": {
    "posts": 7,
+   "error": null,
+   "professors": 25,
+   "labs": 30,
+   "people_error": null
+  },
+  "che": {
+   "posts": 37,
+   "error": null,
+   "professors": 10,
+   "labs": 2,
+   "people_error": null
+  },
+  "eng": {
+   "posts": 38,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "icms": {
+   "posts": 49,
+   "error": null,
+   "professors": 6,
+   "labs": 0,
+   "people_error": null
+  },
+  "iem": {
+   "posts": 9,
+   "error": null,
+   "professors": 23,
+   "labs": 1,
+   "people_error": null
+  },
+  "pme": {
+   "posts": 49,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "bme": {
+   "posts": 0,
+   "error": null,
+   "professors": 12,
+   "labs": 6,
+   "people_error": null
+  },
+  "nems": {
+   "posts": 38,
+   "error": null,
+   "professors": 9,
+   "labs": 0,
+   "people_error": null
+  },
+  "pfmi": {
+   "posts": 3,
+   "error": null,
+   "professors": 8,
+   "labs": 0,
+   "people_error": null
+  },
+  "mse": {
+   "posts": 63,
+   "error": null,
+   "professors": 39,
+   "labs": 0,
+   "people_error": null
+  },
+  "ieem": {
+   "posts": 113,
+   "error": null,
+   "professors": 23,
+   "labs": 4,
+   "people_error": null
+  },
+  "space": {
+   "posts": 8,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "nuclear": {
+   "posts": 7,
+   "error": null,
+   "professors": 41,
+   "labs": 2,
+   "people_error": null
+  },
+  "nes": {
+   "posts": 45,
+   "error": null,
+   "professors": 50,
+   "labs": 3,
+   "people_error": null
+  },
+  "ipe": {
+   "posts": 85,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "bmes": {
+   "posts": 84,
+   "error": null,
+   "professors": 23,
+   "labs": 3,
+   "people_error": null
+  },
+  "hss": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ipns": {
+   "posts": 10,
+   "error": null,
+   "professors": 14,
+   "labs": 8,
+   "people_error": null
+  },
+  "fl": {
+   "posts": 4,
+   "error": null,
+   "professors": 17,
+   "labs": 0,
+   "people_error": null
+  },
+  "iaes": {
+   "posts": 27,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ess": {
+   "posts": 94,
+   "error": null,
+   "professors": 58,
+   "labs": 39,
+   "people_error": null
+  },
+  "anth": {
+   "posts": 34,
+   "error": null,
+   "professors": 11,
+   "labs": 0,
+   "people_error": null
+  },
+  "ling": {
+   "posts": 8,
+   "error": null,
+   "professors": 0,
+   "labs": 1,
+   "people_error": null
+  },
+  "iosoc": {
+   "posts": 17,
+   "error": null,
+   "professors": 10,
+   "labs": 1,
+   "people_error": null
+  },
+  "tl": {
+   "posts": 9,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "his": {
+   "posts": 38,
+   "error": null,
+   "professors": 19,
+   "labs": 3,
+   "people_error": null
+  },
+  "gpts": {
+   "posts": 12,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "philos": {
+   "posts": 18,
+   "error": null,
+   "professors": 14,
+   "labs": 0,
+   "people_error": null
+  },
+  "cl": {
+   "posts": 99,
+   "error": null,
+   "professors": 17,
+   "labs": 0,
+   "people_error": null
+  },
+  "dhss": {
+   "posts": 44,
+   "error": null,
+   "professors": 19,
+   "labs": 1,
+   "people_error": null
+  },
+  "iicsust": {
+   "posts": 30,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "clcul": {
+   "posts": 0,
+   "error": null,
+   "professors": 18,
+   "labs": 0,
+   "people_error": null
+  },
+  "dms": {
+   "posts": 25,
+   "error": null,
+   "professors": 62,
+   "labs": 1,
+   "people_error": null
+  },
+  "dls": {
+   "posts": 40,
+   "error": null,
+   "professors": 63,
+   "labs": 1,
+   "people_error": null
+  },
+  "imcb": {
+   "posts": 8,
+   "error": null,
+   "professors": 66,
+   "labs": 1,
+   "people_error": null
+  },
+  "imm": {
+   "posts": 4,
+   "error": null,
+   "professors": 65,
+   "labs": 1,
+   "people_error": null
+  },
+  "sinophone": {
+   "posts": 33,
+   "error": null,
+   "professors": 12,
+   "labs": 0,
+   "people_error": null
+  },
+  "ibs": {
+   "posts": 5,
+   "error": null,
+   "professors": 66,
+   "labs": 1,
+   "people_error": null
+  },
+  "ibt": {
+   "posts": 5,
+   "error": null,
+   "professors": 65,
+   "labs": 1,
+   "people_error": null
+  },
+  "cls": {
+   "posts": 56,
+   "error": null,
+   "professors": 62,
+   "labs": 1,
+   "people_error": null
+  },
+  "isn": {
+   "posts": 1,
+   "error": null,
+   "professors": 63,
+   "labs": 1,
+   "people_error": null
+  },
+  "mpmi": {
+   "posts": 5,
+   "error": null,
+   "professors": 12,
+   "labs": 0,
+   "people_error": null
+  },
+  "bioindustry-life": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "eecs": {
+   "posts": 15,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "uip": {
+   "posts": 24,
+   "error": null,
+   "professors": 62,
+   "labs": 1,
+   "people_error": null
+  },
+  "pmed": {
+   "posts": 14,
+   "error": null,
+   "professors": 93,
+   "labs": 1,
+   "people_error": null
+  },
+  "med": {
+   "posts": 3,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ene": {
+   "posts": 43,
+   "error": null,
+   "professors": 4,
+   "labs": 0,
+   "people_error": null
+  },
+  "com": {
+   "posts": 27,
+   "error": null,
+   "professors": 21,
+   "labs": 0,
+   "people_error": null
+  },
+  "dee": {
+   "posts": 134,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "iis": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "dcs": {
+   "posts": 149,
+   "error": null,
+   "professors": 26,
+   "labs": 38,
+   "people_error": null
+  },
+  "u-eecs": {
+   "posts": 62,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ctm": {
+   "posts": 0,
+   "error": null,
+   "professors": 1,
+   "labs": 0,
+   "people_error": null
+  },
+  "ipt": {
+   "posts": 62,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "isa": {
+   "posts": 36,
+   "error": null,
+   "professors": 43,
+   "labs": 30,
+   "people_error": null
+  },
+  "tm": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "lst": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "emba": {
+   "posts": 1,
+   "error": null,
+   "professors": 16,
+   "labs": 0,
+   "people_error": null
+  },
+  "mba": {
+   "posts": 4,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "imba": {
+   "posts": 5,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "iss": {
+   "posts": 0,
+   "error": null,
+   "professors": 17,
+   "labs": 0,
+   "people_error": null
+  },
+  "qf": {
+   "posts": 25,
+   "error": null,
+   "professors": 16,
+   "labs": 0,
+   "people_error": null
+  },
+  "mfb": {
+   "posts": 8,
+   "error": null,
+   "professors": 12,
+   "labs": 0,
+   "people_error": null
+  },
+  "ipmt": {
+   "posts": 25,
+   "error": null,
+   "professors": 9,
+   "labs": 0,
+   "people_error": null
+  },
+  "econ": {
+   "posts": 22,
+   "error": null,
+   "professors": 5,
+   "labs": 0,
+   "people_error": null
+  },
+  "dualemba": {
+   "posts": 4,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "hba": {
+   "posts": 3,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "mpm": {
+   "posts": 10,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "dse": {
+   "posts": 15,
+   "error": null,
+   "professors": 11,
+   "labs": 0,
+   "people_error": null
+  },
+  "ec": {
+   "posts": 37,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "delt": {
+   "posts": 37,
+   "error": null,
+   "professors": 33,
+   "labs": 1,
+   "people_error": null
+  },
+  "psy": {
+   "posts": 6,
+   "error": null,
+   "professors": 0,
+   "labs": 3,
+   "people_error": null
+  },
+  "gdece": {
+   "posts": 52,
+   "error": null,
+   "professors": 10,
+   "labs": 0,
+   "people_error": null
+  },
+  "ilst": {
+   "posts": 54,
+   "error": null,
+   "professors": 14,
+   "labs": 2,
+   "people_error": null
+  },
+  "gitll": {
+   "posts": 16,
+   "error": null,
+   "professors": 7,
+   "labs": 0,
+   "people_error": null
+  },
+  "doei": {
+   "posts": 1,
+   "error": null,
+   "professors": 8,
+   "labs": 0,
+   "people_error": null
+  },
+  "ecse": {
+   "posts": 0,
+   "error": null,
+   "professors": 2,
+   "labs": 0,
+   "people_error": null
+  },
+  "gimse": {
+   "posts": 2,
+   "error": null,
+   "professors": 7,
+   "labs": 0,
+   "people_error": null
+  },
+  "cwemaster": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "steam": {
+   "posts": 3,
+   "error": null,
+   "professors": 9,
+   "labs": 0,
+   "people_error": null
+  },
+  "dpe": {
+   "posts": 28,
+   "error": null,
+   "professors": 12,
+   "labs": 0,
+   "people_error": null
+  },
+  "spcm": {
+   "posts": 0,
+   "error": null,
+   "professors": 17,
+   "labs": 0,
+   "people_error": null
+  },
+  "nthu-english": {
+   "posts": 4,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "art": {
+   "posts": 1,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "music": {
+   "posts": 2,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ipedu": {
+   "posts": 12,
+   "error": null,
+   "professors": 12,
+   "labs": 2,
+   "people_error": null
+  },
+  "ipta": {
+   "posts": 1,
+   "error": null,
+   "professors": 29,
+   "labs": 1,
+   "people_error": null
+  },
+  "es": {
+   "posts": 22,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "tse": {
+   "posts": 3,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "cos": {
+   "posts": 0,
+   "error": null,
+   "professors": 31,
+   "labs": 2,
+   "people_error": null
+  },
+  "decr": {
+   "posts": 29,
+   "error": null,
+   "professors": 8,
+   "labs": 2,
+   "people_error": null
+  },
+  "artdesign": {
+   "posts": 11,
+   "error": null,
+   "professors": 17,
+   "labs": 0,
+   "people_error": null
+  },
+  "technoart": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 1,
+   "people_error": null
+  },
+  "thcollege": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "cge": {
+   "posts": 18,
+   "error": null,
+   "professors": 30,
+   "labs": 0,
+   "people_error": null
+  },
+  "stmp": {
+   "posts": 29,
+   "error": null,
+   "professors": 14,
+   "labs": 1,
+   "people_error": null
+  },
+  "language": {
+   "posts": 14,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ipth": {
+   "posts": 2,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "nthupeo": {
+   "posts": 32,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "ibp": {
+   "posts": 12,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "poaacl": {
+   "posts": 2,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "cosr": {
+   "posts": 70,
+   "error": null,
+   "professors": 4,
+   "labs": 0,
+   "people_error": null
+  },
+  "rcollege": {
+   "posts": 30,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "bai": {
+   "posts": 1,
+   "error": null,
+   "professors": 25,
+   "labs": 2,
+   "people_error": null
+  },
+  "radmd": {
+   "posts": 7,
+   "error": null,
+   "professors": 23,
+   "labs": 0,
+   "people_error": null
+  },
+  "aimsfellows": {
+   "posts": 11,
+   "error": null,
+   "professors": 30,
+   "labs": 0,
+   "people_error": null
+  },
+  "as": {
+   "posts": 0,
+   "error": null,
+   "professors": 5,
+   "labs": 0,
+   "people_error": null
+  },
+  "ims": {
+   "posts": 33,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "iphd": {
+   "posts": 96,
+   "error": null,
+   "professors": 5,
+   "labs": 1,
+   "people_error": null
+  },
+  "clls": {
+   "posts": 0,
+   "error": null,
+   "professors": 11,
+   "labs": 0,
+   "people_error": null
+  },
+  "hret": {
+   "posts": 0,
+   "error": null,
+   "professors": 7,
+   "labs": 0,
+   "people_error": null
+  },
+  "academic": {
+   "posts": 5,
+   "error": null
+  },
+  "am": {
+   "posts": 0,
+   "error": null,
+   "professors": 0,
+   "labs": 0,
+   "people_error": null
+  },
+  "career": {
+   "posts": 0,
+   "error": null
+  },
+  "nthu-en": {
+   "posts": 0,
+   "error": null
+  },
+  "dsa": {
+   "posts": 40,
+   "error": null
+  },
+  "oga": {
+   "posts": 122,
    "error": null
   }
  },
- "finished": "2026-12-04T00:45:16",
- "seconds": 1,
+ "finished": "2026-12-05T11:48:52",
+ "seconds": 766,
  "counts": {
-  "events": 3130
+  "events": 3071,
+  "professors": 829,
+  "labs": 150
  },
  "fetch": {
-  "requests": 0,
-  "cache_hits": 232,
-  "errors": 0
+  "requests": 1541,
+  "cache_hits": 3709,
+  "errors": 38
  }
 }
