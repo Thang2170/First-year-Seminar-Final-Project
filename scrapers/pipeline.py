@@ -36,7 +36,7 @@ SECTIONS = ("events", "people", "papers")
 MODES = {
     # list pages are re-read after list_hours; posts, profiles and papers are kept longer
     "quick": dict(list_hours=2, cache_hours=72, days=150, detail_days=60, detail_limit=6, pages=1, bulletin_pages=2,
-                  english="offices", prof_details=0, en_faculty=False, paper_recent=4, paper_cited=2, workers=4),
+                  english="offices", prof_details=0, en_faculty=True, paper_recent=4, paper_cited=2, workers=4),
     "full": dict(list_hours=6, cache_hours=24 * 7, days=365, detail_days=120, detail_limit=25, pages=2, bulletin_pages=5,
                  english="all", prof_details=40, en_faculty=True, paper_recent=16, paper_cited=6, workers=4),
 }
@@ -293,7 +293,8 @@ def run(mode="quick", only=SECTIONS, max_units=None, status=None, unit_filter=No
 
             def load_home(u):
                 h = fetcher.get_list(u["url"])
-                u["name_en"] = unit_english_name(fetcher, u, h) if h else None
+                if not u.get("name_en"):      # official English list first, then the site's own title
+                    u["name_en"] = unit_english_name(fetcher, u, h) if h else None
                 return u, h
 
             with ThreadPoolExecutor(cfg["workers"]) as ex:

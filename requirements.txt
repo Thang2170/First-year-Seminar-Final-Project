@@ -1,2 +1,3 @@
 flask>=3.0
 truststore>=0.9  # optional: use the Windows/macOS certificate store for TLS
+pypinyin>=0.50  # optional: romanize professor names that have no official English version

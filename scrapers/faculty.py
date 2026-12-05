@@ -18,7 +18,8 @@ FAC_GOOD = [("專任師資", 0), ("專任教師", 0), ("專任教授", 0), ("教
             ("成員", 6), ("People", 6), ("總表", 3)]
 FAC_BAD = ("兼任", "退休", "榮退", "甄聘", "誠徵", "徵", "申請", "法規", "評量", "獎", "賀", "專訪", "帳號", "心理師",
            "事務", "業界", "歷任", "行政", "職員", "學生", "系學會", "助理", "博士後", "訪問", "諮商", "委員", "研究生",
-           "校友", "系友", "博士生", "碩士生", "大學部", "Staff", "Student", "Alumni", "Adjunct", "Emerit", "Retire")
+           "校友", "系友", "博士生", "碩士生", "大學部", "Staff", "Student", "Alumni", "Adjunct", "Emerit", "Retire",
+           "Part-Time", "Part-time", "part-time", "Visiting")
 LAB_GOOD = ("實驗室", "研究室一覽", "研究實驗室", "研究團隊", "Lab", "LAB", "Laborator")
 LAB_BAD = ("使用規則", "借用", "預約", "申請", "安全", "教學實驗室", "規範", "表單", "門禁", "環安")
 
@@ -56,7 +57,7 @@ RESEARCH_RE = re.compile(r"(研究專長|研究領域|學術專長|專長領域|
 EDU_RE = re.compile(r"(最高學歷|學歷|Education|Ph\.?\s?D\.?)\s*[:：]?\s*(.*)", re.I)
 LAB_RE = re.compile(r"([一-鿿A-Za-z0-9&\-·．]{2,40}?(?:實驗室|研究室|研究群|Laboratory|Lab|LAB))(?![：:]\s*\S*\d)")
 LABEL_RE = re.compile(r"^[一-鿿A-Za-z ]{1,12}\s*[:：]")
-EN_NAME_RE = re.compile(r"^(?:Prof\.?\s+|Dr\.?\s+)?([A-Z][a-zA-Z]+(?:[-‐'][A-Za-z]+)?(?:,?\s+[A-Z][a-zA-Z]+(?:[-‐'][A-Za-z]+)?){1,3})$")
+EN_NAME_RE = re.compile(r"^(?:Prof\.?\s+|Dr\.?\s+)?([A-Z][a-zA-Z]*(?:[-‐'][A-Za-z]+)?(?:,?\s+[A-Z][a-zA-Z]+(?:[-‐'][A-Za-z]+)?){1,3})$")
 STRIP = "◆●■•★☆▶►※○◎◇□▪▲△♦◉-–— \t|:："
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+\s*(?:@|\(at\)|\[at\])\s*[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 PHONE_RE = re.compile(r"(?:\(?0\d{1,2}\)?[-\s]?\d{3,4}[-\s]?\d{3,4}|分機\s*\d+|#\s*\d{4,6}|ext\.?\s*\d+)", re.I)
@@ -130,6 +131,21 @@ yin kung kuang lung mao shao tsang wan weng yuan chin chuang hsiung hsiang huo j
 tien tsay tsui tzeng wey yi yin yung""".split())
 
 
+EN_TITLE_TAIL = re.compile(r"\s*(?:[,，(（/|]\s*|\s+)(?:Distinguished|Chair|Associate|Assistant|Adjunct|Joint|Visiting|"
+                           r"Honorary|Lifetime|Research|Professor|Prof\.|Lecturer|Dean|Director|Chairman)\b.*$")
+
+
+def en_name_in(line):
+    """The English name in a line such as 'I-Chun Tsai, Professor & Chairman' or '蔡怡純 I-Chun Tsai'."""
+    ls = re.sub(r"[（(][^)）]*[一-鿿][^)）]*[)）]", " ", line)          # "Ng, Chon-Ip (吳俊業)"
+    ls = re.sub(r"^[一-鿿]{2,4}\s*", "", ls.strip(STRIP)).strip(STRIP)
+    for cand in (ls, EN_TITLE_TAIL.sub("", ls).strip(STRIP)):
+        m = EN_NAME_RE.match(cand)
+        if m and clean_en_name(m.group(1)):
+            return clean_en_name(m.group(1))
+    return None
+
+
 def _clean(text):
     text = EMAIL_RE.sub("", text)
     return PHONE_RE.sub("", text)
@@ -152,9 +168,7 @@ def parse_person(lines, links, page_url):
     for i, l in enumerate(lines):
         ls = l.strip(STRIP)
         if not en_name and i < 5:
-            m = EN_NAME_RE.match(ls) or EN_NAME_RE.match(re.sub(r"^[一-鿿]{2,4}\s*", "", ls).strip(STRIP))
-            if m:
-                en_name = clean_en_name(m.group(1)) or en_name
+            en_name = en_name_in(ls)
         if not en_title:
             m = EN_TITLE_RE.search(ls)
             if m:
@@ -348,6 +362,9 @@ def scrape_unit(fetcher, unit, home_html, log=print, en_pages=True, detail_limit
         if len(profs) >= 4:
             break
 
+    if en_pages and profs and any(not p.get("name_en") for p in profs) and "mobileloadmod" in (home_html or ""):
+        english_faculty(fetcher, url, profs)
+
     # personal detail pages fill in missing research areas (full mode only)
     n = 0
     for p in profs:
@@ -369,6 +386,31 @@ def scrape_unit(fetcher, unit, home_html, log=print, en_pages=True, detail_limit
     return profs, labs
 
 
+def english_faculty(fetcher, url, profs):
+    """Most sites keep their English faculty list on its own page (not the Chinese page with
+    ?Lang=en). Find it from the English home page and pair people by their card's link id."""
+    eu = rpage.lang_url(url, "en")
+    eh = fetcher.get(eu)
+    if not eh:
+        return
+    en, seen = [], set()
+    todo = [u for _, u in faculty_links(eh, eu)[:3]]
+    while todo and len(seen) < 8:
+        pu = todo.pop(0)
+        k = pu.split("?")[0]
+        if k in seen:
+            continue
+        seen.add(k)
+        h = fetcher.get(rpage.lang_url(pu, "en"))
+        if not h:
+            continue
+        found = people_on_en(h, pu)
+        en += found
+        if len(found) < 2:      # a hub page: follow its tabs / sub-lists
+            todo += [rpage.lang_url(u, "en") for u in ajax_lists(h, pu)][:6]
+    pair([p for p in profs if not p.get("name_en")], en)
+
+
 def people_on_en(html, url):
     """People on the English page: names are Latin, so match the card's first line."""
     main = extract.main_html(html)
@@ -378,12 +420,11 @@ def people_on_en(html, url):
         lines = [l.strip(STRIP) for l in text.split("\n") if l.strip(STRIP)]
         if not lines:
             continue
-        m = EN_NAME_RE.match(lines[0]) or EN_NAME_RE.match(re.split(r"[,(（|]", lines[0])[0].strip())
-        if not m:
+        name = next((n for n in map(en_name_in, lines[:2]) if n), None)
+        if not name:
             continue
-        if not clean_en_name(m.group(1)):
-            continue
-        p = {"name_en": clean_en_name(m.group(1)), "title_en": None, "research_en": None, "detail_url": None}
+        zh = next((t for l in lines[:3] for t in re.findall(r"[一-鿿]{2,4}", l) if _valid_name(t)), None)
+        p = {"name_en": name, "name_zh": zh, "title_en": None, "research_en": None, "detail_url": None}
         for l in lines[:6]:
             t = EN_TITLE_RE.search(l)
             if t:
@@ -406,6 +447,48 @@ def people_on_en(html, url):
     return out
 
 
+# how common surnames are written in English (Wade-Giles as used in Taiwan, pinyin, Hong Kong
+# and Southeast Asian spellings); used to reject a wrong Chinese-English pairing
+_SURNAME_SPELLINGS = {
+    "陳": "chen tan chan chin", "林": "lin lim lam ling", "黃": "huang hwang wong ng hwong", "黄": "huang hwang wong ng",
+    "張": "chang zhang cheung chong", "李": "lee li lie lei", "王": "wang wong ong", "吳": "wu woo ng goh wuu",
+    "劉": "liu lau lew lieu", "蔡": "tsai tsay cai choi chua", "楊": "yang yeung young", "許": "hsu xu hui shu hsiu",
+    "鄭": "cheng zheng jeng tay", "謝": "hsieh shieh xie tse sie", "郭": "kuo guo kwok", "洪": "hung hong",
+    "曾": "tseng tzeng zeng tsang tsen", "邱": "chiu qiu chio khoo", "廖": "liao liu", "賴": "lai", "周": "chou zhou chow jou",
+    "徐": "hsu xu shu hsui", "蘇": "su soo sou", "葉": "yeh ye yip yap", "莊": "chuang zhuang chong", "呂": "lu lyu lue leu lui lu",
+    "江": "chiang jiang kong", "何": "ho he", "蕭": "hsiao xiao siu shiao", "羅": "lo luo law loh", "高": "kao gao ko",
+    "潘": "pan poon", "簡": "chien jian", "朱": "chu zhu choo", "鍾": "chung zhong", "鐘": "chung zhong", "彭": "peng perng pang",
+    "游": "yu you yo", "詹": "chan zhan jan", "胡": "hu wu hoo", "施": "shih shi sze", "沈": "shen sim", "余": "yu yue",
+    "趙": "chao zhao chiu", "盧": "lu lo lou loo", "梁": "liang leung", "顏": "yen yan", "柯": "ko ke kuo", "孫": "sun suen",
+    "魏": "wei", "翁": "weng ong", "戴": "tai dai", "范": "fan", "方": "fang fong", "宋": "sung song", "鄧": "teng deng tang",
+    "杜": "tu du to", "傅": "fu foo", "侯": "hou hau", "曹": "tsao cao tso", "薛": "hsueh xue sueh shueh", "丁": "ting ding",
+    "卓": "cho chuo zhuo", "阮": "juan ruan yuen nguyen", "馬": "ma", "董": "tung dong", "溫": "wen wan", "温": "wen wan",
+    "唐": "tang tong", "藍": "lan", "石": "shih shi", "蔣": "chiang jiang", "古": "ku gu koo", "紀": "chi ji kee",
+    "姚": "yao yiu", "連": "lien lian", "馮": "feng fung fong", "歐": "ou au", "程": "cheng chen", "湯": "tang tong",
+    "田": "tien tian", "康": "kang kong", "姜": "chiang jiang keung", "白": "pai bai pak", "汪": "wang wong",
+    "鄒": "tsou zou chou chow", "尤": "yu you", "巫": "wu", "黎": "li lai", "涂": "tu", "龔": "kung gong", "嚴": "yen yan",
+    "韓": "han hon", "袁": "yuan yuen", "金": "chin jin kim", "童": "tung tong", "陸": "lu luk", "夏": "hsia xia ha",
+    "邵": "shao", "錢": "chien qian", "伍": "wu ng", "倪": "ni ngai", "譚": "tan tam", "駱": "lo luo lok",
+    "熊": "hsiung xiong hung", "任": "jen ren yam", "秦": "chin qin", "顧": "ku gu koo", "毛": "mao", "章": "chang zhang",
+    "史": "shih shi", "孔": "kung kong", "陶": "tao", "崔": "tsui cui choi", "聶": "nieh nie", "葛": "ko ge kot",
+    "齊": "chi qi", "賀": "ho he", "麥": "mai mak", "龍": "lung long", "關": "kuan guan kwan", "歐陽": "ouyang ou-yang",
+}
+SURNAME_EN = {k: set(v.split()) for k, v in _SURNAME_SPELLINGS.items()}
+SURNAME_MAIN = {k: v.split()[0].capitalize() for k, v in _SURNAME_SPELLINGS.items()}   # usual Taiwan spelling
+
+
+def surname_fits(name_zh, name_en):
+    """False only when we know how the surname is written and the English name has none of those spellings."""
+    if not name_zh or not name_en:
+        return True
+    sur = SURNAME_EN.get(name_zh[:2]) or SURNAME_EN.get(name_zh[0])
+    if not sur:
+        return True
+    words = {w.lower() for w in re.split(r"[\s,]+", name_en) if w}
+    words |= {w.replace("-", "") for w in words}
+    return bool(words & sur)
+
+
 def pair(zh, en):
     if not en:
         return
@@ -413,12 +496,29 @@ def pair(zh, en):
     used = set()
     for p in zh:
         q = en_by_key.get(_key(p)) if _key(p) else None
-        if q:
+        if q and id(q) not in used and surname_fits(p["name_zh"], q.get("name_en")):
             used.add(id(q))
             _merge_en(p, q)
-    if not used and len(zh) == len(en):  # same layout, same order
-        for p, q in zip(zh, en):
+    en_by_zh = {q["name_zh"]: q for q in en if q.get("name_zh")}
+    for p in zh:                          # English cards that also print the Chinese name
+        q = en_by_zh.get(p["name_zh"])
+        if q and id(q) not in used and not p.get("en_official"):
+            used.add(id(q))
             _merge_en(p, q)
+    # different card ids: pair when the surname spelling fits exactly one person on each side
+    left = [p for p in zh if not p.get("en_official")]
+    free = [q for q in en if id(q) not in used]
+    for p in left:
+        if not (SURNAME_EN.get(p["name_zh"][:2]) or SURNAME_EN.get(p["name_zh"][0])):
+            continue
+        qs = [q for q in free if surname_fits(p["name_zh"], q["name_en"])]
+        if len(qs) == 1 and [x for x in left if surname_fits(x["name_zh"], qs[0]["name_en"])] == [p]:
+            used.add(id(qs[0]))
+            _merge_en(p, qs[0])
+    if not used and len(zh) == len(en):  # same layout, same order: only if every surname agrees
+        if all(surname_fits(p["name_zh"], q.get("name_en")) for p, q in zip(zh, en)):
+            for p, q in zip(zh, en):
+                _merge_en(p, q)
 
 
 def _merge_en(p, q):
