@@ -17,6 +17,9 @@
       <input name="q" value="{{ q or '' }}" placeholder="{{ T.search_ph }}" aria-label="{{ T.search }}">
       <button>{{ T.search }}</button>
     </form>
+    <a class="real-switch{{ ' on' if real_only }}" href="{{ real_url }}" role="switch" aria-checked="{{ 'true' if real_only else 'false' }}">
+      <span class="knob" aria-hidden="true"></span>{{ T.real_only }}
+    </a>
     <a class="lang" href="{{ lang_url }}">
       {{ 'English' if L == 'zh' else '中文' }}
     </a>

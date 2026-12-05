@@ -13,6 +13,18 @@ It demonstrates the three components of the proposal:
 
 The whole interface switches between English and 中文 (button at the top right).
 
+**Real sources only** (switch at the top right) hides the 54 fictional sample records and the ICIP placeholder on every page: feed, discover, recommendations and the bilingual check. It is off by default so the bilingual-check demo records stay visible. The choice is remembered in a cookie.
+
+### Records that exist only in Chinese
+
+Most NTHU unit sites post only in Chinese; that gap is the information barrier the project is about. The prototype does **not** machine-translate those posts. In the English interface they show the Chinese title with a **Chinese only** badge, plus one English sentence saying what it is, who posted it and when, and the deadline or event date (for example "An event from Department of Physics, posted 2026-11-30, taking place 2026-12-08"). The Chinese text is marked as Chinese, so a browser's translate button handles it properly.
+
+Names are handled separately:
+
+* **Departments and units** use NTHU's official English names from its English "Departments by Colleges" page. About 30 units are missing from that page; their English names were translated for this prototype (`EN_TRANSLATED` in `scrapers/units.py`).
+* **Professors** use the English name from the department's English faculty page when there is one. The collector finds those pages from the English home page and pairs each person by the card's link id, by a Chinese name printed on the English card, or by a surname whose spelling matches only one person; a pairing whose English surname cannot be a spelling of the Chinese one is rejected. Professors without an official English name get an automatic romanization, labelled **Name romanized automatically**. Full romanization (for example "Hsiao-Ming Wang") needs the optional `pypinyin` package; without it the surname alone is romanized ("Associate Professor Wu (吳貞慧)").
+* **Labs** without an English name are shown as "Lab of Prof. …".
+
 ## Run it
 
 Needs Python 3.10+.
@@ -74,7 +86,9 @@ Results are written to `data/scraped/` (`events.json`, `people.json`, `papers.js
 $env:OPENALEX_API_KEY = "your-key"
 ```
 
-**Known gaps.** Some faculty pages (for example Psychology and Electrical Engineering) load their lists with a script the collector cannot read, so they have no professors; a few departments have no recognisable faculty link. English names are often missing in Quick mode. Unit sites that are offline are listed in the per-unit table with their error. Scraped records are not hand-checked: their topic tags, kinds (event, funding…) and deadlines are guesses from keywords and dates in the text.
+**Known gaps.** Some faculty pages (for example Psychology and Electrical Engineering) load their lists with a script the collector cannot read, so they have no professors; a few departments have no recognisable faculty link. Unit sites that are offline are listed in the per-unit table with their error. Scraped records are not hand-checked: their topic tags, kinds (event, funding…) and deadlines are guesses from keywords and dates in the text.
+
+`pypinyin` (in `requirements.txt`) is optional. It romanizes professor names that have no official English version; run `python db.py` after installing it, no new collection is needed.
 
 `truststore` (in `requirements.txt`) is optional. It lets Python use the Windows certificate store, which some NTHU sites need for HTTPS to work.
 
@@ -88,7 +102,7 @@ $env:OPENALEX_API_KEY = "your-key"
   * **Professors:** 8 real professors whose official pages list research areas that relate to avionics (PME and EE), plus 4 business and economics faculty. Only the research areas their pages state are included, with no contact details.
   * **Funding:** the international student scholarships (外籍生獎助學金), plus one real announcement published in both languages: the OGA international-conference subsidy.
 
-  Names are copied from the pages. English text paraphrases them. Where a page existed in only one language, the other version was written for this prototype and is marked **Needs review**. English names marked "not confirmed" and the CTM unit names other than QF, Economics and Service Science are translations made for this prototype. Topic tags on real records were assigned by us, not by NTHU.
+  Names are copied from the pages. English text paraphrases them. Where a page existed in only one language, the other version was written for this prototype and is marked **Needs review**. The 8 hand-picked professors have no confirmed English given names, so their English titles show the romanized surname with the Chinese name, for example "Professor Chen (陳博現)". The CTM unit names other than QF, Economics and Service Science are translations made for this prototype. Topic tags on real records were assigned by us, not by NTHU.
 * **What the real bilingual pair showed.** The OGA subsidy notice says the same thing in both languages: the dates, eligibility and funding status all match, and the checker passes it. That is one data point. Finding more real two-language notices, and checking whether the English versions ever omit details, would be a useful survey task for the project. Neither page states the year; 2026 is inferred from the weekdays given.
 * **`data/items_sample.json` (sample, 54 records).** Fictional professors ("Prof. Chen (sample)"), labs, announcements, funding and events across engineering, EECS, business, economics and education. They are labelled **Sample** in the UI. Department names are real; people and contents are not. Five records are deliberately broken to demonstrate the bilingual check:
   * the English version omits a deadline and a stipend

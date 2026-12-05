@@ -38,7 +38,8 @@ UI = {
         "source": "Source", "original": "Original page", "contact": "Contact", "apply": "Official link",
         "eligibility": "Eligibility", "department_l": "Department / unit", "topics": "Topics",
         "translation": "Translation", "official": "Official", "machine": "Machine translated",
-        "needs_review": "Needs review", "missing": "Missing",
+        "needs_review": "Needs review", "missing": "Missing", "auto_name": "Name romanized automatically",
+        "zh_only": "Chinese only", "real_only": "Real sources only",
         "also_on": "Also posted on", "fallback_zh": "No English version - showing Chinese original",
         "fallback_en": "No Chinese version - showing English original",
         "show_expired": "Show closed", "all": "All", "filter": "Filter", "kind": "Type",
@@ -63,7 +64,8 @@ UI = {
         "source": "來源", "original": "原始頁面", "contact": "聯絡方式", "apply": "官方連結",
         "eligibility": "申請資格", "department_l": "單位", "topics": "主題",
         "translation": "翻譯", "official": "官方版本", "machine": "機器翻譯",
-        "needs_review": "待審閱", "missing": "缺漏",
+        "needs_review": "待審閱", "missing": "缺漏", "auto_name": "英文姓名為自動拼音",
+        "zh_only": "僅中文", "real_only": "只看真實來源",
         "also_on": "同時公告於", "fallback_zh": "無英文版本－顯示中文原文",
         "fallback_en": "無中文版本－顯示英文原文",
         "show_expired": "顯示已截止", "all": "全部", "filter": "篩選", "kind": "類型",
@@ -105,10 +107,22 @@ def lang():
     return l if l in UI else "en"
 
 
+def real_only():
+    """'Real sources only' switch: hides the fictional sample records (and the ICIP placeholder)."""
+    v = request.args.get("real") or request.cookies.get("real") or "0"
+    return v == "1"
+
+
+def real_sql():
+    return " AND is_sample=0" if real_only() else ""
+
+
 @app.after_request
 def remember_lang(resp):
     if request.args.get("lang") in UI:
         resp.set_cookie("lang", request.args["lang"], max_age=60 * 60 * 24 * 365)
+    if request.args.get("real") in ("0", "1"):
+        resp.set_cookie("real", request.args["real"], max_age=60 * 60 * 24 * 365)
     return resp
 
 
@@ -121,9 +135,18 @@ def inject():
         lang_url = url_for(request.endpoint or "feed", **(request.view_args or {}), **args)
     except Exception:
         lang_url = url_for("feed", lang=args["lang"])
+    real = real_only()
+    rargs = {k: v for k, v in request.args.items() if k not in ("real", "page")}
+    rargs["real"] = "0" if real else "1"
+    try:
+        real_url = url_for(request.endpoint or "feed", **(request.view_args or {}), **rargs)
+    except Exception:
+        real_url = url_for("feed", real=rargs["real"])
     return {"L": L, "T": UI[L], "pick": pick, "kind_label": lambda k: UI[L].get(k, k), "lang_url": lang_url,
+            "real_only": real, "real_url": real_url,
             "channel_label": lambda ch: CHANNEL_ZH.get(ch, ch) if L == "zh" else ch,
-            "deadline_info": deadline_info, "topic_name": topic_name,
+            "deadline_info": deadline_info, "topic_name": topic_name, "zh_context": zh_context,
+            "sources_map": sources_map,
             "other_lang": "zh" if L == "en" else "en", "today": date.today()}
 
 
@@ -138,6 +161,24 @@ def pick(item, field):
     if v:
         return {"text": v, "fallback": True, "note": UI[L]["fallback_" + other]}
     return None
+
+
+def zh_context(item, sources=None):
+    """English sentence for a record NTHU published only in Chinese: who posted what, and when."""
+    kind = {"announcement": "An announcement", "event": "An event", "funding": "A funding call",
+            "program": "A program notice", "lab": "A lab", "professor": "A faculty profile",
+            "department": "A unit page", "course": "A course"}.get(item["kind"], "A record")
+    s = (sources or {}).get(item["source"])
+    who = item["dept_en"] or (s["name_en"] if s and s["name_en"] and not CJK.search(s["name_en"]) else None)
+    text = kind + (f" from {who}" if who else "")
+    if item["published"]:
+        text += f", posted {item['published']}"
+    if item["deadline"]:
+        text += (", taking place " if item["kind"] == "event" else ", deadline ") + item["deadline"]
+    return text + ". NTHU published it only in Chinese: open the original page, or use your browser's translate button."
+
+
+CJK = re.compile(r"[一-鿿]")
 
 
 def deadline_info(item):
@@ -204,7 +245,8 @@ def feed():
     show_expired = request.args.get("expired") == "1"
     kinds = [kind] if kind in KINDS else FEED_KINDS
     rows = con.execute(
-        f"SELECT * FROM items WHERE status='approved' AND duplicate_of IS NULL AND kind IN ({','.join('?' * len(kinds))})",
+        f"SELECT * FROM items WHERE status='approved' AND duplicate_of IS NULL AND kind IN ({','.join('?' * len(kinds))})"
+        + real_sql(),
         kinds).fetchall()
     today = date.today().isoformat()
     if not show_expired:
@@ -220,9 +262,10 @@ def feed():
     rows = rows[(page - 1) * PER_PAGE:page * PER_PAGE]
     all_topics = con.execute("SELECT id FROM topics ORDER BY name_en").fetchall()
     stats = {
-        "records": con.execute("SELECT COUNT(*) FROM items WHERE duplicate_of IS NULL AND status='approved'").fetchone()[0],
-        "sources": con.execute("SELECT COUNT(DISTINCT source) FROM items WHERE status='approved'").fetchone()[0],
-        "real": con.execute("SELECT COUNT(*) FROM items WHERE is_sample=0 AND status='approved' AND source_url IS NOT NULL").fetchone()[0],
+        "records": con.execute("SELECT COUNT(*) FROM items WHERE duplicate_of IS NULL AND status='approved'" + real_sql()).fetchone()[0],
+        "sources": con.execute("SELECT COUNT(DISTINCT source) FROM items WHERE status='approved'" + real_sql()).fetchone()[0],
+        "real": con.execute("SELECT COUNT(*) FROM items WHERE is_sample=0 AND status='approved' AND source_url IS NOT NULL"
+                            " AND duplicate_of IS NULL").fetchone()[0],
     }
     return render_template("feed.html", items=rows, kind=kind, topic=topic, show_expired=show_expired,
                            all_topics=[t[0] for t in all_topics], kinds=KINDS, stats=stats, page=page, pages=pages,
@@ -233,7 +276,7 @@ def feed():
 def discover():
     q = request.args.get("q", "").strip()
     con = get_db()
-    res = discovery.search(con, q) if q else None
+    res = discovery.search(con, q, real_only=real_only()) if q else None
     groups = {}
     if res:
         for r in res["results"]:
@@ -320,7 +363,7 @@ def profile():
         return resp
     interests = json.loads(prof["interests"]) if prof else {"topics": [], "free": []}
     queries = [graph.topics[t]["en"] for t in interests["topics"] if t in graph.topics] + interests["free"]
-    rec = discovery.recommend(con, queries) if queries else None
+    rec = discovery.recommend(con, queries, real_only=real_only()) if queries else None
     items = [r["item"] for r in rec["results"]] if rec else []
     return render_template("profile.html", prof=prof, interests=interests, rec=rec,
                            all_topics=graph.topics, **card_ctx(items))
@@ -329,7 +372,7 @@ def profile():
 @app.route("/quality")
 def quality():
     con = get_db()
-    rows = con.execute("SELECT * FROM items WHERE status='approved' AND translation != 'original_only'").fetchall()
+    rows = con.execute("SELECT * FROM items WHERE status='approved' AND translation != 'original_only'" + real_sql()).fetchall()
     checked = [(r, bilingual.check(r)) for r in rows]
     flagged = sorted([(r, i, bilingual.score(i)) for r, i in checked if i], key=lambda x: x[2])
     kind = request.args.get("kind", "")

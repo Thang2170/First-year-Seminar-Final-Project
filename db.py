@@ -254,10 +254,17 @@ def build(today=None, include_scraped=True):
         files += [(SCRAPED / f, False) for f in SCRAPED_FILES]
     index = DupIndex()
     seen_ids = set()
+    # English names for units and for records NTHU published only in Chinese
+    from scrapers import english
+    unit_en = {"web-" + u["id"]: u.get("name_en") for u in
+               (read_json(SCRAPED / "units.json")["units"] if (SCRAPED / "units.json").exists() else [])}
     for path, is_sample in files:
         if not path.exists():
             continue
-        for it in read_json(path)["items"]:
+        items = read_json(path)["items"]
+        if path.parent == SCRAPED:
+            english.fill(items, unit_en)
+        for it in items:
             if it["id"] in seen_ids:
                 continue
             if it.get("source") and it["source"] not in seen_src:

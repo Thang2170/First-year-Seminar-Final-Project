@@ -5,15 +5,19 @@
 <article class="card kind-{{ it.kind }}{{ ' is-closed' if dl and dl.state == 'closed' }}">
   <div class="card-meta">
     <span class="kind">{{ kind_label(it.kind) }}</span>
+    {% set zh_only = L == 'en' and title and title.fallback %}
+    {% if zh_only %}<span class="badge zh-only">{{ T.zh_only }}</span>{% endif %}
     {% if it.is_sample %}<span class="badge sample">{{ T.sample }}</span>{% elif it.source == 'organizer-submit' %}<span class="badge">{{ T.submitted }}</span>{% else %}<span class="badge real">{{ T.real }}</span>{% endif %}
-    {% if eq[it.id] is defined and eq[it.id] < 100 %}
+    {% if eq[it.id] is defined and eq[it.id] < 100 and not zh_only %}
       <span class="badge warn" title="{{ T.eq_score }}">{{ T.eq_score }} {{ eq[it.id] }}%</span>
     {% endif %}
     {% if dl %}<span class="due due-{{ dl.state }}">{{ T.deadline if it.kind != 'event' else T.date }}: {{ dl.date.isoformat() }} · {{ dl.label }}</span>{% endif %}
   </div>
-  <h3><a href="{{ url_for('item', item_id=it.id) }}">{{ title.text if title else it.id }}</a></h3>
-  {% if title and title.fallback %}<p class="fallback">{{ title.note }}</p>{% endif %}
-  {% if summary %}<p class="summary">{{ summary.text|truncate(190) }}</p>{% endif %}
+  <h3><a href="{{ url_for('item', item_id=it.id) }}"{{ ' lang="zh-Hant"'|safe if zh_only }}>{{ title.text if title else it.id }}</a></h3>
+  {% if zh_only %}<p class="zh-context">{{ zh_context(it, sources) }}</p>
+  {% elif title and title.fallback %}<p class="fallback">{{ title.note }}</p>{% endif %}
+  {% if it.translation == 'auto_name' %}<p class="fallback">{{ T.auto_name }}</p>{% endif %}
+  {% if summary %}<p class="summary"{{ ' lang="zh-Hant"'|safe if summary.fallback and L == 'en' }}>{{ summary.text|truncate(190) }}</p>{% endif %}
   {% if reason %}<p class="reason"><span>{{ T.why }}:</span> {{ reason }}</p>{% endif %}
   <div class="card-foot">
     {% set d = pick(it, 'dept') %}

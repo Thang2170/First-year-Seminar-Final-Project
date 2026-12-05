@@ -87,14 +87,15 @@ def _item_topics(con):
     return m
 
 
-def visible_items(con, include_expired=True):
+def visible_items(con, include_expired=True, real_only=False):
     rows = con.execute(
-        "SELECT * FROM items WHERE status='approved' AND duplicate_of IS NULL").fetchall()
+        "SELECT * FROM items WHERE status='approved' AND duplicate_of IS NULL"
+        + (" AND is_sample=0" if real_only else "")).fetchall()
     today = date.today().isoformat()
     return [r for r in rows if include_expired or not r["deadline"] or r["deadline"] >= today]
 
 
-def search(con, query, include_expired=False, graph=None):
+def search(con, query, include_expired=False, graph=None, real_only=False):
     """Returns dict with matched topics, expanded topics and ranked results."""
     graph = graph or Graph(con)
     seeds = graph.match(query)
@@ -103,7 +104,7 @@ def search(con, query, include_expired=False, graph=None):
     q = (query or "").strip().lower()
 
     results = []
-    for it in visible_items(con, include_expired):
+    for it in visible_items(con, include_expired, real_only):
         best, reason = 0.0, None
         for t in tags.get(it["id"], []):
             if t in expanded and expanded[t][0] > best:
@@ -124,13 +125,13 @@ def search(con, query, include_expired=False, graph=None):
     return {"query": query, "seeds": seeds, "related": related, "results": results, "graph": graph}
 
 
-def recommend(con, interests, limit=30):
+def recommend(con, interests, limit=30, real_only=False):
     """Profile-based recommendations: union of searches for each interest,
     expired items removed, best score kept per record."""
     graph = Graph(con)
     merged = {}
     for interest in interests:
-        for r in search(con, interest, include_expired=False, graph=graph)["results"]:
+        for r in search(con, interest, include_expired=False, graph=graph, real_only=real_only)["results"]:
             cur = merged.get(r["item"]["id"])
             if not cur or r["score"] > cur["score"]:
                 merged[r["item"]["id"]] = dict(r, interest=interest)

@@ -206,3 +206,19 @@ main { padding-top: 24px; padding-bottom: 40px; }
 .facts-inline dd { margin: 0; }
 .table.compact td, .table.compact th { padding: 4px 8px; font-size: .86rem; }
 .badge.tr-original_only { background: var(--accent-soft); color: var(--accent); }
+
+/* "Chinese only" records in the English interface */
+.badge.zh-only { background: #fff4e0; color: #8a5300; border-color: #f0d3a0; }
+.zh-context { margin: .2rem 0 .35rem; font-size: .8rem; color: var(--muted, #5b6470); }
+p.summary[lang] { color: var(--muted, #5b6470); }
+
+/* Real sources only switch */
+.real-switch { display: inline-flex; align-items: center; gap: .45rem; font-size: .82rem; text-decoration: none;
+  color: inherit; padding: .3rem .55rem; border-radius: 999px; border: 1px solid rgba(0,0,0,.15); white-space: nowrap; }
+.real-switch .knob { width: 1.9rem; height: 1.05rem; border-radius: 999px; background: #c9ced6; position: relative;
+  transition: background .15s; flex: none; }
+.real-switch .knob::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: .75rem; height: .75rem;
+  border-radius: 50%; background: #fff; transition: left .15s; }
+.real-switch.on .knob { background: #2f7d4f; }
+.real-switch.on .knob::after { left: 1rem; }
+.real-switch:focus-visible { outline: 2px solid #2f7d4f; outline-offset: 2px; }

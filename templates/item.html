@@ -11,8 +11,10 @@
   <span class="badge tr-{{ it.translation }}">{{ T.translation }}: {{ T[it.translation] }}</span>
   {% if dl %}<span class="due due-{{ dl.state }}">{{ T.deadline if it.kind != 'event' else T.date }}: {{ dl.date.isoformat() }} · {{ dl.label }}</span>{% endif %}
 </div>
-<h1 class="item-h">{{ title.text if title else it.id }}</h1>
-{% if title and title.fallback %}<p class="fallback">{{ title.note }}</p>{% endif %}
+{% set zh_only = L == 'en' and title and title.fallback %}
+<h1 class="item-h"{{ ' lang="zh-Hant"'|safe if zh_only }}>{{ title.text if title else it.id }}</h1>
+{% if zh_only %}<p class="zh-context"><span class="badge zh-only">{{ T.zh_only }}</span> {{ zh_context(it, sources_map()) }}</p>
+{% elif title and title.fallback %}<p class="fallback">{{ title.note }}</p>{% endif %}
 
 {% if dup_of %}
 <p class="notice">{% if L == 'zh' %}此筆與另一管道的公告重複，已合併：{% else %}This is a duplicate of a record from another channel and was merged into:{% endif %}

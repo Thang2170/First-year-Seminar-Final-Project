@@ -486,7 +486,7 @@
       "id": "real-prof-yeh",
       "kind": "professor",
       "title": {
-        "en": "葉廷仁 - Distinguished Professor, Power Mechanical Engineering",
+        "en": "Distinguished Professor Yeh (葉廷仁), Power Mechanical Engineering",
         "zh": "葉廷仁 特聘教授－動力機械工程學系"
       },
       "summary": {
@@ -512,7 +512,7 @@
       "id": "real-prof-chen-rs",
       "kind": "professor",
       "title": {
-        "en": "陳榮順 - Distinguished Professor, Power Mechanical Engineering",
+        "en": "Distinguished Professor Chen (陳榮順), Power Mechanical Engineering",
         "zh": "陳榮順 特聘教授－動力機械工程學系"
       },
       "summary": {
@@ -538,7 +538,7 @@
       "id": "real-prof-hsu-sc",
       "kind": "professor",
       "title": {
-        "en": "徐勝均 - Associate Professor, Power Mechanical Engineering",
+        "en": "Associate Professor Hsu (徐勝均), Power Mechanical Engineering",
         "zh": "徐勝均 副教授－動力機械工程學系"
       },
       "summary": {
@@ -566,7 +566,7 @@
       "id": "real-prof-chang-jy",
       "kind": "professor",
       "title": {
-        "en": "張禎元 - Tsing Hua Chair Professor, Power Mechanical Engineering",
+        "en": "Tsing Hua Chair Professor Chang (張禎元), Power Mechanical Engineering",
         "zh": "張禎元 清華講座教授－動力機械工程學系"
       },
       "summary": {
@@ -592,7 +592,7 @@
       "id": "real-prof-chen-bs",
       "kind": "professor",
       "title": {
-        "en": "陳博現 - Professor, Electrical Engineering",
+        "en": "Professor Chen (陳博現), Electrical Engineering",
         "zh": "陳博現 教授－電機工程學系"
       },
       "summary": {
@@ -619,7 +619,7 @@
       "id": "real-prof-liu-jj",
       "kind": "professor",
       "title": {
-        "en": "劉靖家 - Professor, Electrical Engineering",
+        "en": "Professor Liu (劉靖家), Electrical Engineering",
         "zh": "劉靖家 教授－電機工程學系"
       },
       "summary": {
@@ -645,7 +645,7 @@
       "id": "real-prof-ma-hp",
       "kind": "professor",
       "title": {
-        "en": "馬席彬 - Professor, Electrical Engineering",
+        "en": "Professor Ma (馬席彬), Electrical Engineering",
         "zh": "馬席彬 教授－電機工程學系"
       },
       "summary": {
@@ -673,7 +673,7 @@
       "id": "real-prof-peng-pr",
       "kind": "professor",
       "title": {
-        "en": "彭朋瑞 - Associate Professor, Electrical Engineering",
+        "en": "Associate Professor Peng (彭朋瑞), Electrical Engineering",
         "zh": "彭朋瑞 副教授－電機工程學系"
       },
       "summary": {
@@ -1220,7 +1220,7 @@
       "id": "real-prog-imba",
       "kind": "program",
       "title": {
-        "en": "IMBA - 國際專業管理碩士班 (English name not confirmed)",
+        "en": "IMBA - International Master of Business Administration",
         "zh": "國際專業管理碩士班（IMBA）"
       },
       "summary": {

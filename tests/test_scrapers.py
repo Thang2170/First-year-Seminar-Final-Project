@@ -160,6 +160,67 @@ class TestTaggingAndPapers(unittest.TestCase):
         self.assertEqual(openalex.name_key("Chiu, Hung-Lin"), openalex.name_key("Hung-Lin Chiu"))
 
 
+class TestEnglishNames(unittest.TestCase):
+    def test_english_name_in_card_lines(self):
+        self.assertEqual(faculty.en_name_in("I-Chun Tsai, Professor & Chairman"), "I-Chun Tsai")
+        self.assertEqual(faculty.en_name_in("Ng, Chon-Ip (吳俊業)"), "Ng, Chon-Ip")
+        self.assertEqual(faculty.en_name_in("蔡怡純 I-Chun Tsai"), "I-Chun Tsai")
+        self.assertIsNone(faculty.en_name_in("Applied Econometrics"))
+
+    def test_surname_check(self):
+        self.assertTrue(faculty.surname_fits("張建文", "Chien-Wen Chang"))
+        self.assertFalse(faculty.surname_fits("張建文", "Hsin-Cheng Chiu"))
+        self.assertTrue(faculty.surname_fits("賈某某", "Anyone Here"))      # unknown surname: no opinion
+
+    def test_pairing_rejects_wrong_surname_and_uses_printed_chinese_name(self):
+        zh = [{"name_zh": "張建文", "detail_url": "https://x/p/450-1-10,c0.php"},
+              {"name_zh": "吳俊業", "detail_url": "https://x/p/450-1-11,c0.php"}]
+        en = [{"name_en": "Hsin-Cheng Chiu", "name_zh": None, "detail_url": "https://x/p/450-1-10,c0.php"},
+              {"name_en": "Ng, Chon-Ip", "name_zh": "吳俊業", "detail_url": "https://x/p/450-1-99,c0.php"}]
+        faculty.pair(zh, en)
+        self.assertIsNone(zh[0].get("name_en"))
+        self.assertEqual(zh[1]["name_en"], "Ng, Chon-Ip")
+
+    def test_fallback_names_without_pypinyin(self):
+        from scrapers import english
+        saved, english.lazy_pinyin = english.lazy_pinyin, None
+        try:
+            items = [{"kind": "professor", "title": {"zh": "吳貞慧 副教授", "en": None}, "source": "web-x",
+                      "translation": "missing", "department": {"zh": "某系", "en": None}},
+                     {"kind": "lab", "title": {"zh": "介面實驗室", "en": None}, "source": "web-x",
+                      "summary": {"zh": "主持人：吳貞慧", "en": None}, "translation": "missing",
+                      "department": {"zh": "某系", "en": None}}]
+            english.fill(items, {"web-x": "Department of X"})
+        finally:
+            english.lazy_pinyin = saved
+        self.assertEqual(items[0]["title"]["en"], "Associate Professor Wu (吳貞慧)")
+        self.assertEqual(items[0]["translation"], "auto_name")
+        self.assertEqual(items[1]["title"]["en"], "Lab of Prof. Wu (吳貞慧)")
+        self.assertEqual(items[0]["department"]["en"], "Department of X")
+
+    def test_full_romanization_format(self):
+        from scrapers import english
+        fake = {"小明": ["hsiao3", "ming2"], "王": ["wang2"]}
+        saved, saved_style = english.lazy_pinyin, getattr(english, "Style", None)
+        english.lazy_pinyin = lambda text, style=None: fake.get(text, ["x"])
+        english.Style = type("S", (), {"WADEGILES": None})
+        try:
+            self.assertEqual(english.romanize("王小明"), "Hsiao-Ming Wang")
+        finally:
+            english.lazy_pinyin, english.Style = saved, saved_style
+
+    def test_official_unit_names(self):
+        from scrapers import units
+
+        class F:
+            def get(self, url):
+                return ('<a href="http://chem-en.site.nthu.edu.tw/">Department of Chemistry</a>'
+                        '<a href="https://student.site.nthu.edu.tw/index.php?Lang=en">Campus Life</a>'
+                        '<a href="http://phys.site.nthu.edu.tw/index.php?Lang=en">Department of Physics</a>')
+        names = units.english_names(F())
+        self.assertEqual(names, {"chem": "Department of Chemistry", "phys": "Department of Physics"})
+
+
 class TestUpdatePage(unittest.TestCase):
     """The Update data page renders, reports status, and refuses remote starts."""
 
@@ -181,6 +242,19 @@ class TestUpdatePage(unittest.TestCase):
     def test_pages_with_scraped_kinds(self):
         for url in ("/?kind=paper", "/?kind=professor", "/?page=2", "/discover?q=quantum", "/discover?q=quantum&all=paper", "/quality?kind=event", "/sources"):
             self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_real_sources_switch(self):
+        all_html = self.client.get("/discover?q=avionics&real=0").get_data(as_text=True)
+        real_html = self.client.get("/discover?q=avionics&real=1").get_data(as_text=True)
+        self.assertIn("(sample)", all_html)
+        self.assertNotIn("(sample)", real_html)
+        self.assertIn('aria-checked="true"', real_html)
+
+    def test_chinese_only_badge_in_english(self):
+        html = self.client.get("/?kind=announcement&lang=en&real=1").get_data(as_text=True)
+        self.assertIn("Chinese only", html)
+        self.assertIn("NTHU published it only in Chinese", html)
+
 
 
 if __name__ == "__main__":
