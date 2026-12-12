@@ -31,6 +31,7 @@
   <noscript><button>{{ T.filter }}</button></noscript>
 </form>
 
+<h2 class="visually-hidden">{% if L == 'zh' %}資訊列表{% else %}Records{% endif %}</h2>
 <div class="grid">
   {% for it in items %}{{ card(it, sources, dups, eq, tags) }}{% else %}<p class="empty">{{ T.no_results }}</p>{% endfor %}
 </div>
