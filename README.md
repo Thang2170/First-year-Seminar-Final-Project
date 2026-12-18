@@ -138,7 +138,10 @@ db.py             builds nthu.db: load → fill dates → detect duplicates → 
 discovery.py      topic graph, search expansion, ranking, recommendations
 bilingual.py      fact extraction (dates incl. ROC years, NT$ / 萬元 amounts, emails, links) and equivalence check
 data/             sources.json, topics.json, items_real.json, items_sample.json
-templates/        Jinja pages; static/style.css
+templates/        Jinja pages
+static/           style.css ("Club Fair" look, light/dark themes), app.js (theme switch,
+                  interactive topic map), fonts/ (self-hosted Grandstander, Source Sans 3, JetBrains Mono)
+render.yaml       Render deployment (see "Put it online")
 scrapers/         live collector: pipeline.py (runs everything), fetch.py (polite cached fetcher),
                   rpage.py / extract.py (NTHU CMS pages, dates, kinds), faculty.py (professors, labs),
                   events.py (posts), openalex.py (papers), tagging.py (topic tags), units.py (unit list);
@@ -148,7 +151,17 @@ data/cache/       page cache of the collector (not committed)
 tests/            unittest suite
 ```
 
-Everything works offline. There are no CDN scripts or web fonts, and the graph is plain SVG drawn by the server.
+Everything works offline. There are no CDN scripts; the fonts are self-hosted in `static/fonts/`. The topic map is SVG drawn by the server; `static/app.js` adds hover, push-aside and drag, and the page still works without JavaScript.
+
+## Put it online (Render)
+
+`render.yaml` describes a free Render web service: it installs the requirements, builds `nthu.db` with `python db.py`, and starts the app with gunicorn (one worker, so the Update data lock and its background thread share one process).
+
+1. Push the branch to GitHub.
+2. On <https://render.com>, choose New > Blueprint, connect the repository, and pick the branch. Render reads `render.yaml`.
+3. Open the `onrender.com` address Render gives you.
+
+Limits of the free plan: the service sleeps after 15 minutes without visitors (the first visit after that takes about a minute), and its disk is reset on every restart or deploy. Update data runs, but its results, organizer submissions and saved interests disappear at the next restart; the site falls back to the committed snapshot in `data/scraped/`. Keeping them needs a paid instance with a persistent disk mounted where `nthu.db` lives.
 
 ## Limits (for the report)
 
