@@ -20,41 +20,60 @@
 </section>
 
 {% if res %}
+  {% if kinds_found %}
+  <form class="jump" method="get" action="{{ url_for('discover') }}#results">
+    <input type="hidden" name="q" value="{{ q }}">
+    <label for="jump-type">{% if L == 'zh' %}只看{% else %}Show{% endif %}</label>
+    <select id="jump-type" name="type" onchange="this.form.submit()">
+      <option value="">{% if L == 'zh' %}全部類型{% else %}All types{% endif %} ({{ full.values()|sum }})</option>
+      {% for k in kinds_found %}<option value="{{ k }}" {{ 'selected' if k == only }}>{{ kind_label(k) }} ({{ full[k] }})</option>{% endfor %}
+    </select>
+    <noscript><button>{{ T.filter }}</button></noscript>
+    <a class="jump-go" href="#results">{% if L == 'zh' %}跳到結果{% else %}Jump to results{% endif %}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </form>
+  {% endif %}
   {% if res.seeds %}
   <section class="panel">
     <h2>{{ T.related_fields }}</h2>
     <div class="graph-wrap">
-      <svg viewBox="-70 0 {{ graph.w + 140 }} {{ graph.h }}" class="graph" role="img" aria-label="{{ T.related_fields }}">
+      <svg viewBox="-70 0 {{ graph.w + 140 }} {{ graph.h }}" class="graph" role="group" aria-label="{{ T.related_fields }}">
         {% for a, b in graph.edges %}
           {% set na = graph.nodes[a] %}{% set nb = graph.nodes[b] %}
-          <line x1="{{ na.x|round(1) }}" y1="{{ na.y|round(1) }}" x2="{{ nb.x|round(1) }}" y2="{{ nb.y|round(1) }}" class="edge" style="opacity: {{ (0.25 + 0.6 * nb.score)|round(2) }}"/>
+          <line x1="{{ na.x|round(1) }}" y1="{{ na.y|round(1) }}" x2="{{ nb.x|round(1) }}" y2="{{ nb.y|round(1) }}" {% set cb = graph.counts.get(b, 0) %}class="edge" data-a="{{ a }}" data-b="{{ b }}" style="stroke-width: {{ 3 if cb >= 50 else (2.4 if cb >= 10 else (1.8 if cb >= 1 else 1.2)) }}"/>
         {% endfor %}
         {% for tid, n in graph.nodes.items() %}
-          <a href="{{ url_for('discover', q=topic_name(tid)) }}">
-            <g class="node{{ ' seed' if n.seed }}" transform="translate({{ n.x|round(1) }},{{ n.y|round(1) }})">
-              <circle r="{{ 30 if n.seed else (10 + 14 * n.score)|round(1) }}"/>
-              <text y="{{ 46 if n.seed else (24 + 14 * n.score)|round(1) }}" text-anchor="middle">{{ topic_name(tid) }}</text>
-              {% if graph.counts.get(tid) %}<text class="count" y="4" text-anchor="middle">{{ graph.counts[tid] }}</text>{% endif %}
+          {# one value (result count) on a fixed four-step ramp sizes the balloon and weights its string; the searched field is always largest #}
+          {% set c = graph.counts.get(tid, 0) %}
+          {% set r = 32 if n.seed else (25 if c >= 50 else (21 if c >= 10 else (17 if c >= 1 else 14))) %}
+          <a href="{{ url_for('discover', q=topic_name(tid)) }}" data-id="{{ tid }}" aria-label="{{ topic_name(tid) }}{{ (' · ' ~ c) if c }}">
+            <g class="node b{{ loop.index0 % 4 }}{{ ' seed' if n.seed }}" data-x="{{ n.x|round(1) }}" data-y="{{ n.y|round(1) }}" transform="translate({{ n.x|round(1) }},{{ n.y|round(1) }})">
+              <g class="bob" style="animation-delay: -{{ (loop.index0 * 0.7) % 4 }}s">
+                <path class="knot" d="M-4 {{ r + 5 }} L0 {{ r - 1 }} L4 {{ r + 5 }} Z"/>
+                <circle r="{{ r }}"/>
+                <ellipse class="shine" cx="{{ -r * 0.38 }}" cy="{{ -r * 0.4 }}" rx="{{ r * 0.2 }}" ry="{{ r * 0.3 }}" transform="rotate(-25 {{ -r * 0.38 }} {{ -r * 0.4 }})"/>
+                {% if c %}<text class="count" y="4" text-anchor="middle">{{ c }}</text>{% endif %}
+              </g>
+              <text class="label" y="{{ r + 20 }}" text-anchor="middle">{% for ln in (topic_name(tid)|wordwrap(16, wrapstring='\n')).split('\n') %}<tspan x="0" dy="{{ 0 if loop.first else 15 }}">{{ ln }}</tspan>{% endfor %}</text>
             </g>
           </a>
         {% endfor %}
       </svg>
     </div>
     <p class="hint">
-      {% if L == 'zh' %}越靠近中心＝關聯越強；圓圈內數字＝該領域的結果筆數。點選任一領域可重新搜尋。
-      {% else %}Closer to the centre = more closely related. The number in a circle = how many results carry that field. Click any field to search it.{% endif %}
+      {% if L == 'zh' %}越靠近中心＝關聯越強；氣球越大、數字越高＝該領域的結果越多。滑過或拖曳氣球查看關聯，點選可重新搜尋。
+      {% else %}Closer to the centre = more closely related. Bigger balloon, bigger number = more results in that field. Hover or drag a balloon to see its links; click to search it.{% endif %}
     </p>
   </section>
   {% endif %}
 
-  <h2 class="results-h">{{ T.results_for }} “{{ q }}” <small>({{ res.results|length }})</small></h2>
+  <h2 class="results-h" id="results">{{ T.results_for }} “{{ q }}” <small>({{ res.results|length }})</small></h2>
   {% if not res.results %}
     <p class="empty">{{ T.no_results }}</p>
   {% endif %}
   {% for kind, rows in groups %}
     <section class="group" id="{{ kind }}">
       <h3 class="group-h">{{ kind_label(kind) }} <small>{{ full[kind] }}</small>
-        {% if full[kind] > rows|length %}<a class="more" href="{{ url_for('discover', q=q, all=kind) }}#{{ kind }}">{{ T.more }} ({{ full[kind] - rows|length }})</a>{% endif %}</h3>
+        {% if full[kind] > rows|length %}<a class="more" href="{{ url_for('discover', q=q, all=kind, type=only or None) }}#{{ kind }}">{{ T.more }} ({{ full[kind] - rows|length }})</a>{% endif %}</h3>
       <div class="grid">
       {% for r in rows %}
         {% set reason %}{% if r.path %}{% for t in r.path %}{{ topic_name(t) }}{{ ' → ' if not loop.last }}{% endfor %}{% endif %}{% if r.text_hit %}{{ ' · ' if r.path }}{{ T.matched_text }}{% endif %}{% endset %}

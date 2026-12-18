@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "_card.html" import card with context %}
+{% from "_card.html" import card, kind_icon with context %}
 {% block title %}{% set title = pick(it, 'title') %}{{ title.text if title else it.id }} · {{ T.app }}{% endblock %}
 {% block content %}
 {% set title = pick(it, 'title') %}
 {% set dl = deadline_info(it) %}
 <p class="crumbs"><a href="{{ url_for('feed') }}">{{ T.feed }}</a> / {{ kind_label(it.kind) }}</p>
 <div class="card-meta">
-  <span class="kind">{{ kind_label(it.kind) }}</span>
+  <span class="booth-pill kind-{{ it.kind }}">{{ kind_icon(it.kind) }}{{ kind_label(it.kind) }}</span>
   {% if it.is_sample %}<span class="badge sample">{{ T.sample }}</span>{% elif it.source == 'organizer-submit' %}<span class="badge">{{ T.submitted }}</span>{% else %}<span class="badge real">{{ T.real }}</span>{% endif %}
   <span class="badge tr-{{ it.translation }}">{{ T.translation }}: {{ T[it.translation] }}</span>
   {% if dl %}<span class="due due-{{ dl.state }}">{{ T.deadline if it.kind != 'event' else T.date }}: {{ dl.date.isoformat() }} · {{ dl.label }}</span>{% endif %}

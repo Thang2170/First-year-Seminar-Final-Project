@@ -284,14 +284,20 @@ def discover():
     order = ["professor", "lab", "department", "program", "course", "funding", "announcement", "event", "paper"]
     full = {k: len(v) for k, v in groups.items()}
     show_all = request.args.get("all", "")
-    for k in groups:
-        if k != show_all:
+    only = request.args.get("type", "")
+    if only not in groups:
+        only = ""
+    for k in list(groups):
+        if only and k != only:
+            del groups[k]
+        elif k != show_all:
             groups[k] = groups[k][:24]
     items = [r["item"] for v in groups.values() for r in v]
     graph = topic_graph_svg(res) if res and res["seeds"] else None
     all_topics = discovery.Graph(con).topics
     return render_template("discover.html", q=q, res=res, groups=[(k, groups[k]) for k in order if k in groups],
-                           graph=graph, all_topics=all_topics, full=full, **card_ctx(items))
+                           graph=graph, all_topics=all_topics, full=full, only=only,
+                           kinds_found=[k for k in order if k in full], **card_ctx(items))
 
 
 def topic_graph_svg(res):

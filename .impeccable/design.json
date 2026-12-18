@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "title": "Design System: NTHU Info Hub",
+  "extensions": {
+    "colorMeta": {
+      "tsinghua-purple": { "role": "primary", "displayName": "Tsing Hua Purple", "canonical": "#6b2c7a", "tonalRamp": ["#200d25", "#36163d", "#4b1f55", "#5e276b", "#90619b", "#b596bc", "#dacade", "#f0eaf2"] },
+      "marigold": { "role": "secondary", "displayName": "Marigold", "canonical": "#ffcf3f", "tonalRamp": ["#4c3e13", "#806820", "#b2912c", "#e0b637", "#ffdb6f", "#ffe79f", "#fff3cf", "#fffaec"] },
+      "coral": { "role": "tertiary", "displayName": "Funding Coral", "canonical": "#ff8a66", "tonalRamp": ["#4c291f", "#804533", "#b26147", "#e0795a", "#ffa78c", "#ffc4b2", "#ffe2d9", "#fff3f0"] },
+      "teal": { "role": "tertiary", "displayName": "Event Teal", "canonical": "#3cbfae", "tonalRamp": ["#123934", "#1e6057", "#2a867a", "#35a899", "#6dcfc2", "#9edfd6", "#ceefeb", "#ecf9f7"] },
+      "periwinkle": { "role": "tertiary", "displayName": "Program Periwinkle", "canonical": "#c9b6ff", "tonalRamp": ["#3c374c", "#645b80", "#8d7fb2", "#b1a0e0", "#d6c8ff", "#e4daff", "#f2edff", "#faf8ff"] },
+      "lilac": { "role": "tertiary", "displayName": "People Lilac", "canonical": "#dcc6ef", "tonalRamp": ["#423b48", "#6e6378", "#9a8ba7", "#c2aed2", "#e5d4f3", "#eee2f7", "#f6f1fb", "#fcf9fd"] },
+      "stone": { "role": "neutral", "displayName": "Fallback Cloth Stone", "canonical": "#e9e3ee" },
+      "balloon-sky": { "role": "tertiary", "displayName": "Balloon Sky", "canonical": "#aad8ff" },
+      "balloon-mint": { "role": "tertiary", "displayName": "Balloon Mint", "canonical": "#bdedcc" },
+      "balloon-pink": { "role": "tertiary", "displayName": "Balloon Pink", "canonical": "#ffc6dd" },
+      "balloon-iris": { "role": "tertiary", "displayName": "Balloon Iris", "canonical": "#cdd0ff" },
+      "ink": { "role": "neutral", "displayName": "Sign-Painter Ink", "canonical": "#241a2c", "tonalRamp": ["#0b080d", "#120d16", "#19121f", "#201727", "#5b5361", "#928c96", "#c8c6ca", "#e9e8ea"] },
+      "ground": { "role": "neutral", "displayName": "Fairground Lilac White", "canonical": "#fbf8fe", "tonalRamp": ["#4b4a4c", "#7e7c7f", "#b0aeb2", "#dddae0", "#fcfafe", "#fdfcfe", "#fefdff", "#fffeff"] },
+      "muted": { "role": "neutral", "displayName": "Muted Plum Grey", "canonical": "#5d5266" },
+      "line": { "role": "neutral", "displayName": "Dashed Rule Lilac", "canonical": "#e4dbeb" },
+      "tint": { "role": "neutral", "displayName": "Purple Wash", "canonical": "#f1e6f6" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hand-lettered purple page titles." },
+      "headline": { "displayName": "Headline", "purpose": "Panel, section and group headings, legends, the jump label." },
+      "banner": { "displayName": "Banner", "purpose": "Booth banners and booth pills naming a record's kind." },
+      "record-title": { "displayName": "Record Title", "purpose": "The record page heading, in the reading face for long bilingual titles." },
+      "title": { "displayName": "Title", "purpose": "Card titles." },
+      "body": { "displayName": "Body", "purpose": "All reading text." },
+      "label": { "displayName": "Label", "purpose": "Badges, chips, deadlines, field labels." },
+      "mono": { "displayName": "Mono", "purpose": "The update log only." }
+    },
+    "shadows": [
+      { "name": "resting", "value": "0 6px 16px -8px rgb(60 20 80 / .32)", "purpose": "Every box, buttons, pager, big search pill. Dark: 0 6px 16px -8px rgb(0 0 0 / .6)." },
+      { "name": "raised", "value": "0 12px 24px -10px rgb(60 20 80 / .38)", "purpose": "Hovered cards and buttons, highlighted panels. Dark: 0 12px 24px -10px rgb(0 0 0 / .7)." }
+    ],
+    "motion": [
+      { "name": "out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Exponential ease-out for color, border, opacity and the card settle-in." },
+      { "name": "spring", "value": "cubic-bezier(.3, 1.3, .6, 1)", "purpose": "Small overshoot for presses, switches, chips, picks and the brand mark." },
+      { "name": "settle", "value": "600ms out, 50ms stagger, capped at 300ms", "purpose": "The one load moment: booths settle onto the table." },
+      { "name": "balloon-spring", "value": "stiffness 0.14, damping 0.74 (position); 0.18 / 0.68 (scale)", "purpose": "Underdamped per-frame springs on the balloon map; neighbours bump aside up to 80px." },
+      { "name": "bob", "value": "4s ease-in-out infinite, 4px rise, 1.5deg", "purpose": "Idle balloon float, paused on the hovered balloon." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "860px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default outlined pill action.",
+      "html": "<button class=\"ds-btn\">Save interests</button>",
+      "css": ".ds-btn { font: 700 16px/1.55 'Source Sans 3', sans-serif; border: 2px solid var(--outline, #241a2c); border-radius: 999px; padding: 9px 22px; background: var(--surface, #fff); color: var(--ink, #241a2c); box-shadow: 0 6px 16px -8px rgb(60 20 80 / .32); cursor: pointer; transition: transform .35s cubic-bezier(.3,1.3,.6,1), box-shadow .2s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgb(60 20 80 / .38); } .ds-btn:active { transform: translateY(1px) scale(.97); box-shadow: none; transition-duration: .08s; } .ds-btn:focus-visible { outline: 3px solid #6b2c7a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tsing Hua purple pill for the main action.",
+      "html": "<button class=\"ds-btn-primary\">Submit</button>",
+      "css": ".ds-btn-primary { font: 700 16px/1.55 'Source Sans 3', sans-serif; border: 2px solid #241a2c; border-radius: 999px; padding: 9px 22px; background: #6b2c7a; color: #fff; box-shadow: 0 6px 16px -8px rgb(60 20 80 / .32); cursor: pointer; transition: transform .35s cubic-bezier(.3,1.3,.6,1), box-shadow .2s cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgb(60 20 80 / .38); } .ds-btn-primary:active { transform: translateY(1px) scale(.97); box-shadow: none; } .ds-btn-primary:focus-visible { outline: 3px solid #6b2c7a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Pill",
+      "kind": "input",
+      "refersTo": "search-button",
+      "description": "White input joined to a marigold submit, outlined in ink.",
+      "html": "<form class=\"ds-search\"><input placeholder=\"Search announcements, labs, funding\"><button type=\"button\">Search</button></form>",
+      "css": ".ds-search { display: flex; max-width: 520px; } .ds-search input { flex: 1; min-width: 0; height: 44px; padding: 0 20px; border: 2px solid #241a2c; border-right: 0; border-radius: 999px 0 0 999px; background: #fff; color: #241a2c; font: 16px 'Source Sans 3', sans-serif; } .ds-search input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #ffcf3f; } .ds-search button { height: 44px; padding: 0 22px; border: 2px solid #241a2c; border-radius: 0 999px 999px 0; background: #ffcf3f; color: #241a2c; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer; } .ds-search button:hover { background: #ffd95e; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Outlined field with a purple halo on focus.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" placeholder=\"you@gapp.nthu.edu.tw\"></label>",
+      "css": ".ds-label { display: block; font: 700 .9rem 'Source Sans 3', sans-serif; color: var(--ink, #241a2c); } .ds-input { display: block; width: 100%; margin-top: 6px; height: 46px; padding: 0 14px; border: 2px solid var(--line, #e4dbeb); border-radius: 12px; background: var(--surface, #fff); color: var(--ink, #241a2c); font: 400 1rem 'Source Sans 3', sans-serif; transition: border-color .2s, box-shadow .2s; } .ds-input:hover { border-color: #241a2c; } .ds-input:focus-visible { outline: none; border-color: #6b2c7a; box-shadow: 0 0 0 4px color-mix(in srgb, #6b2c7a 22%, transparent); }"
+    },
+    {
+      "name": "App Bar",
+      "kind": "nav",
+      "refersTo": "app-bar",
+      "description": "Purple bar with tilted marigold brand mark and folder tabs.",
+      "html": "<header class=\"ds-bar\"><div class=\"ds-brand\"><span class=\"ds-mark\">清</span><strong>NTHU Info Hub</strong></div><nav class=\"ds-tabs\"><a class=\"on\" href=\"#\">Feed</a><a href=\"#\">Discover</a><a href=\"#\">My interests</a></nav></header>",
+      "css": ".ds-bar { background: #6b2c7a; color: #fff; padding: 14px 20px 0; font-family: 'Source Sans 3', sans-serif; } .ds-brand { display: flex; gap: 12px; align-items: center; } .ds-brand strong { font: 800 1.4rem/1 Grandstander, sans-serif; } .ds-mark { width: 44px; height: 44px; border-radius: 14px; background: #ffcf3f; color: #241a2c; border: 2px solid #241a2c; display: grid; place-items: center; font-weight: 800; transform: rotate(-6deg); transition: transform .5s cubic-bezier(.3,1.3,.6,1); } .ds-brand:hover .ds-mark { transform: rotate(4deg) scale(1.06); } .ds-tabs { display: flex; gap: 4px; padding-top: 14px; } .ds-tabs a { padding: 9px 16px 11px; color: rgb(255 255 255 / .86); font-weight: 700; text-decoration: none; border-radius: 14px 14px 0 0; } .ds-tabs a:hover { background: rgb(255 255 255 / .12); color: #fff; } .ds-tabs a.on { background: #fbf8fe; color: #6b2c7a; } .ds-tabs a:focus-visible { outline: 3px solid #ffcf3f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Topic Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Topic link pill that hops and tilts on hover.",
+      "html": "<a class=\"ds-chip\" href=\"#\">machine learning</a>",
+      "css": ".ds-chip { display: inline-block; font: 700 .82rem 'Source Sans 3', sans-serif; padding: 2px 12px; border-radius: 999px; color: var(--ink, #241a2c); background: var(--surface, #fff); border: 2px solid var(--line, #e4dbeb); text-decoration: none; transition: border-color .2s, background .2s, transform .35s cubic-bezier(.3,1.3,.6,1); } .ds-chip:hover { border-color: #241a2c; background: #f1e6f6; transform: translateY(-2px) rotate(-1.5deg); } .ds-chip:focus-visible { outline: 3px solid #6b2c7a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Booth Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Outlined record card with a cloth banner naming its kind.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-booth\"><span class=\"ds-kind\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"2.5\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/></svg>Event</span><span class=\"ds-badge\">Real source</span></header><div class=\"ds-body\"><span class=\"ds-due\">Date: 2027-01-12 · in 25 days</span><h3>Graduate Exchange Fair</h3><p>Meet partner universities and ask about spring exchange places.</p><small>Office of Global Affairs</small></div></article>",
+      "css": ".ds-card { max-width: 360px; background: var(--surface, #fff); border: 2px solid var(--outline, #241a2c); border-radius: 20px; box-shadow: 0 6px 16px -8px rgb(60 20 80 / .32); overflow: hidden; font-family: 'Source Sans 3', sans-serif; color: var(--ink, #241a2c); transition: transform .4s cubic-bezier(.3,1.3,.6,1), box-shadow .25s; } .ds-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -10px rgb(60 20 80 / .38); } .ds-booth { background: #3cbfae; color: #241a2c; border-bottom: 2px solid #241a2c; padding: 8px 14px 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; } .ds-kind { display: inline-flex; gap: 7px; align-items: center; font: 800 1.02rem/1.2 Grandstander, sans-serif; } .ds-badge { background: #fff; color: #155741; border: 2px solid #241a2c; border-radius: 999px; padding: 1px 10px; font-size: .78rem; font-weight: 700; } .ds-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 9px; } .ds-body h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; } .ds-body p { margin: 0; color: #5d5266; font-size: .95rem; } .ds-body small { color: #5d5266; font-size: .85rem; } .ds-due { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: #f4eff8; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Interest Pick",
+      "kind": "chip",
+      "refersTo": "pick-selected",
+      "description": "Checkbox drawn as a pill; checked turns marigold and tilts.",
+      "html": "<label class=\"ds-pick\"><input type=\"checkbox\" checked>Robotics</label><label class=\"ds-pick\"><input type=\"checkbox\">Economics</label>",
+      "css": ".ds-pick { display: inline-flex; align-items: center; margin: 4px; font: 700 .9rem 'Source Sans 3', sans-serif; position: relative; border-radius: 999px; padding: 5px 14px; cursor: pointer; background: var(--surface, #fff); color: var(--ink, #241a2c); border: 2px solid var(--line, #e4dbeb); transition: background .2s, border-color .2s, transform .35s cubic-bezier(.3,1.3,.6,1); } .ds-pick input { position: absolute; opacity: 0; pointer-events: none; } .ds-pick:hover { border-color: #241a2c; } .ds-pick:has(input:checked) { background: #ffcf3f; color: #241a2c; border-color: #241a2c; transform: rotate(-2deg); } .ds-pick:has(input:focus-visible) { outline: 3px solid #6b2c7a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Balloon",
+      "kind": "custom",
+      "refersTo": "balloon-map",
+      "description": "One topic balloon from the Discover map; radius and string weight come from the result count.",
+      "html": "<svg class=\"ds-balloons\" viewBox=\"-60 -50 240 120\" role=\"group\" aria-label=\"Related fields\"><line x1=\"0\" y1=\"0\" x2=\"120\" y2=\"10\" stroke=\"#241a2c\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><a href=\"#\"><g class=\"ds-node seed\"><path d=\"M-4 37 L0 31 L4 37 Z\"/><circle r=\"32\"/><text class=\"ds-count\" y=\"5\" text-anchor=\"middle\">48</text></g></a><a href=\"#\"><g class=\"ds-node\" transform=\"translate(120,10)\"><path d=\"M-4 26 L0 20 L4 26 Z\"/><circle r=\"21\"/><text class=\"ds-count\" y=\"4\" text-anchor=\"middle\">12</text><text class=\"ds-label\" y=\"41\" text-anchor=\"middle\">robotics</text></g></a></svg>",
+      "css": ".ds-balloons { width: 100%; max-width: 360px; overflow: visible; } .ds-node circle, .ds-node path { fill: #aad8ff; stroke: #241a2c; stroke-width: 2.5; stroke-linejoin: round; transition: stroke-width .2s; } .ds-node.seed circle, .ds-node.seed path { fill: #6b2c7a; } .ds-count { font: 800 12px 'Source Sans 3', sans-serif; fill: #241a2c; } .ds-node.seed .ds-count { fill: #fff; font-size: 14px; } .ds-label { font: 700 13px 'Source Sans 3', sans-serif; fill: #241a2c; paint-order: stroke; stroke: #fff; stroke-width: 5px; } a:hover .ds-node circle, a:focus-visible .ds-node circle { stroke-width: 4; } a:focus-visible { outline: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Club Fair",
+    "overview": "Every record is a booth at the NTHU club fair. Boxes are outlined in a 2px ink line like a hand-painted sign, cornered at 20px, and lifted by a soft purple-tinted drop shadow; each booth card flies a colored cloth banner naming its kind. Under the friendliness the page stays a working tool: a three-column grid at desktop, one column on phones, one box anatomy everywhere, and controls that are ordinary web controls drawn as outlined pills.\n\nTsing Hua purple owns the sticky app bar and primary actions. Four tablecloth colors (marigold, coral, teal, periwinkle, plus lilac for people and labs) mark record families so a student scans by color before reading. A hand-lettered display face (Grandstander) appears only on page titles, the brand, section headings and booth banners; everything read at length is Source Sans 3, with Chinese falling through to the system CJK face. Light is the default; a Light / Dark / System switch swaps the whole token set.\n\nMotion has one voice: a small springy overshoot on presses, switches, chips and the brand mark, an exponential ease-out on everything else, one staggered \"booths settle onto the table\" load moment, and the Discover balloon map. All of it stops under reduced motion.",
+    "keyCharacteristics": [
+      "2px ink outline, 20px radius, soft drop shadow on every box (panel, card, stat, filter strip, jump bar, language column).",
+      "Cloth banner across the top of each card, colored by record family, in the display face with a stroke icon.",
+      "Outlined pill controls; marigold is the \"go\" color on the search pill and the selected state.",
+      "Hand-lettered purple page titles at about 50px over a muted lede.",
+      "Balloon topic map as the signature component on Discover."
+    ],
+    "rules": [
+      { "name": "The One Cloth Per Family Rule", "body": "A tablecloth color means a record family and nothing else. The card banner and the record page's booth pill share it; nothing else may borrow it.", "section": "colors" },
+      { "name": "The Balloons Are Not Booths Rule", "body": "Topic balloons use their own four tints, never the record-family cloth colors, so a balloon is never misread as a kind.", "section": "colors" },
+      { "name": "The Constant Ink Rule", "body": "Text on cloth, marigold and balloon fills is fixed `ink` (#241a2c), whatever the theme.", "section": "colors" },
+      { "name": "The Signs Only Rule", "body": "Grandstander is for names on signs: page titles, brand, headings, banners, the jump label and big stat numbers. Anything a student reads in a sentence is Source Sans 3.", "section": "typography" },
+      { "name": "The Soft Lift Rule", "body": "Shadows are soft and offset only downward with negative spread. The world uses no hard offset shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** give every new box the full anatomy: 2px outline, 20px radius, resting shadow, 20px padding.",
+      "**Do** mark a record's kind with its cloth color in a banner or booth pill, with its stroke icon and the display face.",
+      "**Do** keep text on cloth, marigold and balloon fills in constant ink (#241a2c) in both themes.",
+      "**Do** draw controls as outlined pills and use marigold for \"go\" and \"chosen\".",
+      "**Do** use the spring curve (`cubic-bezier(.3, 1.3, .6, 1)`) only for presses, switches, chips, picks and the brand mark; everything else eases out.",
+      "**Do** honor reduced motion everywhere, including the balloon physics.",
+      "**Do** use tabular figures for counts, dates and stats."
+    ],
+    "donts": [
+      "**Don't** set body text, controls or record titles in Grandstander.",
+      "**Don't** reuse a cloth color for anything other than its record family, and don't tint balloons with cloth colors.",
+      "**Don't** use hard offset shadows; the lift is soft.",
+      "**Don't** let a balloon's size and its string weight disagree; both come from the result count.",
+      "**Don't** hide neighbouring balloons on focus; dim and slide them.",
+      "**Don't** return to the grey SaaS card grid or elevated, borderless Material cards this world replaced."
+    ]
+  }
+}
