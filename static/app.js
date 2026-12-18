@@ -92,7 +92,7 @@
   }
   function kick() { if (!raf) raf = requestAnimationFrame(step); }
 
-  function focusNode(n) {
+  function focusNode(n, raise) {
     active = n;
     svg.classList.toggle("focusing", !!n);
     list.forEach(function (m) {
@@ -100,7 +100,13 @@
       m.a.classList.toggle("hot", m === n);
     });
     edges.forEach(function (e) { e.el.classList.toggle("lit", !!n && (e.a === n || e.b === n)); });
-    if (n) n.a.parentNode.appendChild(n.a); // paint the grown node above its neighbours
+    // Paint the grown balloon above the others by moving the balloons after it in front of it.
+    // Never move the hovered link itself: the browser drops a click on an element that moved.
+    if (n && raise) {
+      var after = [];
+      for (var s = n.a.nextElementSibling; s; s = s.nextElementSibling) after.push(s);
+      if (after.length) n.a.before.apply(n.a, after);
+    }
     settle();
   }
 
@@ -109,7 +115,7 @@
     return p.matrixTransform(svg.getScreenCTM().inverse());
   }
   list.forEach(function (n) {
-    n.a.addEventListener("pointerenter", function () { if (!drag) focusNode(n); });
+    n.a.addEventListener("pointerenter", function () { if (!drag) focusNode(n, true); });
     n.a.addEventListener("pointerleave", function () { if (!drag && active === n) focusNode(null); });
     n.a.addEventListener("focus", function () { focusNode(n); });
     n.a.addEventListener("blur", function () { if (active === n) focusNode(null); });
@@ -117,11 +123,14 @@
       if (ev.button !== 0 || ev.pointerType === "touch") return;
       var p = toSvg(ev);
       drag = { n: n, x: n.x, y: n.y, dx: p.x - n.x, dy: p.y - n.y, sx: ev.clientX, sy: ev.clientY, moved: false };
-      n.a.setPointerCapture(ev.pointerId);
     });
     n.a.addEventListener("pointermove", function (ev) {
       if (!drag || drag.n !== n) return;
-      if (Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) > 5) drag.moved = true;
+      if (!drag.moved && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) > 5) {
+        drag.moved = true;
+        // capture only once a real drag starts: capturing on pointerdown makes Chrome drop the click
+        n.a.setPointerCapture(ev.pointerId);
+      }
       if (!drag.moved) return;
       var p = toSvg(ev);
       drag.x = p.x - drag.dx; drag.y = p.y - drag.dy;
